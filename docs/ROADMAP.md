@@ -12,7 +12,7 @@ The goal is a useful free method, not a new platform. Build on practical brand d
 
 ## Current status
 
-Guided-method candidate: stages 1–4 documented, including the corrective integration of parallel work, identity architecture, resource reconciliation, development routes, creative production, customer experience, digital sequencing, go-to-market and state continuity. Initial fictional examples and manual documentation review supplied. Live assistant trials, user feedback and final release review remain pending. See [test scenarios](../tests/SCENARIOS.md) and [desk review](../tests/DESK-REVIEW.md).
+Guided-method candidate: stages 1–4 documented, including the corrective integration of parallel work, identity architecture, resource reconciliation, development routes, creative production, customer experience, digital sequencing, go-to-market and state continuity. Fictional examples, manual documentation review, 21 targeted integration checks and a fourteen-case same-assistant self-walkthrough are documented. Fresh-context supervised assistant trials, user feedback and final release review remain pending. See [test scenarios](../tests/SCENARIOS.md) and [desk review](../tests/DESK-REVIEW.md).
 
 No application, mandatory multi-agent setup, paid service or elaborate infrastructure is required. Add new capabilities only to solve a demonstrated problem.
 
