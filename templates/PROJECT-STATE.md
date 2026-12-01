@@ -9,23 +9,38 @@ Copy this file to private storage. Never fill it in within a public repository.
 - Authorized decision maker (role):
 - Objective and success measures:
 - Scope, budget constraints, markets, applicable obligations:
-- Current phase and next action:
+- State version / previous confirmed version:
 - Last confirmed update:
+- Primary next action (one):
+
+## Current governing requirements
+
+| ID | Document or approved requirement (private reference) | Version/date | Authority and scope | Current / superseded / disputed | Replaces |
+| --- | --- | --- | --- | --- | --- |
+
+## Active work
+
+| Phase / work area | Offer or scope | Status | Dependency or blocker | Next action | Owner role |
+| --- | --- | --- | --- | --- | --- |
+
+Several phases may be active. Reuse verified prior work; identify blocked dependent actions separately. Start with one row if sufficient.
 
 ## Gate ledger
 
-| Gate | Status | Evidence IDs | Decision ID | Blockers or limitations |
-| --- | --- | --- | --- | --- |
-| G01 | not started | | | |
-| G02 | not started | | | |
-| G03 | not started | | | |
-| G04 | not started | | | |
-| G05 | not started | | | |
-| G06 | not started | | | |
-| G07 | not started | | | |
-| G08 | not started | | | |
-| G09 | not started | | | |
-| G10 | not started | | | |
+| Gate | Status | Scope/version | Evidence IDs | Decision ID | Blockers or limitations |
+| --- | --- | --- | --- | --- | --- |
+| G01 | not started | | | | |
+| G02 | not started | | | | |
+| G03 | not started | | | | |
+| G04 | not started | | | | |
+| G05 | not started | | | | |
+| G06 | not started | | | | |
+| G07 | not started | | | | |
+| G08 | not started | | | | |
+| G09 | not started | | | | |
+| G10 | not started | | | | |
+
+Repeat a gate row for separately scoped offers or versions if necessary. Approved means only the recorded scope; an unresolved release blocker stays visible.
 
 ## Evidence register
 
@@ -56,4 +71,4 @@ Copy this file to private storage. Never fill it in within a public repository.
 - Explicitly prohibited actions:
 - Pending gate or decision:
 
-Preserve prior decisions, note supersession, and reopen affected gates when evidence changes. No credentials or unnecessary personal information in this record.
+Preserve prior decisions, note supersession, and reopen affected gates when evidence changes. Compare against the previous confirmed state before applying updates; reconcile competing changes with the owner. Confirm the new version and preserve the decision history. No credentials or unnecessary personal information in this record.

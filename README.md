@@ -8,7 +8,7 @@ An open, human-led methodology for building, transforming and evolving brands wi
 
 1. Read [Getting started](GETTING-STARTED.md), or give your assistant this repository link and the starter prompt.
 2. Choose creation or rebranding, and select a suitable depth.
-3. Give your chosen assistant [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md) and [lifecycle guide](docs/LIFECYCLE.md).
+3. Ask the assistant to read [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md), [authoritative lifecycle](docs/LIFECYCLE.md), [practical playbook](playbooks/STEP-BY-STEP.md), relevant [worksheets](templates/WORKSHEETS.md) and, for an existing brand, the [rebranding guide](docs/REBRANDING.md). If link access is unavailable, supply the relevant text.
 4. Copy the [project state template](templates/PROJECT-STATE.md) into a private workspace.
 5. Start with discovery and use the guide to complete one decision at a time.
 6. Review evidence, approve the appropriate gate and save the updated state privately.

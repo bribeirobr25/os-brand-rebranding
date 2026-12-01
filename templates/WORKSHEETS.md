@@ -18,7 +18,7 @@ Territory ID; core idea; intended emotion; visual and verbal rules; same represe
 Asset ID; candidate or approved version; usage rules; rights/license; naming search jurisdiction and scope; test method; result; limitations; approval scope; remaining release blockers.
 
 ## Offer and experience blueprint (P06)
-Offer ID; audience; benefit; specification; quality and safety criteria; delivery capability; cost estimate and basis; price hypothesis; customer journey step; touchpoint; need; front-stage interaction; supporting process; owner; failure recovery.
+Offer ID; audience; benefit; specification; quality and safety criteria; delivery capability; cost estimate and basis; price hypothesis; journey stage; touchpoint; need; intended emotion; functional requirement; interaction; supporting process; cost; owner; validation method/result; failure recovery.
 
 ## Experiment card (P07)
 Hypothesis; risk addressed; prototype scope; method; participants or sample; predefined acceptance threshold; budget limit; observed results; evidence; limitations; pass/fail/inconclusive; next decision. Never fill results before testing.
@@ -41,15 +41,25 @@ Use these short records only when the corresponding activity is relevant. They e
 
 **Creative DNA (P04):** recurring features observed; source offer/reference; why it matters; rule to preserve; allowed variation; evidence limits.
 
-**Brand book contents (P05):** strategy summary; selected creative direction; name status; logo/wordmark and optional marks; color/type; tone; imagery; representative applications; master asset versions/rights; usage and reproduction limits; approval scope.
+**Brand book contents (P05):** strategy summary; selected creative direction; name status; primary identity and optional secondary marks/codes; hierarchy and category/family relationships; color/type; tone; imagery; representative applications; master asset versions/rights; actual font, size, contrast, reproduction and category tests; usage limits; approval scope. Optional export manifest: asset ID, version, master/export file, integrity check, intended use and limitations.
 
 **Portfolio row (P06):** offer ID; family; version; description; distinguishing features; specification; status (concept / priority prototype / tested / commercial approval / retired); evidence; resource needs; decision; next action.
 
-**Resource and supplier row (P06–P07):** input ID; requirement; possible source; evidence of quality and composition/capability; unit/quantity and cost basis; availability; status (candidate / requested / ordered / received / accepted / rejected); inspection result; applicable offer ID. Purchase approval is separate.
+**Resource and supplier row (P06–P07):** input ID; required specification; possible source; evidence of quality and composition/capability; unit/quantity and cost basis; lead time; supplier qualification (candidate / conditionally suitable / verified for specified use / rejected); resource status (requested / reserved / ordered / received / accepted / rejected); inspection and lot if relevant; applicable offer ID. Purchase approval is separate.
 
-**Storytelling and shot brief (P06–P07):** purpose; offer/version; intended audience and emotion; channel; story or scene; real or fictional reference; approved identity; required views/details and scale; lighting/style if relevant; asset fidelity checks; aesthetic approval; fidelity approval; release authorization. No invented testimonials or product claims.
+**Optional BOM / resource list (P06–P07):** offer ID/version; wave and planned units; resource ID; compatible specification; quantity per unit; unit of measure; reserve/waste allowance; calculated demand; verified stock available to this wave; allocated stock; approved incoming separately; net shortage; unit cost; unknowns. Sum demand for compatible resources across active offers, not retired concepts. Deduct only usable allocated supply once; identify outstanding orders separately. Unknown is not zero. Reconcile physical counts and quantities before purchase.
 
-**Experience concept and design rules (P08):** channel; customer task; representative screen or touchpoint; content; visual hierarchy; reusable rules/components; interaction and accessibility checks; concept approval; technology decision; actual implementation tests.
+**Brand world and master references (P04–P06):** intended emotional territory; genuine story; recurring themes; optional people/characters/environments; master reference ID/version; real or fictional; rights/consent; stable traits; permitted variation; audience evidence or hypothesis; review scope.
+
+**Storytelling and shot brief (P06–P07):** asset ID; purpose (hero / alternative / detail / in use / editorial / everyday story / delivery); offer/version; intended audience and emotion; channel/format; story or scene; real or fictional reference IDs; approved identity; required views/details and scale; composition/lighting/style; production method; asset fidelity checks; aesthetic approval; fidelity approval; release authorization. No invented testimonials or product claims.
+
+**Asset register (P06–P09):** asset ID/version; source and master references; origin (real / generated / edited); private location; rights; relevant settings if available; review evidence; status; permitted use; publication authorization. Preserve originals and candidates separately.
+
+**Development route (P07):** physical-first / digital-first / hybrid; reason; feasibility evidence; proposed sample or concept; test and budget; actual demand evidence vs interest; production wave; next authorization; mandatory release blockers.
+
+**Experience concept and design rules (P08):** channel; customer task; early study; selected identity; reusable rules/components; final concept version and representative flows; content/placeholders; interaction/accessibility checks and coverage; concept approval; technology decision; actual implementation tests.
+
+**Go-to-market (P08–P09):** audience; offer/version; price and evidence; unit economics; channel; acquisition activity; message and asset IDs; schedule; budget; responsible role; authorization; fulfillment/support; success measure; feedback and recovery.
 
 **Sample and QA record (P07–P09):** specification/version; inspection or test method; actual observation; acceptance criterion; pass/fail/inconclusive; evidence; corrective action; retest; authorized use.
 

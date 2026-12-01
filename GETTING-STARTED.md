@@ -11,7 +11,7 @@ Choose a depth:
 - Professional: a business with several stakeholders, offers or channels.
 - Advanced: complex portfolios, regulated or high-risk offerings, or extensive operations.
 
-Depth changes effort and detail, not safety, truthful claims, rights, accessibility requirements or launch readiness.
+Start Essential if unsure. Combine the discovery, strategy and identity brief, offer/journey record and state/checklist where sufficient; omit unnecessary production, character, packaging or website work with a reason. Add dedicated documents or specialist review only as needed. Depth changes effort and detail, not safety, truthful claims, rights, accessibility requirements or launch readiness.
 
 ## 2. Create a private workspace
 
@@ -21,7 +21,7 @@ If using AI, share only the minimum information required and only with a service
 
 ## 3. Start the guided conversation
 
-Share this public repository link with the assistant. Ask it to read README.md, AGENTS.md, the lifecycle and the practical playbook before starting. If the assistant cannot access the repository, paste those instructions or the relevant sections. For rebranding also provide the rebranding guide. Supply only authorized private information.
+Share this public repository link with the assistant. Ask it to read README.md, AGENTS.md, the operating model, authoritative lifecycle and practical playbook before starting; use relevant worksheets and the private state. If the assistant cannot access the repository, paste those instructions or the relevant sections. For rebranding also provide the rebranding guide. Supply only authorized private information.
 
 Copy this prompt:
 
@@ -29,7 +29,7 @@ Copy this prompt:
 
 ## 4. Work in small increments
 
-Answer the discovery questions, review the first brief and approve or revise it. Then progress to research and strategy. Explore more than one direction before selecting a creative concept. Use the lowest-cost credible experiment before scaling. Keep your project state updated so you can resume with another assistant or work manually.
+Answer the discovery questions, review the first brief and approve or revise it. If work already exists, reconcile governing documents and decisions rather than start over. Progress through the relevant phases, allowing offer and creative exploration to run in parallel. Explore more than one direction before selecting a creative concept. Use the lowest-cost credible experiment before scaling. Keep your project state updated so you can resume with another assistant or work manually.
 
 If blocked, ask the assistant to propose a low-risk way to obtain the missing evidence. Do not mistake a polished draft for a tested result.
 

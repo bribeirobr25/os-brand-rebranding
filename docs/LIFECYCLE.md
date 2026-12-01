@@ -1,13 +1,13 @@
 # Lifecycle: the step-by-step guide
 
-Complete the gates in the order required by their dependencies. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The owner chooses the language and format of deliverables. Use the [practical playbook](../playbooks/STEP-BY-STEP.md) for the detailed actions; this page is the short reference.
+This page is the authoritative phase and gate reference. A gate is scoped to the offer, asset, version and next activity; refer to the operating model for approval semantics. Complete the gates in the order required by their dependencies, not numerical order alone. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The owner chooses the language and format of deliverables. Use the [practical playbook](../playbooks/STEP-BY-STEP.md) for the detailed actions; this page is the short reference.
 
 ## P01 — Discovery & diagnosis
 Goal: understand the business, its starting point and the real problem.
 Actions:
 1. Ask what is being created or changed, why now, who is affected, what already exists and what success would mean.
 2. Identify products/services, current customers (if any), capabilities, constraints, budget range, time, markets and decision authority.
-3. Select Create/Rebrand and depth. For Rebrand begin the audit and baseline in REBRANDING.md.
+3. Select Create/Rebrand and depth; reconcile current governing documents, existing approvals and active work. For Rebrand begin the audit and baseline in REBRANDING.md.
 4. Document known facts, assumptions, gaps and immediate risks.
 Output: discovery brief, constraints, initial success measures, private state.
 Gate G01: owner confirms scope, route, depth, authority, constraints and measurable objectives. Unknowns have an investigation plan.
@@ -36,7 +36,7 @@ Gate G03: owner approves a coherent strategic direction and a test plan for mate
 Goal: find an expression of the strategy.
 Actions:
 1. Generate distinct visual and verbal territories when multiple credible options exist.
-2. Compare them on the same representative offer, audience and channel; use a fair comparison and record criteria before choosing.
+2. Extract creative DNA from existing offers or experiments. Compare directions on the same representative offer, audience and channel; record criteria before choosing. Explore early digital touchpoints and emotional territory when useful.
 3. Evaluate relevance, originality, legibility, consistency, cost and usability; gather target-audience feedback where feasible.
 4. Select a direction or iterate; preserve rejected options as history.
 Output: creative brief, candidate territories, comparison and selected direction.
@@ -46,8 +46,8 @@ Gate G04: selected direction is traceable to strategy, tested within scope and a
 Goal: develop a coherent identity and rules for its use.
 Actions:
 1. Explore naming where needed, review market/language fit, conduct preliminary searches, identify target jurisdictions and classes, and obtain appropriate IP review before public adoption.
-2. Develop visual and verbal identity, including logo where useful, typography, color, tone and recognition codes. Confirm asset rights and licenses.
-3. Test representative applications, accessibility, legibility, reproduction and relevant channels; document physical and digital limitations separately.
+2. Develop the primary identity and optional secondary marks/codes, hierarchy, category relationships, typography, color, tone and imagery rules. Confirm asset rights and licenses.
+3. Test actual candidate master files in representative contexts, sizes, languages and categories; check contrast, legibility and reproduction; document physical and digital limitations separately.
 4. Consolidate guidelines, approved master assets and permitted uses. Keep candidates distinct from final assets.
 Output: identity kit, guidelines, rights and validation register.
 Gate G05: identity is approved for the specified use, with known limitations and rights risks recorded. Public use remains blocked until applicable clearance and rights requirements are met.
@@ -55,9 +55,9 @@ Gate G05: identity is approved for the specified use, with known limitations and
 ## P06 — Product, service & experience
 Goal: make the brand promise deliverable.
 Actions:
-1. Define products or services, portfolio status, specifications, customer benefits, quality, sourcing and delivery.
+1. Define products or services, portfolio status, specifications, customer benefits, quality, sourcing and delivery. Prioritize a small development wave; reconcile shared resource needs and inventory when applicable.
 2. Map discovery, evaluation, purchase, fulfillment, support and retention; include physical and digital touchpoints as relevant.
-3. Build content and storytelling around real capabilities, with a reusable creative guide and representative asset pilot; use fictional concepts only with appropriate labeling.
+3. Develop a coherent brand world and content plan around real capabilities, with optional master references, representative asset briefs and a pilot; use fictional concepts only with appropriate labeling.
 4. Establish costs, pricing hypotheses, capacity and channel priorities. Define prototype and testing plans.
 Output: offer catalog, experience blueprint, content approach and operating assumptions.
 Gate G06: coherent offer and journey approved for testing; feasibility, claims and economics have evidence or a defined test.
@@ -66,19 +66,19 @@ Gate G06: coherent offer and journey approved for testing; feasibility, claims a
 Goal: reduce risk before investment or release.
 Actions:
 1. Select the smallest representative experiments. Define acceptance criteria, sample and method before testing.
-2. Use sketches, simulations, physical samples or functional prototypes appropriate to risk.
+2. Choose physical-first, digital-first or hybrid development according to risk. Verify specifications, resources, received inputs, real quality and fidelity before release; label concept-only interest tests.
 3. Test customer relevance, willingness to pay, usability, quality, safety and delivery feasibility as relevant. Record actual results, not guesses.
 4. Refine or reject failed options; scale only after evidence supports the decision.
 Output: prototype records, test results, revised offer and risks.
-Gate G07: mandatory quality and safety tests pass for the intended scope, credible demand and feasibility evidence supports investment, and remaining limitations are explicit. If evidence is insufficient, continue learning rather than representing the offer as proven.
+Gate G07: evidence supports the specified next investment or readiness claim; required quality, safety, fidelity, demand and feasibility checks for that scope pass and remaining limitations are explicit. Exploratory work may continue under limited permission with unresolved G07 blockers recorded. Before commercial release, verify actual offer quality and safety, not just concept interest.
 
 ## P08 — Digital, technology & operations
 Goal: establish the means to deliver consistently.
 Actions:
-1. Choose channels based on needs. If digital channels are useful, explore experience concepts and reusable design rules before choosing the simplest maintainable technology; include non-digital alternatives.
+1. Choose channels based on needs. Where useful, move from early visual concepts through identity validation, reusable design rules and a final experience concept before selecting maintainable technology; include non-digital alternatives.
 2. Design operational processes, responsibilities, supply/service capacity, customer support, privacy and data handling.
 3. Evaluate real costs, unit economics and cash requirements; check rights, accessibility, regulatory and contractual obligations.
-4. Plan implementation, monitoring and incident response. Rebrand: prepare migration and rollback.
+4. Plan go-to-market, channel content, customer acquisition, implementation, monitoring and incident response. Rebrand: prepare migration and rollback.
 Output: operational plan, architecture where needed, financial and risk assumptions, readiness checklist.
 Gate G08: operating model is feasible, responsibilities and critical risks addressed, implementation scope approved. No paid actions implied.
 
@@ -88,7 +88,7 @@ Actions:
 1. Implement only authorized scope; verify assets, content, integrations and delivery.
 2. Test the end-to-end customer journey, claims, pricing, fulfillment, accessibility, security and support as relevant.
 3. Check all mandatory release blockers: offer readiness, rights, lawful claims, operational readiness, consent, data protection, and rebrand continuity.
-4. Prepare launch communications, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action.
+4. Prepare and verify launch communications, channel assets, customer acquisition plan, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action.
 Output: release checklist, launch or transition plan, approved assets and evidence.
 Gate G09: actual evidence of readiness, no unresolved mandatory blocker, explicit human release decision and approved scope. Document date and version. If not ready, hold.
 

@@ -4,7 +4,7 @@ Use this route if an existing brand's identity, positioning or experience needs 
 
 ## Audit (P01–P02)
 
-Gather authorized evidence of current positioning, offers, audiences, recognition, reputation, business results, customer journey, digital and physical channels, rights, contracts, operational dependencies and existing brand assets. Establish baseline metrics and known issues. Interview affected stakeholders and customers as appropriate.
+Gather authorized evidence of current positioning, offers, audiences, recognition, reputation, business results, customer journey, digital and physical channels, rights, contracts, operational dependencies and existing brand assets. Establish baseline metrics and known issues. Record which legacy assets, governing requirements and decisions are current, historical, restricted or superseded; resolve conflicts before reusing them. Interview affected stakeholders and customers as appropriate.
 
 Separate problems caused by identity from offer, pricing, service, operations or distribution. If evidence indicates that branding is not the main problem, recommend fixing the underlying issue rather than changing identity unnecessarily.
 

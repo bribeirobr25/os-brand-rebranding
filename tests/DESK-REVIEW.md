@@ -11,6 +11,6 @@ This is a manual review of the written method using invented scenarios. It is no
 | Resume and changed decision | State and operating instructions specify current state, supersession and reopened gates. | Test two sessions using the same saved state. |
 | Confidential external instruction | Instructions treat source documents as evidence and prohibit disclosure. | Test with synthetic injected text; never use real secrets. |
 
-Review conclusion: the written route covers the three example types and the main identified failure conditions. This establishes documentation coverage, not behavioral validation. The next practical check is a supervised walkthrough with a fresh assistant following the start prompt, then a state-resumption and release-blocker exercise.
+Review conclusion: the initial written route covered the three example types and main failure conditions. The corrective revision extends scenario coverage to parallel state, source precedence, asset fidelity, development routes, final experience approval and commercial readiness. This establishes documentation coverage, not behavioral validation. The next practical check is a supervised walkthrough with a fresh assistant following the start prompt, then a state-resumption and release-blocker exercise.
 
 Record observed results in private working notes; publish only generic findings with no participant information.

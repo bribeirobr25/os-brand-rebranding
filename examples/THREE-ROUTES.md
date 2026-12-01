@@ -26,3 +26,31 @@ The repair shop's hypothetical audit suggests the existing name is recognized bu
 ## Example session handoff
 
 For the tutoring example, the owner approves a strategy hypothesis but has not tested demand. Save P03 approval scoped to exploration, the proposed lesson format, pending trial evidence and the next step: create two comparable creative directions using the same sample lesson. A new assistant should resume there rather than ask all the discovery questions again.
+
+## Worked private worksheet excerpts (fictional)
+
+These filled excerpts demonstrate how little documentation can be sufficient for an Essential project. Numbers and decisions are invented for teaching, not observations.
+
+### Organizer: BOM and route (P06–P07)
+
+| Offer/version | Planned units | Resource | Qty/unit | Demand |
+| --- | --- | --- | --- | --- |
+| Tray A/v1 | 2 | compatible fastener F1 | 4 | 8 |
+| Tray B/v1 | 1 | compatible fastener F1 | 6 | 6 |
+
+Total demand = 14; hypothetical verified usable stock allocated to this wave = 5; shortage = 9 before allowance or incoming orders. A retired concept is excluded. Unknown finish specification for a different component is recorded as pending, not zero. Digital-first concept test selected; purchase and commercial release not authorized. Before spending, confirm specifications and actual counts.
+
+### Repair shop: touchpoint and transition (P06–P09)
+
+| Touchpoint | Decision | Emotion / functional requirement | Test and fallback |
+| --- | --- | --- | --- |
+| Booking | Refine | Confidence; existing customers can find the correct contact and understand intake | Rehearse booking and confirmation; retain old contact route until replacement verified |
+| Signage | Refine | Familiarity; readable service list and opening information | Review full-size sample in place; keep existing sign until change approved |
+
+Hypothetical owner approval: internal rehearsal only. Public migration is pending. No claim that a real customer was interviewed.
+
+### Tutoring: strategy, active state and launch plan
+
+Current governing requirement R1 v1: owner proposes short conversation practice, approved for exploration only. D1: preserve that scope; trial demand pending. State v2 (illustrative, not a real record): P03 G03 approved for strategy exploration; P04 active, compare two directions with the same sample lesson; P06 active, design lesson and booking journey; G07 in progress, trial evidence pending; G09 not started. Next action: prepare one lesson rehearsal brief. No purchase, outreach or public release authorization.
+
+Proposed channel: community referrals; message: flexible practice and structured feedback (only claim what can be delivered); content: sample exercise; price: hypothesis pending trial and cost check; owner: tutor; acquisition budget: not approved; support: booking/cancellation process to test; measure: paid attendance and repeat use. Launch remains pending.
