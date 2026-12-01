@@ -67,8 +67,8 @@ Use these short records only when the corresponding activity is relevant. They e
 
 ## Delivery and recovery (use when needed)
 
-**Deliverable register:** use the project-state artifact table and the [delivery contract](../docs/DELIVERY.md); record applicability, intended format/use, actual result, version, dependencies, verification and approval. Do not duplicate the register for a small project.
+**Deliverable register:** use the project-state artifact table and the [delivery contract](../docs/DELIVERY.md); record applicability against the confirmed delivery commitment, intended format/use, actual result, version, dependencies and required review status, verification and current approval. Do not duplicate the register for a small project.
 
 **Decision clarification:** exact option or artifact/version; user's clear decision or preference; unresolved portion; effect on downstream work; targeted question if needed. No approval inferred from silence or generic continuation.
 
-**Package handoff:** agreed scope; concise summary; artifact inventory with actual locations or inline contents; required outputs produced/reviewed/approved as applicable; pending or excluded outputs with reasons; actual evidence and release blockers; next actions and owners; current private state. Package completion and release readiness are separate.
+**Package handoff:** confirmed scope version and approved amendments; concise summary; exact delivered output IDs/versions with actual locations or inline contents and access/format verification; required outputs produced/reviewed/approved as applicable; pending or excluded outputs with reasons; package version and owner acceptance evidence if available; actual release evidence/status and blockers; next actions and owners; current private state. Preserve prior accepted snapshots. Package completion and release readiness are separate.

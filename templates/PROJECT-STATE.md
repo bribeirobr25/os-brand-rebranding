@@ -55,12 +55,12 @@ Repeat a gate row for separately scoped offers or versions if necessary. Approve
 
 ## Decision history
 
-| ID | Question and alternatives | Status (current / historical; revoked or superseded where relevant) | Rationale and evidence IDs | Approver role/date | Scope and dependencies |
+| ID | Question and alternatives | Decision status (proposed / approved / rejected / revoked / superseded); current authority or historical record | Rationale and evidence IDs | Approver role/date | Scope and dependencies |
 | --- | --- | --- | --- | --- | --- |
 
 ## Artifacts
 
-| ID | Deliverable / intended format | Version | Required / optional / not applicable (reason) | Production (missing / partial / produced; verification) | Review status and permitted use | Actual private location or inline handoff | Evidence / decision | Dependencies (IDs and versions) |
+| ID | Deliverable / intended format | Version | Required / optional / not applicable (reason) | Production (missing / partial / produced; verification) | Review status and permitted use | Actual private location or inline handoff | Evidence / decision | Dependencies (IDs, versions and required review/use status where relevant) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Use a row for each applicable promised output, not merely each file. Several outputs may share one document. Keep missing or partial outputs visible. Do not mark an artifact produced or saved until verified.
