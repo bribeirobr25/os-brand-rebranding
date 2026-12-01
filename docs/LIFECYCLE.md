@@ -1,6 +1,6 @@
 # Lifecycle: the step-by-step guide
 
-Complete the gates in the order required by their dependencies. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The owner chooses the language and format of deliverables.
+Complete the gates in the order required by their dependencies. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The owner chooses the language and format of deliverables. Use the [practical playbook](../playbooks/STEP-BY-STEP.md) for the detailed actions; this page is the short reference.
 
 ## P01 — Discovery & diagnosis
 Goal: understand the business, its starting point and the real problem.
@@ -42,22 +42,22 @@ Actions:
 Output: creative brief, candidate territories, comparison and selected direction.
 Gate G04: selected direction is traceable to strategy, tested within scope and approved for further development. No assumption of identity clearance.
 
-## P05 — Identity system
+## P05 — Brand identity
 Goal: develop a coherent identity and rules for its use.
 Actions:
 1. Explore naming where needed, review market/language fit, conduct preliminary searches, identify target jurisdictions and classes, and obtain appropriate IP review before public adoption.
 2. Develop visual and verbal identity, including logo where useful, typography, color, tone and recognition codes. Confirm asset rights and licenses.
-3. Test representative applications, accessibility, legibility, reproduction and relevant channels.
+3. Test representative applications, accessibility, legibility, reproduction and relevant channels; document physical and digital limitations separately.
 4. Consolidate guidelines, approved master assets and permitted uses. Keep candidates distinct from final assets.
 Output: identity kit, guidelines, rights and validation register.
 Gate G05: identity is approved for the specified use, with known limitations and rights risks recorded. Public use remains blocked until applicable clearance and rights requirements are met.
 
-## P06 — Offer & experience
+## P06 — Product, service & experience
 Goal: make the brand promise deliverable.
 Actions:
-1. Define products or services, specifications, customer benefits, quality, sourcing and delivery.
+1. Define products or services, portfolio status, specifications, customer benefits, quality, sourcing and delivery.
 2. Map discovery, evaluation, purchase, fulfillment, support and retention; include physical and digital touchpoints as relevant.
-3. Build content and storytelling around real capabilities; use fictional concepts only with appropriate labeling.
+3. Build content and storytelling around real capabilities, with a reusable creative guide and representative asset pilot; use fictional concepts only with appropriate labeling.
 4. Establish costs, pricing hypotheses, capacity and channel priorities. Define prototype and testing plans.
 Output: offer catalog, experience blueprint, content approach and operating assumptions.
 Gate G06: coherent offer and journey approved for testing; feasibility, claims and economics have evidence or a defined test.
@@ -72,10 +72,10 @@ Actions:
 Output: prototype records, test results, revised offer and risks.
 Gate G07: mandatory quality and safety tests pass for the intended scope, credible demand and feasibility evidence supports investment, and remaining limitations are explicit. If evidence is insufficient, continue learning rather than representing the offer as proven.
 
-## P08 — Technology & operations
+## P08 — Digital, technology & operations
 Goal: establish the means to deliver consistently.
 Actions:
-1. Choose channels and tools based on validated needs, budget, ownership, maintainability and security, including non-digital alternatives.
+1. Choose channels based on needs. If digital channels are useful, explore experience concepts and reusable design rules before choosing the simplest maintainable technology; include non-digital alternatives.
 2. Design operational processes, responsibilities, supply/service capacity, customer support, privacy and data handling.
 3. Evaluate real costs, unit economics and cash requirements; check rights, accessibility, regulatory and contractual obligations.
 4. Plan implementation, monitoring and incident response. Rebrand: prepare migration and rollback.

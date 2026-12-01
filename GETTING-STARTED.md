@@ -21,11 +21,11 @@ If using AI, share only the minimum information required and only with a service
 
 ## 3. Start the guided conversation
 
-Supply the assistant with the text of AGENTS.md, the operating model, lifecycle guide, and your own sanitized project state. For rebranding also supply the rebranding guide. If the assistant cannot open a link, paste the relevant text rather than asking it to guess.
+Share this public repository link with the assistant. Ask it to read README.md, AGENTS.md, the lifecycle and the practical playbook before starting. If the assistant cannot access the repository, paste those instructions or the relevant sections. For rebranding also provide the rebranding guide. Supply only authorized private information.
 
 Copy this prompt:
 
-> Act as my supervised brand development facilitator. Follow the supplied operating instructions and lifecycle. Help me choose Create or Rebrand, establish the appropriate depth, and begin discovery. Ask short, relevant questions in my language. Reuse answers I have already supplied. Explain what we are deciding and why. Distinguish evidence from assumptions. Recommend the next useful action and help me complete it. Do not move past a required approval gate without my explicit decision and the required evidence. Never publish or spend money without my permission. At the end of each work session provide an updated private project-state record.
+> I would like to use the methodology in this repository to create my brand or rebrand my existing business. Please guide me step by step, adapting the process to my business, resources and goals. Read the operating instructions and playbook, ask relevant questions in my language, and help me produce the actual deliverables. Keep project information private. Do not spend or publish without my approval. Save or provide a private state update so we can continue later.
 
 ## 4. Work in small increments
 
@@ -37,4 +37,4 @@ If blocked, ask the assistant to propose a low-risk way to obtain the missing ev
 
 A launch requires actual readiness, not simply completing the documents. After launch, review the metrics and open improvement items. A rebrand also requires monitoring the transition and preserving continuity for existing customers.
 
-Use the [lifecycle guide](docs/LIFECYCLE.md) for all ten phases. For an existing business, use [the rebranding route](docs/REBRANDING.md) as an overlay.
+Use the [lifecycle guide](docs/LIFECYCLE.md) for the overview and [practical playbook](playbooks/STEP-BY-STEP.md) for each phase. For an existing business, use [the rebranding route](docs/REBRANDING.md) as an overlay.

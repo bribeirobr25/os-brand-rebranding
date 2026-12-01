@@ -1,23 +1,26 @@
 # Development roadmap
 
-## Foundation candidate (v0.1)
-Define public boundaries, lifecycle, two routes, facilitator instructions, portable state, worksheets and trial protocol. Deliver as reviewable documentation. No autonomous runtime is claimed.
+The goal is a useful free method, not a new platform. Build on practical brand development processes, generalize them and fill missing steps.
 
-## Next increments
-1. Compare the foundation against public methods and conduct structured gap review, including business model, rights, accessibility and privacy.
-2. Expand phase playbooks with interview scripts, worked examples, evidence and gate checklists; add a machine-readable state contract if useful.
-3. Run documented synthetic scenarios, including state resumption, gate reopening and release blockers. Add lightweight automated structural checks where helpful.
-4. Conduct supervised real-world pilots in different sectors and both routes. Evaluate novice usability, completion, evidence quality and operational outcomes.
-5. Improve documentation and templates based on observed failures. Add translations and optional assistant/runtime adapters only where demonstrated needs justify them.
-6. Release v1.0 after independent review, successful pilot criteria, privacy review, reproducible checks and maintainer acceptance.
+1. Extract and consolidate reusable methods from practical brand, creative, offer and digital development.
+2. Incorporate gaps: discovery, customer evidence, commercial feasibility, rights, rebrand migration and measurement.
+3. Develop concise phase playbooks and reusable worksheets.
+4. Refine AI instructions so one assistant can guide the user step by step and preserve private project state.
+5. Walk through three contrasting fictional scenarios, including creation and rebranding; test resumption, privacy and release blockers.
+6. Fix observed problems and review usability with real users when available. Clearly distinguish simulated and real results.
+7. Publish v1.0 once the guide is coherent, checks are documented, known critical issues resolved and the maintainer approves release.
 
-No hosted application, paid dependency, deployment or AI provider lock-in is part of the foundation. The method must remain useful without automation.
+## Current status
 
-## Public methodological references
+Foundation and phase playbook candidate: stages 1–4 documented; initial fictional examples and manual documentation review supplied. Live assistant trials, user feedback and final release review remain pending. See [test scenarios](../tests/SCENARIOS.md) and [desk review](../tests/DESK-REVIEW.md).
 
-- [Design Council, Framework for Innovation](https://www.designcouncil.org.uk/resources/framework-for-innovation): iterative discovery, problem definition and exploration of solutions.
-- [U.S. Small Business Administration, Plan your business](https://www.sba.gov/counseling/plan-your-business/): research, business planning and economic feasibility. Localize requirements outside the United States.
-- [GOV.UK Service Manual, Discovery](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works) and [Alpha](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works): learning before implementation, prototype-based risk reduction and iteration. Adapt to commercial or non-government settings.
-- [WIPO, Check Availability](https://www.wipo.int/en/web/madrid-system/check-availability): preliminary trademark searching; not a substitute for appropriate jurisdiction-specific review.
+No application, mandatory multi-agent setup, paid service or elaborate infrastructure is required. Add new capabilities only to solve a demonstrated problem.
 
-These sources are references for comparison, not claims of endorsement, affiliation or wholesale adoption. This methodology uses original text; third-party materials retain their own rights.
+## Supplementary public references
+
+- [Design Council, Framework for Innovation](https://www.designcouncil.org.uk/resources/framework-for-innovation): iterative discovery and exploration.
+- [U.S. Small Business Administration, Plan your business](https://www.sba.gov/counseling/plan-your-business/): business planning and economic feasibility; localize outside the United States.
+- [GOV.UK Service Manual, Discovery](https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works) and [Alpha](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works): learning and prototyping before implementation.
+- [WIPO, Check Availability](https://www.wipo.int/en/web/madrid-system/check-availability): preliminary trademark searching; not a substitute for appropriate rights review.
+
+These are supplementary references, not endorsement or wholesale adoption. Third-party materials retain their own rights.

@@ -2,11 +2,11 @@
 
 An open, human-led methodology for building, transforming and evolving brands with AI assistance.
 
-**Status: v0.1 foundation candidate.** The workflow is ready for supervised trials, not yet validated across real businesses. This repository does not contain a hosted app, autonomous agent runtime or commercial success guarantee.
+**Status: v0.1 guided-method candidate.** The workflow is ready for supervised trials, not yet validated across real businesses. This repository does not contain a hosted app, autonomous agent runtime or commercial success guarantee.
 
 ## Start here
 
-1. Read [Getting started](GETTING-STARTED.md).
+1. Read [Getting started](GETTING-STARTED.md), or give your assistant this repository link and the starter prompt.
 2. Choose creation or rebranding, and select a suitable depth.
 3. Give your chosen assistant [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md) and [lifecycle guide](docs/LIFECYCLE.md).
 4. Copy the [project state template](templates/PROJECT-STATE.md) into a private workspace.
@@ -17,13 +17,15 @@ No specific AI provider, repository account, paid subscription or software insta
 
 ## What is inside
 
-- [Lifecycle](docs/LIFECYCLE.md): ten phases with practical actions and gates.
+- [Lifecycle](docs/LIFECYCLE.md): ten phases at a glance.
+- [Practical playbook](playbooks/STEP-BY-STEP.md): detailed guided actions for every phase.
+- [Fictional examples](examples/THREE-ROUTES.md): three different businesses using the same method.
 - [Operating model](docs/OPERATING-MODEL.md): roles, state, evidence, approval and tailoring.
 - [Rebranding route](docs/REBRANDING.md): audit, continuity, migration and rollback.
 - [AI instructions](AGENTS.md): portable facilitator contract.
 - [Project state template](templates/PROJECT-STATE.md): copy into private storage.
 - [Working templates](templates/WORKSHEETS.md): adaptable deliverables.
-- [Validation scenarios](tests/SCENARIOS.md): reproducible supervised pilot criteria.
+- [Validation scenarios](tests/SCENARIOS.md): supervised pilot criteria; [initial desk review](tests/DESK-REVIEW.md).
 - [References and roadmap](docs/ROADMAP.md): sources and release requirements.
 - [Public repository privacy policy](PRIVACY.md): read before contributing.
 
