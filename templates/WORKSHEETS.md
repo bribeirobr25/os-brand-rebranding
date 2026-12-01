@@ -64,3 +64,11 @@ Use these short records only when the corresponding activity is relevant. They e
 **Sample and QA record (P07–P09):** specification/version; inspection or test method; actual observation; acceptance criterion; pass/fail/inconclusive; evidence; corrective action; retest; authorized use.
 
 **Rebrand transition row (P01–P09):** current asset/touchpoint; preserve/refine/replace/retire/introduce; reason; replacement; customer impact; owner; dependency; verification; recovery; approval.
+
+## Delivery and recovery (use when needed)
+
+**Deliverable register:** use the project-state artifact table and the [delivery contract](../docs/DELIVERY.md); record applicability, intended format/use, actual result, version, dependencies, verification and approval. Do not duplicate the register for a small project.
+
+**Decision clarification:** exact option or artifact/version; user's clear decision or preference; unresolved portion; effect on downstream work; targeted question if needed. No approval inferred from silence or generic continuation.
+
+**Package handoff:** agreed scope; concise summary; artifact inventory with actual locations or inline contents; required outputs produced/reviewed/approved as applicable; pending or excluded outputs with reasons; actual evidence and release blockers; next actions and owners; current private state. Package completion and release readiness are separate.

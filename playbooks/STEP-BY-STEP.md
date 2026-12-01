@@ -1,6 +1,6 @@
 # Practical playbook: create or transform a brand
 
-Follow the ten phases in the [lifecycle](../docs/LIFECYCLE.md). Use this guide with the [worksheets](../templates/WORKSHEETS.md) and [private project state](../templates/PROJECT-STATE.md). The assistant asks questions, offers alternatives, helps make the actual deliverables and records decisions. Start with one question, not every question in this guide. Combine documents whenever that is easier.
+Follow the ten phases in the [lifecycle](../docs/LIFECYCLE.md). Use this guide with the [worksheets](../templates/WORKSHEETS.md) and [private project state](../templates/PROJECT-STATE.md). The assistant asks questions, offers alternatives, produces actual deliverables using available authorized capabilities, verifies and records them. Use the [delivery contract](../docs/DELIVERY.md) to select applicable outputs, acceptance checks and package completion; use the AI operating instructions for next-action selection and recovery. Start with one question, not every question in this guide. Combine documents whenever that is easier.
 
 The phases are a map, not a queue. Strategy, offer and creative development inform each other. Begin with the user's actual starting point, reconcile existing work, and open relevant phases in parallel. Track active phases, dependencies and next actions privately. Do not treat a concept, selected direction or sample as permission to launch. The lifecycle defines authoritative gate criteria; validation lines below reproduce them. For an existing business, also follow the [rebranding overlay](../docs/REBRANDING.md).
 
@@ -179,7 +179,7 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Validation (G09):** actual evidence of readiness, no unresolved mandatory blocker, explicit human release decision and approved scope. Document date and version. If not ready, hold.
 
-**Next:** P10. Never claim launch occurred without verified execution.
+**Next:** P10 once there is real operating evidence. If the agreed scope is a development or pre-launch package, deliver it using the delivery contract without pretending implementation or launch has happened. Never claim launch occurred without verified execution.
 
 ## P10 — Measurement & evolution
 

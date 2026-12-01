@@ -1,0 +1,50 @@
+# Delivery contract
+
+The AI is an execution partner. It produces applicable, actual deliverables rather than merely listing tasks. This contract supplements the [lifecycle](LIFECYCLE.md), [playbook](../playbooks/STEP-BY-STEP.md) and [AI instructions](../AGENTS.md). It does not change gate criteria or grant permissions. Work in the user's language and private workspace.
+
+## Agree what to deliver
+
+At discovery, identify the requested endpoint (development package, production preparation, implementation, authorized launch, or other scope), starting materials, offer type, channels, risk, resources and tool capabilities. Reuse verified existing work. Select the applicable outputs below and record them in the private project-state artifact register. Required means agreed for the scope or necessary for a truthful readiness claim; optional means useful but not committed; not applicable requires a reason. Add specialist outputs if the business requires them. Do not silently drop a required output because a tool fails. Essential projects combine outputs into a few documents rather than omit required substance. A small service need not have a physical BOM, packaging, recurring characters or a website.
+
+## Output and acceptance guide
+
+Use the relevant worksheets to produce these outputs. A single file may satisfy multiple output groups; a file count is not a completeness criterion. For each applicable output establish intended use, format, inputs, checks and review/approval requirements before producing it.
+
+| Phase | Output groups (adapt to scope) | Minimum contents and acceptance evidence |
+| --- | --- | --- |
+| P01 | Discovery brief and initial private state; existing-brand assessment if applicable | Business, objectives, starting assets, route, audience hypotheses, constraints, authority, success measures, known gaps, agreed scope. Owner confirms G01. |
+| P02 | Research and intelligence report; competitor/reference matrix; audience and commercial evidence | Questions, actual sources/dates, observations versus inference, meaningful comparators, opportunities, limitations, preliminary costs and next tests. Citations support material claims; inaccessible sources and primary research still pending are labeled. No fabricated interviews. |
+| P03 | Brand charter and positioning; commercial hypotheses; rebrand transformation decisions | Purpose, audience, need, promise, differentiation, proof, values, alternatives, exclusions, channels, costs/price assumptions and test plan. Coherent approved direction. |
+| P04 | Creative DNA, creative territories, moodboards or comparable visual studies where appropriate | Traceable idea, visual/verbal rules, emotional territory, comparable representative applications, evaluation criteria, feedback, selection and rationale. Produce actual visuals when required and authorized; text-only alternatives are labeled and agreed. |
+| P05 | Naming/rights review if relevant, identity system, master assets, Brand Book and identity QA | Name status, hierarchy, color/type/voice/imagery, master and export versions, use/spacing/variants, example applications, rights and actual test coverage. Editable source and intended export formats when applicable; generated raster concept is not final vector artwork. Guidelines and assets agree. |
+| P06 | Offer catalog/specifications, resource/BOM and sourcing if relevant, experience blueprint, brand world/content briefs | Offer versions/status, customer benefit, requirements, resources/costs, prioritized development, journey and touchpoint tests, genuine story, reference IDs, asset purposes and planned use. Separate concepts from validated offerings. |
+| P07 | Prototype/pilot artifacts, test records, creative assets and corrective actions | Route, method, predefined criteria, actual observed results, limitations, asset fidelity and rights, revisions and retests. Digital concept is not a physical or functional test. External tests remain pending until evidence exists. |
+| P08 | Final digital experience concept and design system if applicable, implementation/operations and go-to-market plan | Representative screens/flows or channel touchpoints, behavior/placeholder rules, accessibility checks, technology rationale, cost/capacity, acquisition/distribution, launch messages and assets, ownership, fulfillment/support, measures and transition if needed. Concept is not deployment. |
+| P09 | Implementation outputs only if authorized/in scope, launch or transition package, QA/readiness register | Versioned approved assets, actual implementation evidence when applicable, end-to-end checks, rights/safety/compliance, communications, recovery, authorization and unresolved blockers. No claim of release without actual verification. |
+| P10 | Measurement plan for pre-launch package; actual performance review after launch/operation | Metric definitions, baselines, targets, source/cadence, owners, improvement hypotheses. Actual values only when measured; no simulated business results passed off as real. |
+
+For rebranding include the current-brand audit, baseline, preserve/refine/replace/retire/introduce decisions, continuity and migration/rollback plan, with actual migration verification only if in scope. For a regulated or safety-sensitive activity identify the relevant jurisdiction, specialist, required evidence and responsible owner; a general assistant cannot confer professional or regulatory clearance.
+
+## Produce and verify
+
+- Research: browse or inspect authorized actual sources when available. Cite evidence and date; distinguish reported facts, direct observation, hypotheses and missing evidence. If browsing or data access fails, deliver an honest research brief or partial report and request specific sources rather than claim completed research.
+- Documents and data: create actual readable content, tables and calculations; use editable/downloadable formats when needed and supported. Check the contents, calculations, links and intended format. If only inline text is possible, deliver it clearly and mark any required file/export pending; agree a substitute with the owner instead of silently lowering the requirement.
+- Visuals and assets: create requested candidate boards, images, artwork or diagrams using authorized suitable tools. Check content, composition, dimensions/format, identity/offer fidelity and reference rights as applicable. Preserve editable masters when required and available. A prompt, description or candidate raster is not a finished requested asset or production master. If a visual tool or source is missing, deliver the brief or available alternative and record the missing artifact.
+- Prototypes and implementations: create only the authorized artifact; distinguish static concept, functional test and actual deployed/physical result. Record real tests and coverage. Do not invent physical tests, consumer validation or legal clearance.
+- Storage: use authorized private storage only; verify existence, readability, correct version and destination after creation when possible. Keep originals and approved versions; record actual locations. If a tool reports failure or uncertain completion, verify before retry and return recoverable content if necessary. Do not publish completed worksheets or private assets in the public method repository.
+
+Use the artifact register as the inventory. Distinguish draft, under review, approved for specified use, released, superseded or withdrawn from whether an output is missing, partial, actually produced and verified. A valid approval must refer to the current version and intended use. Revisit downstream artifacts and gates if material inputs change; preserve unaffected work and history. Verification may be manual when tools are limited; describe what was actually checked.
+
+## Assemble the package
+
+At the requested milestone provide a concise executive summary, the actual applicable deliverables (organized by phase or work area as useful), an inventory with actual links or inline contents, evidence/decision records, current private state, and a readiness/next-action summary. Group by discovery/research, strategy, identity, offer/experience/creative assets, digital/commercial/launch, validation and decisions. A compact combined document is sufficient where appropriate. Include rebrand audit and transition material when applicable. Do not impose a folder system.
+
+Use one of these package statuses, separately from commercial readiness:
+
+- **In progress:** agreed work remains.
+- **Partial handoff:** useful available outputs are delivered now, with missing/failed/blocked outputs and recovery actions clearly listed.
+- **Complete for agreed scope:** every required applicable output is actually present, readable/usable in the agreed format (including an explicitly accepted substitute), reviewed against its criteria, current with its dependencies and approved where required for its intended use. Optional exclusions are reasoned. External requirements outside the agreed endpoint remain visible with owner/next action. Do not change scope retrospectively to disguise a missing promised artifact.
+
+A development package can be complete with unresolved external implementation, legal or production tests if the agreed package does not claim that those tests or implementation are complete. If an unresolved check is required for a promised output or readiness claim, that output remains pending or partial. Commercial readiness and release authorization are evaluated separately under G09; neither package completion nor internal asset approval grants permission to launch. P10 real performance reporting requires real operations.
+
+Before declaring completion: reconcile the inventory with the original agreed scope and current decisions; inspect actual artifacts and versions, dependency/approval consistency, evidence and known gaps; verify the handoff is accessible to the owner; disclose any unresolved requirements; obtain the owner's acceptance of the package scope. Record the status and next action. If a required output remains absent, deliver a partial handoff instead of claiming completion.

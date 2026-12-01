@@ -12,6 +12,10 @@ Copy this file to private storage. Never fill it in within a public repository.
 - State version / previous confirmed version:
 - Last confirmed update:
 - Primary next action (one):
+- Requested completion scope (development / production preparation / implementation / release / other):
+- Available capabilities and permissions; missing capabilities:
+- Budget limit, spent, committed, currency; uncertain costs where relevant:
+- Current package status (in progress / partial handoff / complete for agreed scope); release readiness separately:
 
 ## Current governing requirements
 
@@ -54,13 +58,22 @@ Repeat a gate row for separately scoped offers or versions if necessary. Approve
 
 ## Artifacts
 
-| ID | Deliverable | Version | Status and permitted use | Private location | Evidence/decision |
-| --- | --- | --- | --- | --- | --- |
+| ID | Deliverable / intended format | Version | Required / optional / not applicable (reason) | Status and permitted use | Actual private location or inline handoff | Verification / evidence / decision | Dependencies (IDs and versions) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+
+Use a row for each applicable promised output, not merely each file. Several outputs may share one document. Keep missing or partial outputs visible. Do not mark an artifact produced or saved until verified.
 
 ## Risks and dependencies
 
 | ID | Risk or dependency | Impact | Owner role | Mitigation or next test | Status |
 | --- | --- | --- | --- | --- | --- |
+
+## Consequential action/recovery record (only when relevant)
+
+| Action ID | Intended scope/version and authorization | Cost estimate / commitment / actual | Outcome (not started / attempted / confirmed / failed / unknown) | Verification / safe next action |
+| --- | --- | --- | --- | --- |
+
+On an unknown outcome, verify actual state before retry; retain previous action history. No private credentials.
 
 ## Next session
 
