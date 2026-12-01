@@ -1,0 +1,36 @@
+# Brand & Rebrand AI Operating System
+
+An open, human-led methodology for building, transforming and evolving brands with AI assistance.
+
+**Status: v0.1 foundation candidate.** The workflow is ready for supervised trials, not yet validated across real businesses. This repository does not contain a hosted app, autonomous agent runtime or commercial success guarantee.
+
+## Start here
+
+1. Read [Getting started](GETTING-STARTED.md).
+2. Choose creation or rebranding, and select a suitable depth.
+3. Give your chosen assistant [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md) and [lifecycle guide](docs/LIFECYCLE.md).
+4. Copy the [project state template](templates/PROJECT-STATE.md) into a private workspace.
+5. Start with discovery and use the guide to complete one decision at a time.
+6. Review evidence, approve the appropriate gate and save the updated state privately.
+
+No specific AI provider, repository account, paid subscription or software installation is required to follow the method manually. AI services and external activities may have their own costs and privacy policies. Do not upload confidential material to a service without authorization.
+
+## What is inside
+
+- [Lifecycle](docs/LIFECYCLE.md): ten phases with practical actions and gates.
+- [Operating model](docs/OPERATING-MODEL.md): roles, state, evidence, approval and tailoring.
+- [Rebranding route](docs/REBRANDING.md): audit, continuity, migration and rollback.
+- [AI instructions](AGENTS.md): portable facilitator contract.
+- [Project state template](templates/PROJECT-STATE.md): copy into private storage.
+- [Working templates](templates/WORKSHEETS.md): adaptable deliverables.
+- [Validation scenarios](tests/SCENARIOS.md): reproducible supervised pilot criteria.
+- [References and roadmap](docs/ROADMAP.md): sources and release requirements.
+- [Public repository privacy policy](PRIVACY.md): read before contributing.
+
+The repository uses the existing [MIT license](LICENSE). External references retain their own rights. Do not submit real customer projects, proprietary materials or personal data.
+
+## Who is it for?
+
+Entrepreneurs, independent professionals, small businesses, established organizations and teams developing products or services. The system focuses on strategy, offer, identity, customer experience, delivery and learning rather than merely generating a logo.
+
+Contributions should be generic, original, reviewable and supported by evidence. Report confidential security concerns privately through a suitable channel, not in public issues.

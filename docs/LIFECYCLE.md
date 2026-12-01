@@ -1,0 +1,103 @@
+# Lifecycle: the step-by-step guide
+
+Complete the gates in the order required by their dependencies. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The owner chooses the language and format of deliverables.
+
+## P01 — Discovery & diagnosis
+Goal: understand the business, its starting point and the real problem.
+Actions:
+1. Ask what is being created or changed, why now, who is affected, what already exists and what success would mean.
+2. Identify products/services, current customers (if any), capabilities, constraints, budget range, time, markets and decision authority.
+3. Select Create/Rebrand and depth. For Rebrand begin the audit and baseline in REBRANDING.md.
+4. Document known facts, assumptions, gaps and immediate risks.
+Output: discovery brief, constraints, initial success measures, private state.
+Gate G01: owner confirms scope, route, depth, authority, constraints and measurable objectives. Unknowns have an investigation plan.
+
+## P02 — Research & intelligence
+Goal: understand customers, alternatives and market opportunity.
+Actions:
+1. Form research questions. Examine relevant direct and indirect alternatives, market signals and current customer behavior.
+2. Obtain primary evidence where practical: interviews, observed behavior, existing analytics or appropriately designed tests. Respect consent and data minimization.
+3. Compare competitor promises, experiences, pricing and differentiation without copying their identity.
+4. Identify unmet needs, audience hypotheses, uncertainty, costs and regulatory constraints.
+Output: research log, audience hypotheses, competitor matrix, preliminary economics.
+Gate G02: sources and limits documented, meaningful alternatives considered, evidence gaps prioritized. Unsupported assumptions remain explicitly unvalidated.
+
+## P03 — Brand strategy
+Goal: decide what the brand stands for and how it can create value.
+Actions:
+1. Define audience, problem, promise, value proposition, positioning and reasons to believe.
+2. Explore alternative strategic positions and assess relevance, differentiation, delivery capability and risks.
+3. Define offer hypotheses, basic economics, channels, measurement and ethical constraints.
+4. For Rebrand decide what to preserve, refine, replace, retire or introduce.
+Output: brand charter, positioning statement, commercial hypotheses and baseline.
+Gate G03: owner approves a coherent strategic direction and a test plan for material assumptions. No fabricated proof or unsupported claims.
+
+## P04 — Creative direction
+Goal: find an expression of the strategy.
+Actions:
+1. Generate distinct visual and verbal territories when multiple credible options exist.
+2. Compare them on the same representative offer, audience and channel; use a fair comparison and record criteria before choosing.
+3. Evaluate relevance, originality, legibility, consistency, cost and usability; gather target-audience feedback where feasible.
+4. Select a direction or iterate; preserve rejected options as history.
+Output: creative brief, candidate territories, comparison and selected direction.
+Gate G04: selected direction is traceable to strategy, tested within scope and approved for further development. No assumption of identity clearance.
+
+## P05 — Identity system
+Goal: develop a coherent identity and rules for its use.
+Actions:
+1. Explore naming where needed, review market/language fit, conduct preliminary searches, identify target jurisdictions and classes, and obtain appropriate IP review before public adoption.
+2. Develop visual and verbal identity, including logo where useful, typography, color, tone and recognition codes. Confirm asset rights and licenses.
+3. Test representative applications, accessibility, legibility, reproduction and relevant channels.
+4. Consolidate guidelines, approved master assets and permitted uses. Keep candidates distinct from final assets.
+Output: identity kit, guidelines, rights and validation register.
+Gate G05: identity is approved for the specified use, with known limitations and rights risks recorded. Public use remains blocked until applicable clearance and rights requirements are met.
+
+## P06 — Offer & experience
+Goal: make the brand promise deliverable.
+Actions:
+1. Define products or services, specifications, customer benefits, quality, sourcing and delivery.
+2. Map discovery, evaluation, purchase, fulfillment, support and retention; include physical and digital touchpoints as relevant.
+3. Build content and storytelling around real capabilities; use fictional concepts only with appropriate labeling.
+4. Establish costs, pricing hypotheses, capacity and channel priorities. Define prototype and testing plans.
+Output: offer catalog, experience blueprint, content approach and operating assumptions.
+Gate G06: coherent offer and journey approved for testing; feasibility, claims and economics have evidence or a defined test.
+
+## P07 — Prototyping & validation
+Goal: reduce risk before investment or release.
+Actions:
+1. Select the smallest representative experiments. Define acceptance criteria, sample and method before testing.
+2. Use sketches, simulations, physical samples or functional prototypes appropriate to risk.
+3. Test customer relevance, willingness to pay, usability, quality, safety and delivery feasibility as relevant. Record actual results, not guesses.
+4. Refine or reject failed options; scale only after evidence supports the decision.
+Output: prototype records, test results, revised offer and risks.
+Gate G07: mandatory quality and safety tests pass for the intended scope, credible demand and feasibility evidence supports investment, and remaining limitations are explicit. If evidence is insufficient, continue learning rather than representing the offer as proven.
+
+## P08 — Technology & operations
+Goal: establish the means to deliver consistently.
+Actions:
+1. Choose channels and tools based on validated needs, budget, ownership, maintainability and security, including non-digital alternatives.
+2. Design operational processes, responsibilities, supply/service capacity, customer support, privacy and data handling.
+3. Evaluate real costs, unit economics and cash requirements; check rights, accessibility, regulatory and contractual obligations.
+4. Plan implementation, monitoring and incident response. Rebrand: prepare migration and rollback.
+Output: operational plan, architecture where needed, financial and risk assumptions, readiness checklist.
+Gate G08: operating model is feasible, responsibilities and critical risks addressed, implementation scope approved. No paid actions implied.
+
+## P09 — Implementation & launch
+Goal: release the approved brand and offer safely.
+Actions:
+1. Implement only authorized scope; verify assets, content, integrations and delivery.
+2. Test the end-to-end customer journey, claims, pricing, fulfillment, accessibility, security and support as relevant.
+3. Check all mandatory release blockers: offer readiness, rights, lawful claims, operational readiness, consent, data protection, and rebrand continuity.
+4. Prepare launch communications, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action.
+Output: release checklist, launch or transition plan, approved assets and evidence.
+Gate G09: actual evidence of readiness, no unresolved mandatory blocker, explicit human release decision and approved scope. Document date and version. If not ready, hold.
+
+## P10 — Measurement & evolution
+Goal: learn from real operations and improve the brand.
+Actions:
+1. Compare results with baseline and agreed targets: awareness, qualified interest, conversion, customer satisfaction, retention, profitability or relevant mission outcomes.
+2. Investigate discrepancies, complaints, defects and unmet needs.
+3. Prioritize improvements; form experiments and revisit earlier gates when necessary.
+4. Record lessons, new risks and the next review cadence.
+Output: performance record, improvement backlog, updated state.
+Gate G10: owner reviews evidence and approves next iteration or closure. This is a recurring review, not an end to brand development.
