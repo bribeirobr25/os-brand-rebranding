@@ -2,7 +2,7 @@
 
 An open, human-led methodology for building, transforming and evolving brands with AI assistance.
 
-**Status: v0.1 guided-method candidate.** The workflow is ready for supervised trials, not yet validated across real businesses or independently verified end to end. This repository does not contain a hosted app, autonomous agent runtime or commercial success guarantee.
+**Version: v0.9.0-beta (Public Beta).** Free and available for practical use under the MIT license. The methodology has undergone documentation review, computational stress testing and regression checks. Independent end-to-end AI trials and real-business validation have not been performed; results depend on the assistant's capabilities, evidence and user decisions. This is a guided methodology, not a hosted app, autonomous agent runtime or commercial success guarantee. See the [release notes](RELEASE-NOTES.md).
 
 ## Start here
 
@@ -27,7 +27,8 @@ No specific AI provider, repository account, paid subscription or software insta
 - [Project state template](templates/PROJECT-STATE.md): copy into private storage.
 - [Working templates](templates/WORKSHEETS.md): adaptable deliverables.
 - [Validation scenarios](tests/SCENARIOS.md): supervised pilot criteria; [desk review and stress-test record](tests/DESK-REVIEW.md). Optional maintainer simulation: `node tests/stress.mjs` (no AI or paid services; not a user prerequisite).
-- [References and roadmap](docs/ROADMAP.md): sources and release requirements.
+- [References and roadmap](docs/ROADMAP.md): sources and future improvements.
+- [Release notes](RELEASE-NOTES.md): version, capabilities and validation scope.
 - [Public repository privacy policy](PRIVACY.md): read before contributing.
 
 The repository uses the existing [MIT license](LICENSE). External references retain their own rights. Do not submit real customer projects, proprietary materials or personal data.

@@ -1,5 +1,7 @@
 # Getting started
 
+This guide applies to v0.9.0-beta (Public Beta). You can use the methodology now; review important outputs and check the assistant's actual capabilities. The beta is not a guarantee of successful execution or commercial readiness. See [release notes](RELEASE-NOTES.md).
+
 You do not need to be a designer or a developer. Begin with a private notebook or document and an AI assistant if available.
 
 ## 1. Establish your project

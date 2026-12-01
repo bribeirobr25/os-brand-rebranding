@@ -2,7 +2,7 @@
 
 Copy this file to private storage. Never fill it in within a public repository.
 
-- Methodology version: v0.1 candidate
+- Methodology version: v0.9.0-beta (Public Beta)
 - Project ID (private):
 - Mode: Create / Rebrand
 - Depth: Essential / Professional / Advanced
