@@ -15,7 +15,7 @@ Copy this file to private storage. Never fill it in within a public repository.
 - Requested completion scope (development / production preparation / implementation / release / other):
 - Available capabilities and permissions; missing capabilities:
 - Budget limit, spent, committed, currency; uncertain costs where relevant:
-- Current package status (in progress / partial handoff / complete for agreed scope); release readiness separately:
+- Current package status (in progress / partial handoff / complete for agreed scope), package version and owner acceptance evidence if applicable; release readiness separately:
 
 ## Current governing requirements
 
