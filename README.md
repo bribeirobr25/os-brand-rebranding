@@ -2,13 +2,13 @@
 
 An open, human-led methodology for building, transforming and evolving brands with AI assistance.
 
-**Status: v0.1 guided-method candidate.** The workflow is ready for supervised trials, not yet validated across real businesses. This repository does not contain a hosted app, autonomous agent runtime or commercial success guarantee.
+**Status: v0.1 guided-method candidate.** The workflow is ready for supervised trials, not yet validated across real businesses or independently verified end to end. This repository does not contain a hosted app, autonomous agent runtime or commercial success guarantee.
 
 ## Start here
 
 1. Read [Getting started](GETTING-STARTED.md), or give your assistant this repository link and the starter prompt.
 2. Choose creation or rebranding, and select a suitable depth.
-3. Ask the assistant to read [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md), [authoritative lifecycle](docs/LIFECYCLE.md), [practical playbook](playbooks/STEP-BY-STEP.md), relevant [worksheets](templates/WORKSHEETS.md) and, for an existing brand, the [rebranding guide](docs/REBRANDING.md). If link access is unavailable, supply the relevant text.
+3. Ask the assistant to read [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md), [authoritative lifecycle](docs/LIFECYCLE.md), [practical playbook](playbooks/STEP-BY-STEP.md), [delivery contract](docs/DELIVERY.md), relevant [worksheets](templates/WORKSHEETS.md) and, for an existing brand, the [rebranding guide](docs/REBRANDING.md). If link access is unavailable, supply the relevant text.
 4. Copy the [project state template](templates/PROJECT-STATE.md) into a private workspace.
 5. Start with discovery and use the guide to complete one decision at a time.
 6. Review evidence, approve the appropriate gate and save the updated state privately.
@@ -22,10 +22,11 @@ No specific AI provider, repository account, paid subscription or software insta
 - [Fictional examples](examples/THREE-ROUTES.md): three different businesses using the same method.
 - [Operating model](docs/OPERATING-MODEL.md): roles, state, evidence, approval and tailoring.
 - [Rebranding route](docs/REBRANDING.md): audit, continuity, migration and rollback.
-- [AI instructions](AGENTS.md): portable facilitator contract.
+- [AI instructions](AGENTS.md): portable execution and decision protocol.
+- [Delivery contract](docs/DELIVERY.md): applicable outputs, verification, package assembly and definition of done.
 - [Project state template](templates/PROJECT-STATE.md): copy into private storage.
 - [Working templates](templates/WORKSHEETS.md): adaptable deliverables.
-- [Validation scenarios](tests/SCENARIOS.md): supervised pilot criteria; [initial desk review](tests/DESK-REVIEW.md).
+- [Validation scenarios](tests/SCENARIOS.md): supervised pilot criteria; [desk review and stress-test record](tests/DESK-REVIEW.md). Optional maintainer simulation: `node tests/stress.mjs` (no AI or paid services; not a user prerequisite).
 - [References and roadmap](docs/ROADMAP.md): sources and release requirements.
 - [Public repository privacy policy](PRIVACY.md): read before contributing.
 

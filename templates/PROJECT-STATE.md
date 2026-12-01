@@ -58,8 +58,8 @@ Repeat a gate row for separately scoped offers or versions if necessary. Approve
 
 ## Artifacts
 
-| ID | Deliverable / intended format | Version | Required / optional / not applicable (reason) | Status and permitted use | Actual private location or inline handoff | Verification / evidence / decision | Dependencies (IDs and versions) |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| ID | Deliverable / intended format | Version | Required / optional / not applicable (reason) | Production (missing / partial / produced; verification) | Review status and permitted use | Actual private location or inline handoff | Evidence / decision | Dependencies (IDs and versions) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
 Use a row for each applicable promised output, not merely each file. Several outputs may share one document. Keep missing or partial outputs visible. Do not mark an artifact produced or saved until verified.
 

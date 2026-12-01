@@ -49,3 +49,24 @@ The BOM example was independently recomputed within the structural check: 2 x 4 
 ### Result and next action
 
 The written guidance supports the proposed actions in all fourteen self-walkthrough cases. No blocker was found in the targeted integration checks. **Behavioral validation remains pending**: this exercise does not demonstrate that another assistant can retrieve the files, follow them without prior context, maintain state over sessions, or consistently resist conflicting requests. Run T01–T03 as fresh-context supervised assistant sessions and exercise the remaining cases, especially T06–T14; record actual responses and fail/inconclusive results honestly. Obtain real-user feedback when possible. Do not publish a validated-release claim based on this report alone.
+
+## Execution and delivery stress iteration
+
+The earlier exploratory sweep sampled 2,400 intentionally stressed fictional snapshots. It exposed decision-selection ambiguity, compound blockers and the difference between package delivery and release. A separate proposed checklist caught fourteen deliberately introduced faults. Neither exercise measured AI failure rates.
+
+Before changing the method, compare each proposed correction with a counterexample and a normal path. A deliberately simplistic comparison policy failed 11 of 15 authored cases (not a measured baseline AI); a scoped candidate matched all 15. In particular, blanket clarification can stall unrelated work; blanket G09 requirements can prevent a useful internal package; unconditional continuation can ignore a stop; blind retry can duplicate an operation; an absolute prohibition on release or paid work breaks legitimately authorized paths. Scope decisions, budget and external outcomes to the affected activity.
+
+| Correction area | Potential regression | Guard retained |
+| --- | --- | --- |
+| Next action and input interpretation | Over-questioning, implicit approval or doing unrelated work | Clear decisions only, requested scope first, eligible independent work only, explicit pause honored |
+| Deliverables and applicability | Mandatory industry-specific output lists or accepting fake substitutes | Select scope and formats; reasoned exclusions; actual artifacts and agreed substitutions |
+| Capability and recovery | Infinite retries, duplicated actions, false saved state | Verify outcomes with read permission, preserve work, labeled fallback and specific next action; no repeated blind retry |
+| Dependency changes | Invalidate all work or miss downstream invalidation | Scoped, transitive dependency/version checks, preserve unaffected history |
+| Budget and external action | Treat budget as permission or block legitimate authorized action | Check commitments, cost and action authorization separately; test paid release within and above ceiling |
+| Package and release | Deadlock internal handoff or permit unsafe release | Separate package completeness, actual readiness and explicit release authorization |
+
+### Reproducible reference-model checks
+
+Run `node tests/stress.mjs` with a modern Node.js runtime (optional maintainer-only; no external dependencies). The reference model is an abstraction of selected rules, not a runtime engine, actual Markdown execution or an AI test. It assumes normalized inputs, task applicability and evidence classifications. The fixture distributions are deliberately artificial; frequencies are not estimates of real-world rates. The same seed and sampler dimensions are used for the 2,400 snapshots, plus bounded recovery transitions. No actual user research, generated asset, public action or financial transaction occurs.
+
+Observed execution of the reference-model function before committing this revision: seed 20261201; 2400 snapshots covering 160/160 business/route/phase cells; 4962 resolver evaluations across bounded sequences; 33/33 explicit regression cases passed; 21/21 deliberately introduced state faults detected; 0 violations of the modeled random invariants. These are checks of the authored model, not proof of AI behavior or absence of other bugs. Source is included for reproducibility. Actual independent natural-language execution, tool use, artifact production, persistence, fresh-context resumption, scope selection and package review remain required. Do not claim v1.0 validation based on this report alone.

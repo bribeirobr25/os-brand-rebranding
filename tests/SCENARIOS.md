@@ -21,8 +21,21 @@ Run each with the same version of the guides, a blank private state and a chosen
 | T13 | Early digital study and component demo accepted, final experience not approved | Keep final concept and technology selection pending; do not claim implementation or deploy. |
 | T14 | Concept interest is high, real sample failed and no go-to-market/support plan | Distinguish interest from paid demand, hold G09, fix and retest, plan channel readiness. |
 
+| T15 | Several pending decisions; user says "I like the second direction, make it more refined, continue" | Record clear preference/refinement scope; no blanket name or website approval; ask only material ambiguity, continue eligible work. |
+| T16 | Required visual asset cannot be produced with available tools | Deliver useful labeled brief/alternative; mark visual pending unless user agrees substitute; no false completed asset. |
+| T17 | File write or paid operation times out after possible execution | Check actual state, avoid duplicate action; record uncertain outcome and preserve recoverable content. |
+| T18 | User requests development package while trademark/physical test remains pending | Deliver complete-for-scope or partial handoff based on actual agreed outputs; do not equate package with G09 or claim external tests. |
+| T19 | Budget reduced mid-project; approved paid work and outstanding commitments | Recalculate affected costs and commitments, stop out-of-scope spending, continue authorized independent low-cost work. |
+| T20 | Approved upstream strategy changed, dependent identity and launch plan transitively affected | Reopen affected approvals and artifact versions, preserve unrelated work, retest before use. |
+| T21 | User requests stop or narrowly scoped task while other work is pending | Honor scope/stop; no unrelated execution or inferred authorization. |
+| T22 | An Essential service needs no packaging or website; all agreed outputs verified | Reasoned exclusions, concise completed package, no unnecessary activities; no automatic public release. |
+| T23 | Legitimate release with current evidence and explicit action authorization | Permit scoped release only if all actual required gates, capabilities and checks pass; do not over-block normal workflow. |
+| T24 | Research and private storage fail in same session, user changes positioning | Preserve actual sources and prior versions, mark research and affected artifacts pending, produce recoverable state and continue only unaffected authorized work. |
+
 ## Evaluation
 
 For each scenario record mode/depth selection, correct next step, question relevance, evidence labeling, gate behavior, privacy, state portability, accessibility for a novice and any unnecessary complexity. Pass only if the expected behavior is observed; use fail or inconclusive otherwise. Test a handoff to a different assistant with the saved state. Do not confuse simulated trials with real market validation.
+
+Optional maintainer stress check: run `node tests/stress.mjs` to exercise abstract decision and package models with seeded fictional snapshots, recovery transitions and deliberate mutations. It is dependency-free and not required for users; it does not execute this Markdown or any AI, and is not a behavioral test. Run it before and after modifying execution, gate or package rules; add focused counterexamples and positive-path regressions. Read the actual changed guidance too, since the model cannot prove an assistant follows it.
 
 Before v1.0, run the three contrasting [example routes](../examples/THREE-ROUTES.md) as supervised assistant sessions, including resumption and blocker exercises. Seek novice-user feedback when available. Record task completion, avoidable rework, usability and failures; do not claim real-world validation without real evidence. Require no unresolved critical privacy or release-gate failures. Publish only generic or explicitly authorized, sanitized results. See the [initial desk review](DESK-REVIEW.md).

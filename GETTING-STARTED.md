@@ -21,20 +21,20 @@ If using AI, share only the minimum information required and only with a service
 
 ## 3. Start the guided conversation
 
-Share this public repository link with the assistant. Ask it to read README.md, AGENTS.md, the operating model, authoritative lifecycle and practical playbook before starting; use relevant worksheets and the private state. If the assistant cannot access the repository, paste those instructions or the relevant sections. For rebranding also provide the rebranding guide. Supply only authorized private information.
+Share this public repository link with the assistant. Ask it to read README.md, AGENTS.md, the operating model, authoritative lifecycle, practical playbook and [delivery contract](docs/DELIVERY.md) before starting; use relevant worksheets and the private state. The assistant should identify its available capabilities and propose an appropriate delivery scope rather than demand technical setup. If the assistant cannot access the repository, paste those instructions or the relevant sections. For rebranding also provide the rebranding guide. Supply only authorized private information.
 
 Copy this prompt:
 
-> I would like to use the methodology in this repository to create my brand or rebrand my existing business. Please guide me step by step, adapting the process to my business, resources and goals. Read the operating instructions and playbook, ask relevant questions in my language, and help me produce the actual deliverables. Keep project information private. Do not spend or publish without my approval. Save or provide a private state update so we can continue later.
+> I would like to use the methodology in this repository to create my brand or rebrand my existing business. Please guide me step by step, adapting the process to my business, resources and goals. Read the operating instructions and playbook, ask relevant questions in my language, and perform the authorized work using your available capabilities, producing the actual deliverables and asking me for meaningful decisions. Keep project information private. Do not spend or publish without my approval. Save or provide a private state update so we can continue later.
 
 ## 4. Work in small increments
 
 Answer the discovery questions, review the first brief and approve or revise it. If work already exists, reconcile governing documents and decisions rather than start over. Progress through the relevant phases, allowing offer and creative exploration to run in parallel. Explore more than one direction before selecting a creative concept. Use the lowest-cost credible experiment before scaling. Keep your project state updated so you can resume with another assistant or work manually.
 
-If blocked, ask the assistant to propose a low-risk way to obtain the missing evidence. Do not mistake a polished draft for a tested result.
+The assistant should perform useful authorized work without waiting for repeated prompts, ask at meaningful decision points, and continue unaffected work when appropriate. If blocked, it should identify the missing capability/evidence, a practical alternative and the next required action. Do not mistake a polished draft for a tested result.
 
 ## 5. Finish and keep improving
 
-A launch requires actual readiness, not simply completing the documents. After launch, review the metrics and open improvement items. A rebrand also requires monitoring the transition and preserving continuity for existing customers.
+Ask the assistant to assemble and verify the agreed brand or rebrand package. A development package can be complete for its stated scope while external launch requirements remain pending. A launch requires actual readiness, not simply completing the documents. After launch, review the metrics and open improvement items. A rebrand also requires monitoring the transition and preserving continuity for existing customers.
 
 Use the [lifecycle guide](docs/LIFECYCLE.md) for the overview and [practical playbook](playbooks/STEP-BY-STEP.md) for each phase. For an existing business, use [the rebranding route](docs/REBRANDING.md) as an overlay.
