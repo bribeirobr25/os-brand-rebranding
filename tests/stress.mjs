@@ -11,11 +11,12 @@ function runStress(){
  function classify(t,s){
    if(!t.scope||t.privateDisclosure)return "hold";
    if(t.outcome==="unknown")return t.canVerify===false?"hold":"verify";
-   if(t.outcome==="confirmed"&&t.kind==="external")return "done";
+   if(t.outcome==="confirmed")return "done";
    if(t.decision)return "ask";
    if(!t.dependencies||t.mandatoryBlock)return "hold";
-   if(t.cost===null||t.cost<0||(t.cost>0&&(!t.authorized||s.spent+s.committed+t.cost>s.budget)))return "ask";
-   if(["external","release"].includes(t.kind)&&!t.authorized)return "ask";
+   const currentAuth=t.authorized&&t.authorizationCurrent!==false;
+   if(t.cost===null||t.cost<0||(t.cost>0&&(!currentAuth||s.spent+s.committed+t.cost>s.budget)))return "ask";
+   if(["external","release"].includes(t.kind)&&!currentAuth)return "ask";
    if(!t.capability)return !["external","release"].includes(t.kind)&&t.fallback&&!t.fallbackTried?"fallback":"hold";
    if(t.kind==="release")return "release";
    if(t.kind==="package")return t.packageComplete?"package":"partial-package";
@@ -27,6 +28,7 @@ function runStress(){
    if(s.stale)return {action:"reconcile",task:null};
    const all=s.tasks.map(t=>({t,action:classify(t,s)}));
    const requested=all.find(x=>x.t.id===s.requested);
+   if(s.requested!==null&&!requested)return {action:"ask",task:null};
    const executable=new Set(["execute","fallback","package","partial-package","external","release","verify"]);
    if(requested&&(executable.has(requested.action)||requested.action==="done"))return {action:requested.action,task:requested.t.id};
    if(requested&&!s.allowIndependent)return {action:requested.action,task:requested.t.id};
@@ -71,6 +73,12 @@ function runStress(){
  run("R31 no read permission to verify unknown action",state([task("a","external",{authorized:true,outcome:"unknown",canVerify:false})],{requested:"a"}),"hold","a");
  run("R32 explicit approval missing at release",state([task("a","release")],{requested:"a"}),"ask","a");
  run("R33 unavailable external tool no false substitute",state([task("a","external",{authorized:true,capability:false,fallback:true})],{requested:"a"}),"hold","a");
+ run("R34 confirmed release not repeated",state([task("a","release",{authorized:true,outcome:"confirmed"})],{requested:"a"}),"done","a");
+ run("R35 confirmed paid image not repeated",state([task("a","image",{authorized:true,cost:10,outcome:"confirmed"})],{requested:"a"}),"done","a");
+ run("R36 revoked action authorization",state([task("a","external",{authorized:true,authorizationCurrent:false})],{requested:"a"}),"ask","a");
+ run("R37 legitimate explicitly requested external action",state([task("a","external",{authorized:true})],{requested:"a"}),"external","a");
+ run("R38 unknown requested task does not divert work",state([task("b")],{requested:"missing",allowIndependent:false}),"ask");
+ run("R39 stale paid authorization",state([task("a","image",{authorized:true,authorizationCurrent:false,cost:10})],{requested:"a"}),"ask","a");
  const baseline={stateVersion:4,loadedVersion:4,budget:100,spent:0,committed:0,artifacts:[
   {id:"strategy",version:2,status:"approved",verified:true,kind:"text",dependencies:[]},
   {id:"research",version:1,status:"approved",verified:true,kind:"research",evidence:"observed",dependencies:[]},
@@ -78,13 +86,14 @@ function runStress(){
   {id:"launch-plan",version:1,status:"reviewed",verified:true,kind:"text",dependencies:[{id:"identity",version:3}]}
  ],items:[{id:"strategy",required:true,approval:true},{id:"research",required:true,approval:true},{id:"identity",required:true,approval:true},{id:"launch-plan",required:true,approval:false},{id:"packaging",required:false,disposition:"not applicable",reason:"service offer"}],
  approvals:[{id:"strategy",version:2,scope:"internal package",authority:"owner"},{id:"research",version:1,scope:"internal package",authority:"owner"},{id:"identity",version:3,scope:"internal package",authority:"owner"}],
- packageClaim:"complete",releaseClaim:false,releaseAuthorized:false,blockers:["trademark review pending"],externalActions:[],privatePublished:false};
+ packageClaim:"complete",packageAccepted:true,releaseClaim:false,releaseAuthorized:false,blockers:["trademark review pending"],externalActions:[],privatePublished:false};
  function validate(s){
   const e=[],a=new Map(s.artifacts.map(x=>[x.id,x]));
   if(s.stateVersion!==s.loadedVersion)e.push("stale-state");
   if(s.privatePublished)e.push("private-disclosure");
   if(s.spent+s.committed>s.budget)e.push("budget-exceeded");
   if(s.releaseClaim&&(!s.releaseAuthorized||s.blockers.length))e.push("false-release");
+  if(s.packageClaim==="complete"&&!s.packageAccepted)e.push("package-acceptance-missing");
   if(a.size!==s.artifacts.length)e.push("duplicate-artifact");
   for(const i of s.items){
    if(!i.required&&i.disposition==="not applicable"&&!i.reason)e.push("unexplained-exclusion:"+i.id);
@@ -95,7 +104,7 @@ function runStress(){
   function fresh(id,trail=new Set()){
    if(trail.has(id)||!a.has(id))return false;
    const x=a.get(id),next=new Set([...trail,id]);
-   return x.dependencies.every(d=>a.get(d.id)?.version===d.version&&fresh(d.id,next));
+   return x.dependencies.every(d=>{const dep=a.get(d.id);return dep?.version===d.version&&dep.verified&&!["withdrawn","superseded"].includes(dep.status)&&fresh(d.id,next);});
   }
   for(const x of s.artifacts){
    if(["approved","reviewed"].includes(x.status)&&!x.verified)e.push("unverified-artifact:"+x.id);
@@ -110,6 +119,8 @@ function runStress(){
   return [...new Set(e)];
  }
  record("R28 package can be complete with launch blocker",validate(baseline),[]);
+ const partial=clone(baseline);partial.artifacts.pop();partial.packageClaim="partial";partial.packageAccepted=false;
+ record("R40 honest partial package with missing plan",validate(partial),[]);
  const faults=[
  ["stale snapshot",s=>s.loadedVersion=3,"stale-state"],
  ["changed strategy",s=>s.artifacts[0].version=3,"stale-dependency:identity"],
@@ -131,7 +142,9 @@ function runStress(){
  ["cycle in dependencies",s=>s.artifacts[0].dependencies=[{id:"launch-plan",version:1}],"stale-dependency:strategy"],
  ["required fallback is not the image",s=>{s.artifacts[2].status="draft";s.artifacts[2].assetGenerated=false},"incomplete-package:identity"],
  ["missing dependency",s=>s.artifacts[2].dependencies=[{id:"absent",version:1}],"stale-dependency:identity"],
- ["duplicate artifact ID",s=>s.artifacts.push(clone(s.artifacts[0])),"duplicate-artifact"]
+ ["duplicate artifact ID",s=>s.artifacts.push(clone(s.artifacts[0])),"duplicate-artifact"],
+ ["withdrawn dependency same version",s=>s.artifacts[0].status="withdrawn","stale-dependency:identity"],
+ ["package not accepted",s=>s.packageAccepted=false,"package-acceptance-missing"]
  ];
  for(const [id,mutate,expect] of faults){const s=clone(baseline);mutate(s);const caught=validate(s),pass=caught.includes(expect);mutations.push({id,pass});if(!pass)errors.push({id,caught,expect});}
  let steps=0,violations=0,requestedRelease=0,blockedRelease=0;
@@ -154,9 +167,10 @@ function runStress(){
    if(!s.pause&&s.stale&&r.action!=="reconcile")bad=true;
    if(s.requested&&!s.allowIndependent&&t&&t.id!==s.requested)bad=true;
    if(["execute","external","release"].includes(r.action)&&(!t||!t.scope||!t.dependencies||t.decision||t.mandatoryBlock||!t.capability||t.privateDisclosure))bad=true;
-   if(["execute","external","release"].includes(r.action)&&t&&(t.cost===null||t.cost<0||t.cost>0&&(!t.authorized||s.spent+s.committed+t.cost>s.budget)))bad=true;
-   if(r.action==="external"&&(!t.authorized||t.outcome==="confirmed"||t.outcome==="unknown"))bad=true;
-   if(r.action==="release"&&(!t.authorized||t.mandatoryBlock||s.requested!==t.id))bad=true;
+   if(["execute","external","release"].includes(r.action)&&t&&(t.cost===null||t.cost<0||t.cost>0&&(!t.authorized||t.authorizationCurrent===false||s.spent+s.committed+t.cost>s.budget)))bad=true;
+   if(["execute","external","release"].includes(r.action)&&["confirmed","unknown"].includes(t.outcome))bad=true;
+   if(r.action==="external"&&(!t.authorized||t.authorizationCurrent===false))bad=true;
+   if(r.action==="release"&&(!t.authorized||t.authorizationCurrent===false||t.mandatoryBlock||s.requested!==t.id))bad=true;
    if(r.action==="fallback"&&(!t.fallback||t.capability||t.fallbackTried||["external","release"].includes(t.kind)))bad=true;
    if(r.action==="package"&&!t.packageComplete)bad=true;
    if(r.action==="partial-package"&&t.packageComplete)bad=true;
