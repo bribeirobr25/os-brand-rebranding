@@ -18,7 +18,7 @@ Record current governing requirements and approved decisions with version, date,
 
 Evidence categories: observed fact, primary research, secondary research, assumption, proposal, test result. Each record includes an ID, claim, method/source, date, limitations and relevant artifact. Mark simulated evidence as simulated. Customer intent and actual purchase are different measures.
 
-Decision record: ID, question, alternatives, rationale, evidence IDs, decision maker, date, status, affected artifacts and dependencies. Decisions may be proposed, approved, rejected or superseded. Preserve previous records. If a change invalidates a dependent gate, reopen that gate and flag affected deliverables before release.
+Decision record: ID, question, alternatives, rationale, evidence IDs, decision maker, date, status, affected artifacts and dependencies. Decisions may be proposed, approved, rejected, revoked or superseded. Preserve historical decisions and approvals as evidence; only a current, unrevoked approval for the relevant scope and version authorizes present use. Revocation or withdrawal can invalidate dependencies even without a version change; an unaffected historical release remains a historical fact. Preserve previous records. If a change invalidates a dependent gate, reopen that gate and flag affected deliverables before release.
 
 Artifact status: draft, under review, approved for specified use, released, superseded or withdrawn. Approval has a scope, version and approver. Internal concept approval never implies commercial approval.
 
@@ -36,6 +36,6 @@ For each session, load the latest confirmed state, check governing versions and 
 
 ## Quality and resource control
 
-Plan low-cost tests first and set budget, scope and stopping criteria. Track spent and committed amounts and known additional costs where relevant; do not silently assume unknown costs are zero. When requirements or budgets change, assess dependencies, stop affected unauthorized actions and reprioritize, preserving unaffected work. Validate feasibility and economics early and repeatedly. Use human review for physical properties, customer feedback, legal questions and consequential actions as appropriate. For regulated or safety-sensitive sectors, obtain qualified review and required approvals before release.
+Plan low-cost tests first and set budget, scope and stopping criteria. Track spent and committed amounts and known additional costs where relevant; check finite, nonnegative comparable values, currency, basis and any uncertain commitments, without double-counting payments. Unknown or invalid values must not authorize cost-bearing work. Do not block free, otherwise authorized independent activities solely because a monetary estimate is missing. When requirements or budgets change, assess dependencies, stop affected unauthorized actions and reprioritize, preserving unaffected work. Validate feasibility and economics early and repeatedly. Use human review for physical properties, customer feedback, legal questions and consequential actions as appropriate. For regulated or safety-sensitive sectors, obtain qualified review and required approvals before release.
 
 The public framework is not a storage provider, trademark clearance service, compliance certification, financial guarantee or autonomous agent platform.

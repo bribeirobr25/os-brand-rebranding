@@ -16,6 +16,8 @@ Copy this file to private storage. Never fill it in within a public repository.
 - Available capabilities and permissions; missing capabilities:
 - Budget limit, spent, committed, currency; uncertain costs where relevant:
 - Current package status (in progress / partial handoff / complete for agreed scope), package version and owner acceptance evidence if applicable; release readiness separately:
+- Confirmed delivery commitment: scope version, agreed required output IDs, intended formats/uses and acceptance requirements; decision reference. Preserve original and approved amendments (changes, rationale, decision IDs) in decision history.
+- Accepted package snapshot(s): package version, scope version, exact delivered output IDs/versions, owner acceptance reference, handoff location/access status. Preserve historical acceptance; review revised scope or materially changed delivered contents.
 
 ## Current governing requirements
 
@@ -53,7 +55,7 @@ Repeat a gate row for separately scoped offers or versions if necessary. Approve
 
 ## Decision history
 
-| ID | Question and alternatives | Status | Rationale and evidence IDs | Approver role/date | Scope and dependencies |
+| ID | Question and alternatives | Status (current / historical; revoked or superseded where relevant) | Rationale and evidence IDs | Approver role/date | Scope and dependencies |
 | --- | --- | --- | --- | --- | --- |
 
 ## Artifacts
@@ -70,10 +72,10 @@ Use a row for each applicable promised output, not merely each file. Several out
 
 ## Consequential action/recovery record (only when relevant)
 
-| Action ID | Intended scope/version and authorization | Cost estimate / commitment / actual | Outcome (not started / attempted / confirmed / failed / unknown) | Verification / safe next action |
+| Operation ID / attempt ID | Intended scope/version and current authorization | Cost estimate / commitment / actual | Outcome (not started / attempted / confirmed / failed / unknown) | Verification observations / evidence of prior effect or no effect / safe next action |
 | --- | --- | --- | --- | --- |
 
-On an unknown outcome, verify actual state before retry; retain previous action history. No private credentials.
+On an unknown outcome, verify actual state before retry; retain previous action history. Distinguish observations of one attempt from new attempts. If still inconclusive, hold that action until new evidence or a different authorized verification method is available; preserve unaffected work. Recheck authorization and establish no prior effect before a new consequential attempt. Record actual confirmed release separately from permission to release. No private credentials.
 
 ## Next session
 
