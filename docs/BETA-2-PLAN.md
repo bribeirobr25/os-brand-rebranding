@@ -17,8 +17,8 @@ Extend brand creation and rebranding into implementation, progressive launch, op
 | B2.5 | Scoped release model, separate factual execution from readiness, compliance and authorization; reconcile G09 without weakening mandatory safeguards. Exercise legitimate limited release and unauthorized/blocked observed release. | Implemented; candidate checks passed |
 | B2.6 | Discovery and visibility across applicable channels; maintain/measure/learn/evolve cycle, incidents and corrective actions. Separate access, inclusion, visibility and actual impact. | Implemented; candidate checks passed |
 | B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Implemented; integrated model checks passed |
-| B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Computational checks passed; final readback/system review pending |
-| B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Planned |
+| B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Completed within documented computational and consistency scope; practical validation unperformed |
+| B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Awaiting maintainer acceptance; not released |
 
 ## Module boundaries and wiring
 
@@ -89,4 +89,4 @@ Migration retains approved decisions, source evidence, accepted versions and exi
 
 All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
 
-Next: final exact candidate readback, integrated documentation review and B2.9 maintainer acceptance. B2.2–B2.7 are implemented; B2.8 computational checks passed. Independent practical validation remains unperformed, and publication requires explicit acceptance.
+Next: B2.9 maintainer review and explicit publication decision. B2.1 scoped extraction and B2.2–B2.8 implementation and computational/documentation checks are complete within the documented scope. All ten gate criteria, baseline test script, privacy policy and license are preserved. Final model results: 67 original regression cases, 40 original injected faults, 190 new explicit cases and 3,000 seeded cross-module sequences / 21,000 modeled decisions, no reported modeled violations. Independent practical validation remains unperformed; it is not established by these checks. Keep this candidate in draft until explicit acceptance, reconcile publication labels and recheck exact release content before merge.
