@@ -18,7 +18,7 @@ No application, mandatory multi-agent setup, paid service or elaborate infrastru
 
 ## Next development cycle
 
-See the [Beta 2 development and integration plan](BETA-2-PLAN.md). The candidate implements knowledge/evidence governance, optional specialist collaboration, digital experience and engineering, progressive launch, discovery, and operations/evolution; onboarding and migration are reconciled. Integrated computational and documentation validation has passed within the recorded scope; independent practical validation remains unperformed. Maintainer acceptance and final publication checks precede release. The currently published methodology remains v0.9.0-beta until a new release is accepted.
+See the [Beta 2 development and integration plan](BETA-2-PLAN.md). The candidate implements knowledge/evidence governance, optional specialist collaboration, digital experience and engineering, progressive launch, discovery, and operations/evolution; onboarding and migration are reconciled. The approved hardening increment extends regression/mutation protection, exact evidence and authority, recovery, historical integrity, discovery and migration. Integrated targeted, stateful and cross-generation computational checks and fictional desk review passed within the recorded scope; independent practical validation remains unperformed. Maintainer acceptance and final publication checks precede release. The currently published methodology remains v0.9.0-beta until a new release is accepted.
 
 ## Supplementary public references
 

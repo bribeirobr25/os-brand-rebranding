@@ -76,7 +76,7 @@ Use a row for each applicable promised output, not merely each file. For technol
 
 ## Consequential action/recovery record (only when relevant)
 
-| Operation ID / attempt ID | Intended scope/version and current authorization | Cost estimate / commitment / actual | Outcome (not started / attempted / confirmed / failed / unknown) | Verification observations / evidence of prior effect or no effect / safe next action |
+| Operation ID / attempt ID | Intended scope/version and current authorization | Cost estimate / commitment / actual | Outcome (not attempted / attempted / confirmed effect / verified no effect / partial effect / unknown) | Verification observations / evidence of prior effect or no effect / safe next action |
 | --- | --- | --- | --- | --- |
 
 On an unknown outcome, verify actual state before retry; retain previous action history. Where an operation has partial effects, identify independently verified completed, verified-no-effect and uncertain items in the same record; do not retry an inseparable batch. Reconcile concurrent attempts and costs independently of intended effects. Use the operating model's scoped recovery rule. Distinguish observations of one attempt from new attempts. If still inconclusive, hold that action until new evidence or a different authorized verification method is available; preserve unaffected work. Recheck authorization and establish no prior effect before a new consequential attempt. Record actual confirmed release separately from permission to release. No private credentials.
