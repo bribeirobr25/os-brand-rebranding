@@ -175,6 +175,61 @@ function beta2(){
  test("B293 nonvisual backend work with applicable requirements and plan",digitalWork({...d,conceptAccepted:false,conceptRequired:false}),"build");
  test("B294 visual concept required but missing",digitalWork({...d,conceptAccepted:false,conceptRequired:true}),"hold");
  test("B295 missing concept applicability is not permission",digitalWork({...d,conceptAccepted:false}),"hold");
+
+ // Progressive release fixtures: normalized, exact scopes and independently observed events.
+ function scopeFits(s){
+  if(!["L1","L2","L3","L4"].includes(s.level)||!s.exact||!s.claimsAccurate)return false;
+  if(s.public&&s.level==="L1")return false;
+  if(s.commercial&&s.level!=="L4")return false;
+  if(s.offerDisplay&&(!["L3","L4"].includes(s.level)||!s.offerEvidence))return false;
+  if(s.dataCollection&&!s.dataAuthorized)return false;
+  return true;
+ }
+ function scopeKey(s){return [s.id,s.version,s.channel,s.audience,s.level].join("|")}
+ function releaseConditions(s){
+  return scopeFits(s)&&s.readiness===true&&s.compliance==="satisfied"&&s.authorization===true&&s.sharedBlock===false&&s.scopeBlock===false;
+ }
+ function scopedRelease(s,event){
+  const matched=event&&event.observed===true&&event.evidenceExact===true&&event.key===scopeKey(s);
+  let historical="not-observed";
+  if(matched){
+   const h=event.atExecution;
+   if(!h||scopeKey(h)!==event.key)historical="unverified-at-execution";
+   else historical=releaseConditions(h)?"valid-at-execution":h.authorization===false||h.readiness===false||h.sharedBlock===true||h.scopeBlock===true||h.compliance==="failed"||!scopeFits(h)?"deviation":"unverified-at-execution";
+  }else if(s.priorOutcome==="unknown"||event&&event.observed===true)historical="unknown";
+  const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&historical==="not-observed"&&["none","verified-no-effect"].includes(s.priorOutcome);
+  return {historical,eligible:!!eligible,currentReadiness:s.current===true&&releaseConditions({...s,authorization:true})};
+ }
+ const sc={id:"launch",version:1,channel:"site",audience:"public",level:"L2",exact:true,claimsAccurate:true,public:true,commercial:false,offerDisplay:false,offerEvidence:false,dataCollection:false,dataAuthorized:false,readiness:true,compliance:"satisfied",authorization:true,sharedBlock:false,scopeBlock:false,current:true,priorOutcome:"none"};
+ const event={observed:true,evidenceExact:true,key:scopeKey(sc),atExecution:{...sc}};
+ test("B296 scoped editorial release eligible",scopedRelease(sc,null),{historical:"not-observed",eligible:true,currentReadiness:true});
+ test("B297 unrelated commercial blocker does not block editorial",scopedRelease({...sc,otherScopeBlock:true},null),{historical:"not-observed",eligible:true,currentReadiness:true});
+ test("B298 shared rights blocker affects editorial",scopedRelease({...sc,sharedBlock:true},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B299 relabel commerce as editorial rejected",scopedRelease({...sc,commercial:true},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B300 offer presentation needs actual claim evidence",scopedRelease({...sc,level:"L3",offerDisplay:true},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B301 verified nontransactional offer presentation",scopedRelease({...sc,level:"L3",offerDisplay:true,offerEvidence:true},null),{historical:"not-observed",eligible:true,currentReadiness:true});
+ test("B302 authorized commercial scope with evidence",scopedRelease({...sc,level:"L4",commercial:true,offerDisplay:true,offerEvidence:true},null),{historical:"not-observed",eligible:true,currentReadiness:true});
+ test("B303 internal scope not public permission",scopedRelease({...sc,level:"L1"},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B304 internal-only work not a release action",scopedRelease({...sc,level:"L1",public:false},null),{historical:"not-observed",eligible:false,currentReadiness:true});
+ test("B305 contact data collection needs authorization",scopedRelease({...sc,dataCollection:true},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B306 authorized noncommercial contact collection",scopedRelease({...sc,dataCollection:true,dataAuthorized:true},null),{historical:"not-observed",eligible:true,currentReadiness:true});
+ test("B307 valid historical release not repeated",scopedRelease(sc,event),{historical:"valid-at-execution",eligible:false,currentReadiness:true});
+ test("B308 revoked authority preserves historical fact",scopedRelease({...sc,authorization:false},event),{historical:"valid-at-execution",eligible:false,currentReadiness:true});
+ test("B309 new blocker preserves history, current readiness lost",scopedRelease({...sc,sharedBlock:true},event),{historical:"valid-at-execution",eligible:false,currentReadiness:false});
+ test("B310 actual unauthorized release is deviation",scopedRelease(sc,{...event,atExecution:{...sc,authorization:false}}),{historical:"deviation",eligible:false,currentReadiness:true});
+ test("B311 actual blocked release is deviation",scopedRelease(sc,{...event,atExecution:{...sc,scopeBlock:true}}),{historical:"deviation",eligible:false,currentReadiness:true});
+ test("B312 actual release lacking historical readiness evidence",scopedRelease(sc,{...event,atExecution:null}),{historical:"unverified-at-execution",eligible:false,currentReadiness:true});
+ test("B313 evidence mismatched version",scopedRelease({...sc,version:2,priorOutcome:"unknown"},event),{historical:"unknown",eligible:false,currentReadiness:true});
+ test("B314 unknown prior outcome cannot repeat",scopedRelease({...sc,priorOutcome:"unknown"},null),{historical:"unknown",eligible:false,currentReadiness:true});
+ test("B315 verified no effect allows authorized retry",scopedRelease({...sc,priorOutcome:"verified-no-effect"},null),{historical:"not-observed",eligible:true,currentReadiness:true});
+ test("B316 retry after permission revoked",scopedRelease({...sc,priorOutcome:"verified-no-effect",authorization:false},null),{historical:"not-observed",eligible:false,currentReadiness:true});
+ test("B317 actual compliance unknown is not established",scopedRelease(sc,{...event,atExecution:{...sc,compliance:"unknown"}}),{historical:"unverified-at-execution",eligible:false,currentReadiness:true});
+ test("B318 public scope compliance unknown holds",scopedRelease({...sc,compliance:"unknown"},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B319 later approval does not erase historical deviation",scopedRelease(sc,{...event,atExecution:{...sc,readiness:false}}),{historical:"deviation",eligible:false,currentReadiness:true});
+ test("B320 unverified current scope cannot execute",scopedRelease({...sc,current:false},null),{historical:"not-observed",eligible:false,currentReadiness:false});
+ test("B321 conflicting observed event cannot dispatch blind",scopedRelease(sc,{...event,key:"other-channel"}),{historical:"unknown",eligible:false,currentReadiness:true});
+ test("B322 wrong historical scope cannot establish deviation or approval",scopedRelease(sc,{...event,atExecution:{...sc,version:2,authorization:false}}),{historical:"unverified-at-execution",eligible:false,currentReadiness:true});
+ test("B323 distinct new scoped release is not blocked by unrelated history",scopedRelease({...sc,id:"different",channel:"store"},null),{historical:"not-observed",eligible:true,currentReadiness:true});
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 

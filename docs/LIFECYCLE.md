@@ -83,12 +83,12 @@ Output: operational plan, architecture where needed, financial and risk assumpti
 Gate G08: operating model is feasible, responsibilities and critical risks addressed, implementation scope approved. No paid actions implied.
 
 ## P09 — Implementation & launch
-Goal: release the approved brand and offer safely.
+Goal: release the approved brand and offer safely. Use [progressive launch and discovery](LAUNCH-AND-DISCOVERY.md) for actual audience/channel/offer scopes, shared blockers and separate factual execution records.
 Actions:
 1. Implement only authorized scope; verify assets, content, integrations and delivery. For technology-enabled work distinguish source/build/test evidence from actual deployment, access and operational verification using the digital guide.
 2. Test the end-to-end customer journey, claims, pricing, fulfillment, accessibility, security and support as relevant.
 3. Check all mandatory release blockers: offer readiness, rights, lawful claims, operational readiness, consent, data protection, and rebrand continuity.
-4. Prepare and verify launch communications, channel assets, customer acquisition plan, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action.
+4. Prepare and verify launch communications, channel assets, customer acquisition plan, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action. Verify exact execution and record any observed deviation without treating it as approval or clearing mandatory blockers.
 Output: release checklist, launch or transition plan, approved assets and evidence.
 Gate G09: actual evidence of readiness, no unresolved mandatory blocker, explicit human release decision and approved scope. Document date and version. If not ready, hold.
 

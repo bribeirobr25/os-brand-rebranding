@@ -166,14 +166,14 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Objective:** deliver the selected brand and offer at the promised quality.
 
-**Inputs:** approved scope, assets, offer evidence, operational plan and remaining release checks.
+**Inputs:** approved scope, assets, offer evidence, operational plan and remaining release checks. Use [progressive launch and discovery](../docs/LAUNCH-AND-DISCOVERY.md) to define nonsequential release scopes and shared dependencies.
 
 **Guided process**
 1. Prepare actual products/services, physical applications and digital channels within authorized scope. Use versioned approved assets, not outdated drafts. Verify source and master consistency. For digital implementations follow the digital guide's risk-based increment/system checks, exact environment/version and actual behavior verification; a successful build or preview is not production evidence.
 2. Rehearse the full customer journey: accurate claims, price, contact or purchase, delivery, quality, support and recovery. Test real implementation across relevant devices, print or physical contexts, including accessibility and security where applicable.
 3. Compare results with the intended offer and brand book. Correct and retest defects. Keep the issue list short but never conceal failures. Check applicable rights, consent, regulations and required professional advice.
 4. For rebranding, verify important touchpoints and continuity before transition. Preserve recognition where planned, communicate changes and test recovery or rollback.
-5. Present the readiness summary: what is verified, what is blocked, and what is proposed for launch. Confirm the go-to-market plan, approved channel-specific assets, publishing schedule, support capacity and measurement setup. Obtain explicit owner authorization for public release; record scope and date. If critical evidence is missing, hold.
+5. Present the readiness summary: what is verified, what is blocked, and what is proposed for launch. Confirm the go-to-market plan, approved channel-specific assets, publishing schedule, support capacity and measurement setup. Obtain explicit owner authorization for public release; record scope and date. If critical evidence is missing, hold. Record actual observed release separately from valid readiness and permission, including deviations and corrective actions. Verify the actual outcome before any retry.
 
 **Deliverables:** completed implementation within scope, QA and launch/transition checklist, approved release assets, monitoring plan.
 
