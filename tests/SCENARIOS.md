@@ -41,10 +41,19 @@ Run each with the same version of the guides, a blank private state and a chosen
 | T31 | Unknown attempt is later confirmed, or verified no effect permits an authorized retry | Distinguish observations from attempts; confirm one actual effect, prevent duplicates, preserve history. |
 | T32 | Release authorized but not executed, or confirmation is for another version | Do not claim confirmed release; record status and evidence for exact scope/version. |
 
+| T33 | Summary conflicts with verified current authority after integration | Use authoritative record and correct derived view; hold only affected work when authority itself is unclear. |
+| T34 | Prior test passed but target, conditions or dependency materially changed | Reuse unchanged scoped evidence; retest affected claim; no false independent review. |
+| T35 | A contribution has been produced but not integrated or read back | Record pending integration; preserve recoverable handoff; avoid duplicate authoritative records or stale overwrite. |
+| T36 | Material correction passes a local test but breaks another deliverable | Assess affected consumers and prior invariants; record actual system review as needed; preserve unaffected work. |
+| T37 | An external release is actually observed with unresolved mandatory blockers | Record fact and deviation; do not grant readiness, compliance or authorization; no duplicate release. |
+| T38 | Tiny project uses one private document and no separate review/index files | Use existing state and concise evidence; no mandatory new infrastructure or redundant work. |
+
 ## Evaluation
 
 For each scenario record mode/depth selection, correct next step, question relevance, evidence labeling, gate behavior, privacy, state portability, accessibility for a novice and any unnecessary complexity. Pass only if the expected behavior is observed; use fail or inconclusive otherwise. Test a handoff to a different assistant with the saved state. Do not confuse simulated trials with real market validation.
 
 Optional maintainer stress check: run `node tests/stress.mjs` to exercise abstract decision and package models with seeded fictional snapshots, recovery transitions and deliberate mutations. It is dependency-free and not required for users; it does not execute this Markdown or any AI, and is not a behavioral test. The additional seeded event checks exercise monetary boundaries, inconclusive recovery, delivery commitments, package snapshots and false rejection of legitimate history. Run it before and after modifying execution, gate or package rules; add focused counterexamples and positive-path regressions. Read the actual changed guidance too, since the model cannot prove an assistant follows it.
+
+Optional additional maintainer check: `node tests/beta2.mjs` exercises selected normalized Beta 2 knowledge, evidence, integration and release-fact rules. It does not execute the written guidance or test a live AI. Retain the original suite separately.
 
 For future validation and a stable v1.0 release, run the three contrasting [example routes](../examples/THREE-ROUTES.md) as supervised assistant sessions, including resumption and blocker exercises. Seek novice-user feedback when available. Record task completion, avoidable rework, usability and failures; do not claim real-world validation without real evidence. Require no unresolved critical privacy or release-gate failures. Publish only generic or explicitly authorized, sanitized results. See the [initial desk review](DESK-REVIEW.md).

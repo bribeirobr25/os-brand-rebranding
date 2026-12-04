@@ -11,6 +11,8 @@ Copy this file to private storage. Never fill it in within a public repository.
 - Scope, budget constraints, markets, applicable obligations:
 - State version / previous confirmed version:
 - Last confirmed update:
+- Knowledge locations / source index (optional; points to authority, not a second state):
+- Pending contribution or handoff (if any): base version, changed records, review/evidence, integration/readback status:
 - Primary next action (one):
 - Requested completion scope (development / production preparation / implementation / release / other):
 - Available capabilities and permissions; missing capabilities:
@@ -50,7 +52,7 @@ Repeat a gate row for separately scoped offers or versions if necessary. Approve
 
 ## Evidence register
 
-| ID | Claim or question | Category | Source/method and date | Result | Limitations |
+| ID | Claim or question / criterion | Category | Source/method and date; target/version and conditions | Observed result / review disposition | Limitations / reviewer role |
 | --- | --- | --- | --- | --- | --- |
 
 ## Decision history
@@ -76,6 +78,13 @@ Use a row for each applicable promised output, not merely each file. Several out
 | --- | --- | --- | --- | --- |
 
 On an unknown outcome, verify actual state before retry; retain previous action history. Distinguish observations of one attempt from new attempts. If still inconclusive, hold that action until new evidence or a different authorized verification method is available; preserve unaffected work. Recheck authorization and establish no prior effect before a new consequential attempt. Record actual confirmed release separately from permission to release. No private credentials.
+
+## Release facts (when relevant; may be part of action record)
+
+| Scope / version | Applicable readiness and compliance evidence / blockers | Action authorization | Observed execution / evidence | Deviation / corrective action / owner |
+| --- | --- | --- | --- | --- |
+
+An observed event does not imply valid release or gate approval. Preserve factual history; prevent unauthorized or blocked initiation or repetition. Record unknown separately from observed.
 
 ## Next session
 

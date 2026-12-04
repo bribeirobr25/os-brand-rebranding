@@ -10,8 +10,8 @@ Extend brand creation and rebranding into implementation, progressive launch, op
 
 | Increment | Work and exit evidence | State |
 | --- | --- | --- |
-| B2.1 | Compare practical lessons with all ten phases; classify coverage, evidence, integration points, risks and unresolved source gaps. Approve precise implementation boundaries before changes to operating rules. | In progress; initial review below |
-| B2.2 | Extend knowledge, quality, authority, evidence, and change controls; define common release vocabulary. Preserve current authority and history; test stale summaries and scoped invalidation. | Planned |
+| B2.1 | Compare practical lessons with all ten phases; classify coverage, evidence, integration points, risks and unresolved source gaps. Approve precise implementation boundaries before changes to operating rules. | Completed for scoped design extraction; limitations recorded below |
+| B2.2 | Extend knowledge, quality, authority, evidence, and change controls; define common release vocabulary. Preserve current authority and history; test stale summaries and scoped invalidation. | Implemented; candidate checks passed |
 | B2.3 | Optional specialist roles, delegated authority, bounded assignments, handovers, conflict resolution, review and verified integration. Single-assistant path must work unchanged. | Planned |
 | B2.4 | Requirements-to-implementation route, early feasibility, risk-based architecture, increment/system review, infrastructure, privacy/security, deployment, cost and recovery. No required custom website or stack. | Planned |
 | B2.5 | Scoped release model, separate factual execution from readiness, compliance and authorization; reconcile G09 without weakening mandatory safeguards. Exercise legitimate limited release and unauthorized/blocked observed release. | Planned |
@@ -43,7 +43,7 @@ For each activated activity define trigger, prerequisite, scope/authority, actua
 - Preserve design-led sequencing while permitting bounded early technical feasibility. Do not commit implementation architecture before sufficient experience/requirements evidence. No mockup-as-product, test-instrument-as-test-result or source-as-deployed-behavior claims.
 - Operating cycle: maintain, measure, learn, evolve. Prelaunch measurement plans are not operating results. Use applicable quality, support, capacity, reliability and economic evidence; route material changes to affected earlier phases.
 
-## B2.1 initial coverage audit
+## B2.1 coverage audit
 
 Initial selective read-only review of practical governance, knowledge, creative/offer development, engineering, release and operational records, compared with the current public operating instructions, lifecycle, delivery contract, state and reference model. This is a preliminary extraction; full coverage review and exact boundaries are not yet complete. Source-specific details and source mappings are intentionally excluded from public artifacts. Practical records demonstrate particular actions and limitations, not generalized effectiveness.
 
@@ -60,7 +60,22 @@ Initial selective read-only review of practical governance, knowledge, creative/
 | P09 | Actual implementation evidence, scoped readiness and authorization | Release scopes; independent factual execution/readiness/compliance/authority; deviations and observed deployment | Preserve G09 safeguards; no false release or hidden actual event |
 | P10 | Measures, ownership, improvement hypotheses | Operational cycles, incidents, discovery eligibility vs observed inclusion and performance | Do not invent long-term outcomes; no mandatory monitoring service |
 
-Early findings: (1) summary and source status can diverge after integration; current authority needs explicit freshness reconciliation; (2) verified implementation and verified deployment differ; (3) limited public presence may coexist with blocked commercial work, but observed execution does not clear a blocker; (4) product qualification and master-asset scope remain distinct from later commercial use; (5) existing framework already covers many earlier phase practices, so avoid duplicate process. Multi-contributor effectiveness, generalized engineering coverage and long-term discovery/operating results are not independently validated. Further source coverage and comparison of creative, product, business and operational workflows remains necessary before closing B2.1.
+Early findings: (1) summary and source status can diverge after integration; current authority needs explicit freshness reconciliation; (2) verified implementation and verified deployment differ; (3) limited public presence may coexist with blocked commercial work, but observed execution does not clear a blocker; (4) product qualification and master-asset scope remain distinct from later commercial use; (5) existing framework already covers many earlier phase practices, so avoid duplicate process. Multi-contributor effectiveness, generalized engineering coverage and long-term discovery/operating results are not independently validated. Follow-up review of governance, creative and offer records, business requirements, engineering review, work registers and operational handovers supports the following bounded implementation decisions. This is completion of the planned design-level extraction, not an exhaustive audit of every private file, binary, conversation, physical object or live system. Some source originals and historical experiments are not independently revalidated; long-term outcomes remain unestablished. Do not turn those gaps into public facts or require a broad additional handover to begin implementation. Seek targeted evidence if a later increment depends on it.
+
+## B2.1 final impact and implementation boundaries
+
+| Area | Coverage classification | Implementation / evidence limit | Regression guard |
+| --- | --- | --- | --- |
+| Source precedence, decisions and snapshots | Partially covered | B2.2 extends reconciliation, current authority and durable integration; no duplicate state | Historical records preserved; scoped source conflict |
+| Creative and offer lifecycle | Largely covered | Preserve core P04–P07; add shared exact evidence and change review, trace implementation and claims later | No new industry-specific material rules, no automatic approval of derivatives or stock |
+| Evidence and quality | Partially covered | B2.2 add criterion-level dispositions, evidence reuse, review scope and regression method | No fake independent review or broad retesting of unrelated work |
+| Collaboration | Partially covered | B2.3 optional scoped role/assignment, handoff and conflict protocol | Single-assistant route; no self-granted authority |
+| Engineering and infrastructure | Missing operational depth | B2.4 risk-based requirements, implementation, review and environment verification | No fixed stack, no mandatory custom development, early feasibility allowed |
+| Release | Inconsistent representation of factual event vs valid release | B2.2 vocabulary, B2.5 scoped model and actual deviation handling | Keep original G09 mandatory conditions and prior false-release checks |
+| Discovery | Missing detailed execution | B2.6 relevant channels, actual inclusion vs eligibility and performance | No ranking promise or privacy by noindex |
+| Evolution | Partially covered | B2.6 operations and improvement cycle; proposed long-term guidance | No fabricated performance, no scheduled work without capability/authority |
+
+Keep five specialist guides as the initial document boundary. Shared quality belongs in the operating model and delivery contract. In B2.2 the knowledge guide is integrated; other module files remain planned. Core ten gate criteria are unchanged. Existing product/creative methods and fictional examples do not need wholesale rewriting. B2.1 source-specific mappings are private and deliberately absent from the repository. No independent operational or general cross-industry validation is claimed.
 
 ## Regression and migration
 
@@ -74,4 +89,4 @@ Migration retains approved decisions, source evidence, accepted versions and exi
 
 All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
 
-Next: finish B2.1 source coverage and impact matrix; then implement B2.2 foundation first. No operating rule has been changed by this plan.
+Next: B2.3 optional collaboration, using the B2.2 knowledge and quality foundation. B2.2 is implemented on this draft branch; publication and later cross-module validation remain pending.

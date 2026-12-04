@@ -72,3 +72,7 @@ Use these short records only when the corresponding activity is relevant. They e
 **Decision clarification:** exact option or artifact/version; user's clear decision or preference; unresolved portion; effect on downstream work; targeted question if needed. No approval inferred from silence or generic continuation.
 
 **Package handoff:** confirmed scope version and approved amendments; concise summary; exact delivered output IDs/versions with actual locations or inline contents and access/format verification; required outputs produced/reviewed/approved as applicable; pending or excluded outputs with reasons; package version and owner acceptance evidence if available; actual release evidence/status and blockers; next actions and owners; current private state. Preserve prior accepted snapshots. Package completion and release readiness are separate.
+
+**Knowledge handoff (only if useful):** methodology/base state version; authoritative sources and changed records; assignment/authority; actual outputs, review/evidence and limitations; pending/verified integration; open dependencies; next action/owner. Link existing records; see [knowledge and continuity](../docs/KNOWLEDGE-AND-CONTINUITY.md).
+
+**Material change review:** issue and reproduction/observation; impacted requirements, versions and consumers; alternatives/side effects; positive/negative checks and prior invariants; actual correction; review disposition/evidence; remaining findings/owner; verified integration. Use existing evidence/risk rows for simple work.
