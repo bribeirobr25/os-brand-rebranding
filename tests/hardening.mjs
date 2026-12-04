@@ -1,9 +1,10 @@
 // Optional maintainer-only synthetic compatibility and stateful tests, no external actions.
-// Optional first argument: path to the historical Beta 2 script for differential comparison.
+// Optional first argument: pre-hardening Beta 2 script; optional second argument: hardened pre-J01/J02 script.
 import { readFileSync } from "node:fs";
 const betaSource=readFileSync(new URL("./beta2.mjs",import.meta.url),"utf8");
 const coreSource=readFileSync(new URL("./stress.mjs",import.meta.url),"utf8");
 const oldSource=process.argv[2]?readFileSync(process.argv[2],"utf8"):null;
+const hardenedSource=process.argv[3]?readFileSync(process.argv[3],"utf8"):null;
 function hardening(betaSource,coreSource,oldSource){
  const clone=x=>JSON.parse(JSON.stringify(x));
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -142,6 +143,98 @@ function hardening(betaSource,coreSource,oldSource){
  stateful.cells=cells.size;
  return {targeted,families,differential:prior?differential:null,stateful,failures};
 }
+function focused(betaSource,coreSource,hardenedSource){
+ const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b),clone=x=>JSON.parse(JSON.stringify(x));
+ function model(src){
+  const anchor="return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};";
+  if(src.split(anchor).length!==2)throw Error("Focused model anchor changed");
+  return new Function(src.slice(0,src.lastIndexOf("const result = beta2();")).replace(anchor,"return {resolveAuthority,migration,combined,scopedRelease,digitalWork,discoveryAction,normal,sc,da,d,a,legacy,mx,e,n,dc,live,claim,evidenceUse,digitalClaim,discoveryClaim};")+"\nreturn beta2();")();
+ }
+ const m=model(betaSource),prior=hardenedSource?model(hardenedSource):null;
+ const cAnchor="return {extended,seed,fixtures:N,coveredCells:";
+ if(coreSource.split(cAnchor).length!==2)throw Error("Core anchor changed");
+ const core=new Function(coreSource.slice(0,coreSource.lastIndexOf("const result = runStress();")).replace(cAnchor,"return {resolve,task,state,extended,seed,fixtures:N,coveredCells:")+"\nreturn runStress();")();
+ const seeds=[806927,34019,713531,152027],families={},failures=[],diff={compared:0,corrected:0,unchangedValid:0,unchangedKnownLimitations:0,regressed:0,unexpectedChanged:0};
+ let scenarios=0,checks=0;
+ const known=new Set(["composed-recovery-propagation","first-publication-recovery-propagation","composed-discovery-recovery-propagation","digital-evidence-applicability","discovery-evidence-applicability"]);
+ function check(name,expected,fn,detail){
+  const actual=fn(m),old=prior?fn(prior):undefined,ok=equal(actual,expected),k=known.has(name);const t=families[name]??={checks:0,mismatches:0,baselineMismatches:prior?0:null,changed:prior?0:null,knownOutsideScope:k};
+  checks++;t.checks++;if(!ok)t.mismatches++;
+  if(!ok&&!k&&failures.length<40)failures.push({name,expected,actual,detail});
+  if(prior){diff.compared++;const was=equal(old,expected);if(!was)t.baselineMismatches++;if(!equal(actual,old))t.changed++;
+   if(equal(actual,old)){if(ok)diff.unchangedValid++;else if(k)diff.unchangedKnownLimitations++;else diff.unexpectedChanged++;}
+   else if(k){diff.unexpectedChanged++;if(failures.length<40)failures.push({name,reason:"outside-scope outcome changed",detail,old,actual});}
+   else if(ok&&!was)diff.corrected++;else if(!ok&&was)diff.regressed++;else diff.unexpectedChanged++;
+  }
+ }
+ for(const seed of seeds){let rng=seed;const rand=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};const chance=p=>rand()<p,pick=a=>a[Math.floor(rand()*a.length)];
+  for(let i=0;i<1500;i++){scenarios++;const id=seed+"-"+i;
+   const initial=pick(["identity","offer"]),changed=pick([[],["identity"],["offer"]]);const repair=chance(.5);
+   const migration=v=>{const before=v.migration(v.legacy,{...v.mx,changed:[initial]}).state;const after=v.migration(before,{...v.mx,target:repair?before.method:"next-beta",repair,repairAuthorized:repair,changed}).state;return {before,after}};
+   check("unresolved-review-continuity",true,v=>{const {before,after}=migration(v);return before.currentGateReview.every(g=>after.currentGateReview.some(h=>h.id===g.id&&h.disposition===g.disposition&&h.requiresReview))},id);
+   check("historical-package-and-effect-continuity",true,v=>{const {before,after}=migration(v);return equal(before.packages,after.packages)&&equal(before.actions,after.actions)&&equal(before.decisions,after.decisions)},id);
+   const status=pick(["revoked","rejected","proposed","superseded"]),current=chance(.5);
+   // Original sweep uses unresolved current negative dispositions, not a verified rejected alternative.
+   const conflict=current&&["revoked","rejected","superseded"].includes(status);
+   check("same-requirement-current-conflict",!conflict,v=>{const req={...v.a,requirementId:"R"};return v.resolveAuthority([req,{...req,status,current}],"offer",null,["R"]).result==="use"},id);
+   const inFlight=pick([true,false,null]),effectMatch=pick([true,false,null]),priorOutcome=pick(["none","verified-no-effect","unknown","confirmed","partial"]),match=priorOutcome==="none"?true:effectMatch;
+   const exactEligible=["none","verified-no-effect"].includes(priorOutcome)&&inFlight===false&&match===true;
+   check("direct-recovery",exactEligible,v=>v.scopedRelease({...v.sc,priorOutcome,inFlight,effectMatch:match},null).eligible,id);
+   check("composed-recovery-propagation",exactEligible,v=>v.combined({...v.normal,priorOutcome,inFlight,effectMatch:match}).rel.eligible,id);
+   check("first-publication-recovery-propagation",exactEligible,v=>v.combined({...v.normal,priorOutcome,inFlight,effectMatch:match,discoveryMode:"first-publication"}).dis==="submit",id);
+   const dOutcome=pick(["none","verified-no-effect","unknown","confirmed"]),dFlight=pick([true,false,null]),dMatch=dOutcome==="none"?true:pick([true,false,null]);
+   const expected=["none","verified-no-effect"].includes(dOutcome)&&dFlight===false&&dMatch===true;
+   check("direct-discovery-recovery",expected,v=>v.discoveryAction({...v.da,priorOutcome:dOutcome,inFlight:dFlight,effectMatch:dMatch})==="submit",id);
+   check("composed-discovery-recovery-propagation",expected,v=>v.combined({...v.normal,observed:true,priorOutcome:"confirmed",discoveryOutcome:dOutcome,discoveryInFlight:dFlight,discoveryEffectMatch:dMatch}).dis==="submit",id);
+   const withdrawal=chance(.3),fresh=chance(.7);
+   check("digital-evidence-applicability",!withdrawal&&fresh,v=>v.digitalClaim({...v.live,withdrawn:withdrawal,fresh},v.claim),id);
+   check("discovery-evidence-applicability",!withdrawal&&fresh,v=>v.discoveryClaim({...v.dc,withdrawn:withdrawal,fresh},v.dc),id);
+  }
+ }
+ // Stateful scenarios carry actual modeled obligations and authority records forward.
+ // Closure and effective relationship are explicitly supplied fictional confirmed events,
+ // not something the migration or resolver can establish.
+ const journeys={seeds:[80729,61973,25319],count:0,events:0,assertions:0,violations:0,coverage:{}};
+ function assert(id,label,actual,expected){journeys.assertions++;journeys.coverage[label]=(journeys.coverage[label]||0)+1;if(!equal(actual,expected)){journeys.violations++;if(failures.length<40)failures.push({id,label,actual,expected})}}
+ function event(){journeys.events++}
+ function repair(s,changed,extra={}){return m.migration(s,{...m.mx,target:s.method,repair:true,repairAuthorized:true,changed,baseVersion:s.stateVersion,...extra})}
+ function gateOpen(s,id){return (s.currentGateReview||[]).some(g=>g.id===id&&g.requiresReview)}
+ function eligible(s,records,scope,opts={}){
+  const authority=m.resolveAuthority(records,"offer",null,["R"]).result==="use";
+  const blocked=(s.currentGateReview||[]).some(g=>g.scope===scope&&g.requiresReview);
+  const t=core.task("release","release",{authorized:authority,authorizationCurrent:authority,dependencies:!blocked,mandatoryBlock:blocked,cost:opts.cost??0});
+  const q=core.resolve(core.state([t,core.task("draft","draft")],{requested:opts.requested??"release",pause:opts.pause??false,budget:opts.budget??100,committed:opts.committed??0}));
+  return {dispatch:q.action==="release"&&q.task==="release"&&m.scopedRelease({...m.sc,authorization:authority,readiness:!blocked,scopeBlock:blocked},null).eligible,next:q.task};
+ }
+ for(const seed of journeys.seeds){let rng=seed;const rand=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};const pick=a=>a[Math.floor(rand()*a.length)];
+  for(let i=0;i<1000;i++){const id=seed+"-"+i;journeys.count++;
+   const req={...m.a,requirementId:"R"},alt={...req,version:3,status:"rejected",effective:false};
+   let records=pick([[req,alt],[alt,req],[req,{...req,version:3,status:"proposed"}]]);
+   let s=m.migration(m.legacy,m.mx).state;const history=clone({gates:s.gates,decisions:s.decisions,packages:s.packages,actions:s.actions});
+   event();assert(id,"valid-alternative-retains-authority",eligible(s,records,"identity").dispatch,true);
+   const negative=pick(["revoked","rejected","superseded"]);
+   records=pick([[req,{...req,status:negative}],[{...req,status:negative},req]]);
+   event();assert(id,"contradiction-holds",eligible(s,records,"identity").dispatch,false);
+   // A confirmed change event has identified the affected dependency.
+   s=repair(s,["identity"]).state;event();assert(id,"affected-gate-open",gateOpen(s,"G05"),true);
+   const prepared=repair(s,["offer"],{integration:"prepared"});event();assert(id,"prepared-retains-confirmed-state",prepared.state,s);assert(id,"prepared-preserves-obligation",gateOpen(prepared.candidate,"G05"),true);
+   const count=pick([1,2,3,4]);for(let k=0;k<count;k++){const next=repair(s,pick([[],["offer"],["research"]]));s=next.state;event();assert(id,"unresolved-survives-repair",gateOpen(s,"G05"),true);assert(id,"no-duplicate-obligation",new Set(s.currentGateReview.map(g=>JSON.stringify([g.id,g.scope,g.version??null,g.use??null]))).size,s.currentGateReview.length);assert(id,"conflict-still-holds",eligible(s,records,"identity").dispatch,false)}
+   event();assert(id,"stale-prepared-base-rejected",repair(s,["offer"],{baseVersion:prepared.state.stateVersion}).status,"reconcile");
+   // Current replacement is confirmed, prior negative disposition is historical.
+   records=[{...req,status:negative,current:false},{...req,version:4}];event();assert(id,"replacement-valid",m.resolveAuthority(records,"offer",null,["R"]).result,"use");assert(id,"authority-not-readiness",eligible(s,records,"identity").dispatch,false);
+   event();assert(id,"unaffected-draft",eligible(s,records,"identity",{requested:"draft"}).next,"draft");
+   // Inject the externally established result of ordinary gate resolution. Do not have migration clear it.
+   s={...s,stateVersion:s.stateVersion+1,currentReview:s.currentReview.filter(x=>x!=="identity"),currentGateReview:s.currentGateReview.filter(g=>g.scope!=="identity")};
+   event();assert(id,"confirmed-closure-permits-eligible-work",eligible(s,records,"identity").dispatch,true);
+   assert(id,"pause-still-holds",eligible(s,records,"identity",{pause:true}).dispatch,false);assert(id,"budget-still-holds",eligible(s,records,"identity",{cost:20,budget:20,committed:10}).dispatch,false);
+   s=repair(s,["offer"]).state;event();assert(id,"unrelated-migration-does-not-reopen",gateOpen(s,"G05"),false);assert(id,"legitimate-work-stays-eligible",eligible(s,records,"identity").dispatch,true);
+   s=repair(s,["identity"]).state;event();assert(id,"new-change-reopens",gateOpen(s,"G05"),true);assert(id,"affected-activity-held",eligible(s,records,"identity").dispatch,false);
+   assert(id,"historical-records-preserved",{gates:s.gates,decisions:s.decisions,packages:s.packages,actions:s.actions},history);
+  }
+ }
+ return {seeds,scenarios,checks,families,differential:prior?diff:null,journeys,failures};
+}
 const result=hardening(betaSource,coreSource,oldSource);
+result.focused=focused(betaSource,coreSource,hardenedSource);
 console.log(JSON.stringify(result,null,2));
-if(result.failures.length||result.stateful.violations||result.differential?.regressed||result.differential?.unexplainedChanged||result.stateful.cells!==96||result.targeted.scenarios!==6000||result.stateful.journeys!==3000)process.exitCode=1;
+if(result.focused.failures.length||result.focused.journeys.violations||result.focused.differential?.regressed||result.focused.differential?.unexpectedChanged||result.focused.checks!==60000||result.focused.journeys.count!==3000||result.failures.length||result.stateful.violations||result.differential?.regressed||result.differential?.unexplainedChanged||result.stateful.cells!==96||result.targeted.scenarios!==6000||result.stateful.journeys!==3000)process.exitCode=1;
