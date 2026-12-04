@@ -2,6 +2,8 @@
 function beta2(){
  const failures=[],cases=[];
  const test=(id,actual,expected)=>{const pass=JSON.stringify(actual)===JSON.stringify(expected);cases.push({id,pass});if(!pass)failures.push({id,actual,expected})};
+ const validId=v=>typeof v==="string"&&v.trim().length>0;
+ const validVersion=v=>validId(v)||Number.isSafeInteger(v)&&v>=0;
  // The caller supplies authoritative records, already normalized for requirement and scope.
  function resolveAuthority(records,scope,view,requiredIds){
   if(!Array.isArray(records)||!scope)return {result:"hold",reason:"unverified"};
@@ -9,12 +11,13 @@ function beta2(){
   if(scoped.some(r=>r.status==="disputed"||r.conflict===true))return {result:"hold",reason:"conflict"};
   const relevant=scoped.filter(r=>r.status==="approved");
   // Legacy normalized single-requirement callers keep their original result shape.
-  const ids=requiredIds||[relevant[0]?.requirementId||"single"];
+  const ids=requiredIds===undefined?[relevant[0]?.requirementId||"single"]:requiredIds;
+  if(!Array.isArray(ids)||!ids.length||ids.some(id=>!validId(id))||new Set(ids).size!==ids.length)return {result:"hold",reason:"conflict"};
   const selected=[];
   for(const id of ids){
    const hits=relevant.filter(r=>(r.requirementId||"single")===id);
    if(hits.length!==1)return {result:"hold",reason:hits.length?"conflict":"missing"};
-   const r=hits[0];if(r.accessible!==true||r.verified!==true)return {result:"hold",reason:"unverified"};
+   const r=hits[0];if(r.accessible!==true||r.verified!==true||!validVersion(r.version))return {result:"hold",reason:"unverified"};
    selected.push(r);
   }
   if(!ids.length||selected.length!==relevant.length)return {result:"hold",reason:"conflict"};
@@ -22,14 +25,14 @@ function beta2(){
   const r=selected[0];return {result:"use",version:r.version,refreshView:!!view&&(view.version!==r.version||view.status!==r.status)};
  }
  function evidenceUse(e,need){
-  if(!e||!need||!e.observed||e.observed!==true||e.result!=="pass"||e.kind!==need.kind||e.scope!==need.scope||e.target!==need.target||e.targetVersion!==need.targetVersion||e.condition!==need.condition||!e.fresh||e.withdrawn)return false;
-  return !need.independent||e.independent===true;
+  if(!e||!need||e.observed!==true||e.result!=="pass"||!validId(e.kind)||!validId(e.scope)||!validId(e.target)||!validVersion(e.targetVersion)||!validId(e.condition)||e.kind!==need.kind||e.scope!==need.scope||e.target!==need.target||e.targetVersion!==need.targetVersion||e.condition!==need.condition||e.fresh!==true||e.withdrawn!==false)return false;
+  return need.independent===false||need.independent===true&&e.independent===true;
  }
  function review(required,rows){
   if(!Array.isArray(required)||!Array.isArray(rows)||rows.some(r=>!r))return "blocked";
   if(rows.some(r=>r.material===true&&r.verdict==="fail"&&r.exact===true&&r.evidence))return "fail";
-  if(rows.some(r=>r.material===true&&!required.includes(r.id)&&r.verdict!=="pass"))return "blocked";
-  for(const id of required){const hits=rows.filter(x=>x.id===id);if(hits.length!==1)return "blocked";const r=hits[0];if(r.verdict==="fail")return "fail";if(r.verdict!=="pass"||!r.evidence||!r.exact)return "blocked";}
+  if(rows.some(r=>r.material===true&&!required.includes(r.id)&&(r.verdict!=="pass"||!r.evidence||r.exact!==true)))return "blocked";
+  for(const id of required){const hits=rows.filter(x=>x.id===id);if(hits.length!==1)return "blocked";const r=hits[0];if(r.verdict==="fail")return "fail";if(r.verdict!=="pass"||!r.evidence||r.exact!==true)return "blocked";}
   if(rows.some(r=>r.verdict==="n/a"&&!r.reason))return "blocked";
   return "pass";
  }
@@ -46,8 +49,8 @@ function beta2(){
   return {event:occurred?"observed":r.attempted?"unknown":"not-observed",eligible:!!eligible&&!occurred&&!r.attempted,validRelease:occurred&&!!eligible,deviation:occurred&&!eligible};
  }
  const a={scope:"offer",version:2,status:"approved",current:true,accessible:true,verified:true};
- const e={observed:true,result:"pass",kind:"functional",scope:"offer",targetVersion:2,condition:"representative",fresh:true,independent:false};
- const n={kind:"functional",scope:"offer",targetVersion:2,condition:"representative",independent:false};
+ const e={observed:true,result:"pass",kind:"functional",scope:"offer",target:"offer",targetVersion:2,condition:"representative",fresh:true,withdrawn:false,independent:false};
+ const n={kind:"functional",scope:"offer",target:"offer",targetVersion:2,condition:"representative",independent:false};
  const c={authorized:true,baseCurrent:true,conflict:false,reviewed:true,integrated:true,readback:true};
  const r={scopeKnown:true,ready:true,compliance:"satisfied",authorized:true,current:true,mandatoryBlock:false,observed:false,evidenceExact:false,attempted:false};
  test("B201 stale summary refresh",resolveAuthority([a],"offer",{version:1,status:"approved"}),{result:"use",version:2,refreshView:true});
@@ -96,7 +99,7 @@ function beta2(){
   return "execute";
  }
  function reviewIdentity(a){
-  return a&&a.reviewed&&a.actualReviewer&&a.implementer&&a.actualReviewer!==a.implementer&&a.separateContext&&a.accessToEvidence&&a.competent?"independent":"not-established";
+  return a&&a.reviewed===true&&validId(a.actualReviewer)&&validId(a.implementer)&&a.actualReviewer!==a.implementer&&a.separateContext===true&&a.accessToEvidence===true&&a.competent===true?"independent":"not-established";
  }
  function integrateAssignment(a){
   if(!a.authorized||!a.reviewed)return "hold";
@@ -163,17 +166,17 @@ function beta2(){
  }
  // Digital fixtures classify already scoped work; actual capability and evidence must be verified outside this abstraction.
  function digitalWork(d){
-  if(!d.scope||!d.authority||!d.capable)return "hold";
+  if(!d||d.scope!==true||d.authority!==true||d.capable!==true)return "hold";
   if(d.kind==="existing-channel")return d.channelSuitable?"use-existing":"review-options";
-  if(d.kind==="feasibility")return d.reversible&&d.bounded&&(!d.costBearing||d.costAuthorized)?"explore":"hold";
-  if(!d.requirementsKnown||(!d.conceptAccepted&&d.conceptRequired!==false)||!d.planAccepted)return "hold";
-  if(d.costBearing&&!d.costAuthorized)return "hold";
-  if(d.kind==="implementation")return d.implementationAuthorized?"build":"hold";
-  if(d.kind==="deployment")return d.deploymentAuthorized&&d.readiness===true&&effectEligible(d)?"deploy":"hold";
+  if(d.kind==="feasibility")return d.reversible===true&&d.bounded===true&&(d.costBearing===false||d.costBearing===true&&d.costAuthorized===true)?"explore":"hold";
+  if(d.requirementsKnown!==true||(d.conceptAccepted!==true&&d.conceptRequired!==false)||d.planAccepted!==true)return "hold";
+  if(d.costBearing!==false&&!(d.costBearing===true&&d.costAuthorized===true))return "hold";
+  if(d.kind==="implementation")return d.implementationAuthorized===true?"build":"hold";
+  if(d.kind==="deployment")return d.deploymentAuthorized===true&&d.readiness===true&&effectEligible(d)?"deploy":"hold";
   return "hold";
  }
  function digitalClaim(e,claim){
-  return !!e&&!!claim&&e.observed===true&&e.result==="pass"&&e.kind===claim.kind&&e.target===claim.target&&e.version===claim.version&&e.environment===claim.environment;
+  return !!e&&!!claim&&validId(e.target)&&validVersion(e.version)&&validId(e.environment)&&e.observed===true&&e.result==="pass"&&e.kind===claim.kind&&e.target===claim.target&&e.version===claim.version&&e.environment===claim.environment;
  }
  function digitalChecks(needs,checks){
   const required=["scope","requirements","actual-journey",...needs];
@@ -216,14 +219,17 @@ function beta2(){
  // Progressive release fixtures: normalized, exact scopes and independently observed events.
  function scopeFits(s){
   if(!["L1","L2","L3","L4"].includes(s.level)||s.exact!==true||s.claimsAccurate!==true)return false;
-  if(![s.id,s.channel,s.audience].every(v=>typeof v==="string"&&v.length>0)||s.version==null||[s.public,s.commercial,s.offerDisplay,s.dataCollection].some(v=>typeof v!=="boolean"))return false;
+  if(scopeKey(s)===null||[s.public,s.commercial,s.offerDisplay,s.dataCollection].some(v=>typeof v!=="boolean"))return false;
   if(s.public&&s.level==="L1")return false;
   if(s.commercial&&s.level!=="L4")return false;
   if(s.offerDisplay&&(!["L3","L4"].includes(s.level)||s.offerEvidence!==true))return false;
   if(s.dataCollection&&s.dataAuthorized!==true)return false;
   return true;
  }
- function scopeKey(s){return JSON.stringify([s.id,s.version,s.channel,s.environment??null,s.audience,s.level,s.target??null])}
+ function scopeKey(s){
+  if(!s||![s.id,s.channel,s.audience,s.target,s.level].every(validId)||!validVersion(s.version)||!(s.environment===null||validId(s.environment)))return null;
+  return JSON.stringify([s.id,s.version,s.channel,s.environment,s.audience,s.level,s.target]);
+ }
  function releaseConditions(s){
   return scopeFits(s)&&s.readiness===true&&s.compliance==="satisfied"&&s.authorization===true&&s.sharedBlock===false&&s.scopeBlock===false;
  }
@@ -243,7 +249,7 @@ function beta2(){
   return releaseConditions(h)?"valid-at-execution":knownHistoricalViolation(h)?"deviation":"unverified-at-execution";
  }
  function scopedRelease(s,event){
-  const matched=event&&event.observed===true&&event.evidenceExact===true&&event.key===scopeKey(s);
+  const matched=event&&event.observed===true&&event.evidenceExact===true&&event.key===scopeKey(s)&&event.key!==null;
   let historical="not-observed";
   if(matched){
    historical=historicalAssessment(event);
@@ -251,7 +257,7 @@ function beta2(){
   const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&s.executionAllowed!==false&&historical==="not-observed"&&effectEligible(s);
   return {historical,eligible:!!eligible,currentReadiness:s.current===true&&releaseConditions({...s,authorization:true})};
  }
- const sc={id:"launch",version:1,channel:"site",audience:"public",level:"L2",exact:true,claimsAccurate:true,public:true,commercial:false,offerDisplay:false,offerEvidence:false,dataCollection:false,dataAuthorized:false,readiness:true,compliance:"satisfied",authorization:true,sharedBlock:false,scopeBlock:false,current:true,priorOutcome:"none"};
+ const sc={id:"launch",target:"brand-or-offer",version:1,channel:"site",environment:"production",audience:"public",level:"L2",exact:true,claimsAccurate:true,public:true,commercial:false,offerDisplay:false,offerEvidence:false,dataCollection:false,dataAuthorized:false,readiness:true,compliance:"satisfied",authorization:true,sharedBlock:false,scopeBlock:false,current:true,priorOutcome:"none"};
  const event={observed:true,evidenceExact:true,key:scopeKey(sc),atExecution:{...sc}};
  test("B296 scoped editorial release eligible",scopedRelease(sc,null),{historical:"not-observed",eligible:true,currentReadiness:true});
  test("B297 unrelated commercial blocker does not block editorial",scopedRelease({...sc,otherScopeBlock:true},null),{historical:"not-observed",eligible:true,currentReadiness:true});
@@ -284,15 +290,13 @@ function beta2(){
 
  // Discovery and operating fixtures do not infer external inclusion or actual performance.
  function discoveryClaim(e,q){
-  return !!e&&e.observed===true&&e.verified===true&&e.stage===q.stage&&e.channel===q.channel&&e.target===q.target&&e.audience===q.audience&&e.version===q.version&&e.fresh===true;
+  return !!e&&!!q&&validId(e.target)&&validVersion(e.version)&&validId(e.stage)&&validId(e.channel)&&validId(e.audience)&&e.observed===true&&e.verified===true&&e.stage===q.stage&&e.channel===q.channel&&e.target===q.target&&e.audience===q.audience&&e.version===q.version&&e.fresh===true;
  }
  function discoveryAction(a){
-  if(!a.scope||!a.capable||!a.authority)return "hold";
-  if(a.kind==="observe"||a.kind==="prepare"){
-   if(a.personalData&&a.dataAuthorized!==true||a.costBearing&&a.costAuthorized!==true)return "hold";
-   return a.kind;
-  }
-  if(a.restricted||!a.claimsAccurate||!a.releaseEligible||a.costBearing&&!a.costAuthorized||a.personalData&&!a.dataAuthorized)return "hold";
+  if(!a||a.scope!==true||a.capable!==true||a.authority!==true)return "hold";
+  if(a.personalData!==false&&!(a.personalData===true&&a.dataAuthorized===true)||a.costBearing!==false&&!(a.costBearing===true&&a.costAuthorized===true))return "hold";
+  if(a.kind==="observe"||a.kind==="prepare")return a.kind;
+  if(a.restricted!==false||a.claimsAccurate!==true||a.releaseEligible!==true)return "hold";
   return a.kind==="submit"&&effectEligible(a)?"submit":"hold";
  }
  function evolutionAction(o){
@@ -308,7 +312,7 @@ function beta2(){
   while(progress){progress=false;for(const x of records)if(!found.has(x.id)&&x.depends.some(y=>found.has(y))){found.add(x.id);progress=true}}
   return [...found].sort();
  }
- const dc={stage:"inclusion",channel:"directory",audience:"local",version:2,observed:true,verified:true,fresh:true};
+ const dc={stage:"inclusion",channel:"directory",target:"listing",audience:"local",version:2,observed:true,verified:true,fresh:true};
  const da={scope:true,capable:true,authority:true,kind:"submit",restricted:false,claimsAccurate:true,releaseEligible:true,costBearing:false,costAuthorized:false,personalData:false,dataAuthorized:false,priorOutcome:"none"};
  const op={scope:true,authority:true,capable:true,kind:"measure",operating:true,actualEvidence:true,incident:false,immediateRisk:false};
  test("B324 observed inclusion evidence supports inclusion",discoveryClaim(dc,dc),true);
@@ -355,8 +359,8 @@ function beta2(){
  function migration(s,x){
   if(x.authorized!==true||x.confirmedBase!==true||x.conflict!==false||typeof x.target!=="string"||!x.target.trim())return {status:"hold",state:copy(s)};
   // The returned state on hold/reconciliation is only the last confirmed snapshot, never a claim about actual current storage.
-  if(["unknown","partial"].includes(x.integration)||x.readback===false)return {status:"reconcile",state:copy(s)};
-  if(x.target===s.method&&x.repair!==true)return {status:"no-op",state:copy(s)};
+  if(["unknown","partial"].includes(x.integration)||x.readback===false&&x.integration!=="manual-confirmed")return {status:"reconcile",state:copy(s)};
+  if(x.target===s.method&&x.repair!==true)return {status:x.checkpointExact===true?"no-op":"reconcile",state:copy(s)};
   if(x.repair===true&&x.repairAuthorized!==true)return {status:"hold",state:copy(s)};
   const updated=copy(s);
   updated.previousVersion=s.stateVersion;
@@ -581,7 +585,24 @@ function beta2(){
  test("H622 pending contribution retains actual proposed version separately",migration(legacy,{...mx,integration:"prepared"}).candidate.stateVersion,6);
  test("H623 pending migration preserves previous package snapshot",migration(legacy,{...mx,integration:"prepared"}).state.packages,legacy.packages);
  test("H624 repair with no authorization cannot replay external action",migration(migrated,{...mx,repair:true,repairAuthorized:false}).state.actions,legacy.actions);
- return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
+ 
+ test("H701 duplicate required identity cannot silently omit another",resolveAuthority([{...a,requirementId:"materials"},{...a,requirementId:"identity"}],"offer",null,["materials","materials"]).result,"hold");
+ test("H702 missing governing version is unverified",resolveAuthority([{...a,version:undefined}],"offer",null).result,"hold");
+ test("H703 material unverified pass outside checklist",review(["a"],[{id:"a",verdict:"pass",evidence:"record",exact:true},{id:"b",material:true,verdict:"pass",exact:false}]),"blocked");
+ test("H704 malformed review flag not verification",review(["a"],[{id:"a",verdict:"pass",evidence:"record",exact:"false"}]),"blocked");
+ test("H705 malformed reviewer competence not independent",reviewIdentity({...rv,competent:"false"}),"not-established");
+ test("H706 malformed evidence freshness not current",evidenceUse({...e,fresh:"false"},n),false);
+ test("H707 no evidence identity cannot support claim",evidenceUse({...e,target:undefined},{...n,target:undefined}),false);
+ test("H708 missing discovery target not exact evidence",discoveryClaim({...dc,target:undefined},{...dc,target:undefined}),false);
+ test("H709 missing digital target cannot support claim",digitalClaim({...live,target:undefined},{...claim,target:undefined}),false);
+ test("H710 missing target cannot establish exact release",scopedRelease({...sc,target:undefined},null).eligible,false);
+ test("H711 unverified same-version checkpoint requires reconciliation",migration(migrated,{...mx,checkpointExact:false}).status,"reconcile");
+ test("H712 exact manual checkpoint without technical readback",migration(legacy,{...mx,integration:"manual-confirmed",checkpointExact:true,readback:false}).status,"migrated");
+ test("H713 malformed direct deployment authority",digitalWork({...d,kind:"deployment",deploymentAuthorized:"false",readiness:true,priorOutcome:"none"}),"hold");
+ test("H714 malformed direct discovery authority",discoveryAction({...da,authority:"false"}),"hold");
+ test("H715 malformed observation permission",discoveryAction({...da,kind:"observe",authority:"false"}),"hold");
+ test("H716 paid authority absent does not make technical evidence unready",combined({...normal,paid:true,costAuthority:false}).rel.currentReadiness,true);
+return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 
 const result = beta2();

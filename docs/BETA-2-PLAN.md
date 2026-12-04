@@ -123,3 +123,5 @@ H5 checkpoint: separate current evidence, permission, actual execution and histo
 H6 checkpoint: no-op, explicit repair, pending/uncertain/partial integration and confirmed manual or technical migration paths implemented in the reference model and clarified in onboarding. 24 new cases and four mutations pass. H7–H8 remain pending.
 
 H7 computational checkpoint: repeated targeted differential sweep and added persistent simulated state journeys using both core and specialist models; all tested assertions pass. Manual desk walkthroughs, per-probe disposition closure and H8 exact candidate verification remain pending.
+
+H7 counterexample checkpoint: 15 additional boundary failures reproduced and corrected; 316 explicit Beta 2 checks and 51 mutation objectives pass, with targeted differential and stateful assertions unchanged. Final desk review and H8 remain pending.

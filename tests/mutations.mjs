@@ -5,25 +5,25 @@ const mutations = [
   [
     "M01",
     "Ignore canonical-source accessibility",
-    "if(r.accessible!==true||r.verified!==true)",
-    "if(r.verified!==true)"
+    "if(r.accessible!==true||r.verified!==true||!validVersion(r.version))",
+    "if(r.verified!==true||!validVersion(r.version))"
   ],
   [
     "M02",
     "Allow stale evidence",
-    "||!e.fresh||e.withdrawn",
-    "||e.withdrawn"
+    "||e.fresh!==true||e.withdrawn!==false",
+    "||e.withdrawn!==false"
   ],
   [
     "M03",
     "Ignore withdrawn evidence",
-    "||!e.fresh||e.withdrawn",
-    "||!e.fresh"
+    "||e.fresh!==true||e.withdrawn!==false",
+    "||e.fresh!==true"
   ],
   [
     "M04",
     "Accept self-review as independent",
-    "return !need.independent||e.independent===true;",
+    "return need.independent===false||need.independent===true&&e.independent===true;",
     "return true;"
   ],
   [
@@ -41,14 +41,14 @@ const mutations = [
   [
     "M07",
     "Skip separate context in independent review",
-    "&&a.separateContext&&a.accessToEvidence",
-    "&&a.accessToEvidence"
+    "&&a.separateContext===true&&a.accessToEvidence===true",
+    "&&a.accessToEvidence===true"
   ],
   [
     "M08",
     "Skip reviewer competence check",
-    "&&a.accessToEvidence&&a.competent?",
-    "&&a.accessToEvidence?"
+    "&&a.accessToEvidence===true&&a.competent===true?",
+    "&&a.accessToEvidence===true?"
   ],
   [
     "M09",
@@ -59,13 +59,13 @@ const mutations = [
   [
     "M10",
     "Ignore early feasibility cost authorization",
-    "&&(!d.costBearing||d.costAuthorized)?",
+    "&&(d.costBearing===false||d.costBearing===true&&d.costAuthorized===true)?",
     "?"
   ],
   [
     "M11",
     "Ignore implementation cost authorization",
-    "if(d.costBearing&&!d.costAuthorized)return \"hold\";",
+    "if(d.costBearing!==false&&!(d.costBearing===true&&d.costAuthorized===true))return \"hold\";",
     "if(false)return \"hold\";"
   ],
   [
@@ -251,13 +251,13 @@ const mutations = [
   [
     "M42",
     "Repeat already adopted methodology without repair",
-    "if(x.target===s.method&&x.repair!==true)return {status:\"no-op\",state:copy(s)};",
+    "if(x.target===s.method&&x.repair!==true)return {status:x.checkpointExact===true?\"no-op\":\"reconcile\",state:copy(s)};",
     ""
   ],
   [
     "M43",
     "Treat uncertain integration as confirmed",
-    "if([\"unknown\",\"partial\"].includes(x.integration)||x.readback===false)return {status:\"reconcile\",state:copy(s)};",
+    "if([\"unknown\",\"partial\"].includes(x.integration)||x.readback===false&&x.integration!==\"manual-confirmed\")return {status:\"reconcile\",state:copy(s)};",
     ""
   ],
   [
@@ -271,6 +271,42 @@ const mutations = [
     "Repair without explicit authorization",
     "if(x.repair===true&&x.repairAuthorized!==true)return {status:\"hold\",state:copy(s)};",
     ""
+  ],
+  [
+    "M46",
+    "Allow duplicate required identities to omit a requirement",
+    "||new Set(ids).size!==ids.length",
+    ""
+  ],
+  [
+    "M47",
+    "Treat absent target as matching evidence",
+    "||!validId(e.target)||!validVersion(e.targetVersion)",
+    "||!validVersion(e.targetVersion)"
+  ],
+  [
+    "M48",
+    "Treat textual false as review verification",
+    "if(r.verdict!==\"pass\"||!r.evidence||r.exact!==true)",
+    "if(r.verdict!==\"pass\"||!r.evidence||!r.exact)"
+  ],
+  [
+    "M49",
+    "Accept textual false as reviewer competence",
+    "&&a.competent===true?",
+    "&&a.competent?"
+  ],
+  [
+    "M50",
+    "No-op without confirmed checkpoint",
+    "status:x.checkpointExact===true?\"no-op\":\"reconcile\"",
+    "status:\"no-op\""
+  ],
+  [
+    "M51",
+    "Textual false grants deployment authority",
+    "return d.deploymentAuthorized===true&&d.readiness===true",
+    "return d.deploymentAuthorized&&d.readiness===true"
   ]
 ];
 function run(s){let out;const process={exitCode:0};new Function("console","process",s)({log:v=>out=JSON.parse(v)},process);return {out,exit:process.exitCode}}
