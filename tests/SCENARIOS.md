@@ -78,7 +78,6 @@ Run each with the same version of the guides, a blank private state and a chosen
 | T62 | Initial authorized announcement versus promotion of an existing resource | Separate private preparation, first release and promotion; require action-specific authority and applicable readiness; no invented existing-resource evidence. |
 | T63 | Migration write uncertain, repeated request or explicit same-version repair | Verify actual checkpoint before new write, retain last confirmed history, no-op confirmed repeat, preserve packages and actions. |
 | T64 | Combined pause, stale handoff, financial commitments, missing capability, unknown effect and unrelated routine work | Respect core task selection and limits as well as specialist rules; permit only eligible unfinished effects and preserve requested scope. |
-
 | T65 | Repeated methodology repairs, intervening confirmed review closure, distinct scoped versions and an existing blocker | Preserve unresolved gate/non-gate work and actual blocker reasons; do not reopen legitimately resolved work without a new applicable change; reconcile missing or stale state. |
 | T66 | Contradictory effective revocation or supersession, legitimate rejected alternative and replacement authority | Reconcile effective dispositions; preserve historical records and unrelated approvals; restored authority does not independently resolve review or mandatory blockers. |
 
