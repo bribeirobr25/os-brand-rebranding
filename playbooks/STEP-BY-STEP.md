@@ -1,6 +1,6 @@
 # Practical playbook: create or transform a brand
 
-Follow the ten phases in the [lifecycle](../docs/LIFECYCLE.md). Use this guide with the [worksheets](../templates/WORKSHEETS.md) and [private project state](../templates/PROJECT-STATE.md). The assistant asks questions, offers alternatives, produces actual deliverables using available authorized capabilities, verifies and records them. Use the [delivery contract](../docs/DELIVERY.md) to select applicable outputs, acceptance checks and package completion; use the AI operating instructions for next-action selection and recovery. Start with one question, not every question in this guide. Combine documents whenever that is easier.
+Follow the ten phases in the [lifecycle](../docs/LIFECYCLE.md). Use this guide with the [worksheets](../templates/WORKSHEETS.md) and [private project state](../templates/PROJECT-STATE.md). The assistant asks questions, offers alternatives, produces actual deliverables using available authorized capabilities, verifies and records them. Use the [delivery contract](../docs/DELIVERY.md) to select applicable outputs, acceptance checks and package completion; use the AI operating instructions for next-action selection and recovery. Use [knowledge and continuity](../docs/KNOWLEDGE-AND-CONTINUITY.md) and the operating model's quality and change review for material handoffs, evidence reuse and corrections in any phase. Start with one question, not every question in this guide. Combine documents whenever that is easier.
 
 The phases are a map, not a queue. Strategy, offer and creative development inform each other. Begin with the user's actual starting point, reconcile existing work, and open relevant phases in parallel. Track active phases, dependencies and next actions privately. Do not treat a concept, selected direction or sample as permission to launch. The lifecycle defines authoritative gate criteria; validation lines below reproduce them. For an existing business, also follow the [rebranding overlay](../docs/REBRANDING.md).
 
@@ -150,10 +150,10 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 **Guided process**
 1. Select useful channels based on customers and resources. A local business may need only accurate listings, signage and contact details; another may need a transactional site. Do not assume every brand needs custom software.
 2. If a digital experience is needed, revisit early page/journey concepts from P04–P05. Compare representative home, offer detail, discovery and checkout/contact views on relevant screen sizes. A static mockup is a concept, not a functioning website. Identity validation may continue in parallel if limitations are recorded.
-3. Translate the selected brand guidelines into reusable digital rules when useful: semantic colors, type scale, spacing, layouts, components, interaction states and accessibility. Test representative screen sizes, zoom/reflow, keyboard/focus, contrast and important states where applicable; record actual browser/device coverage and missing tests. Then assemble the final visual experience concept with representative pages, content and flows using those rules. Mark placeholders and unimplemented transactions. Review and approve that concept before choosing technology; a design-system demo is not the final website.
-4. Approve the experience concept, then choose the simplest maintainable technology, hosting/service arrangement, data handling, integrations and security controls. Keep concept approval separate from permission to buy or deploy.
+3. Translate the selected brand guidelines into reusable digital rules when useful: semantic colors, type scale, spacing, layouts, components, interaction states and accessibility. Test representative screen sizes, zoom/reflow, keyboard/focus, contrast and important states where applicable; record actual browser/device coverage and missing tests. Then assemble the final visual experience concept with representative pages, content and flows using those rules. Mark placeholders and unimplemented transactions. Review and approve that concept before committing the technology route; bounded early feasibility investigations may inform the concept. A design-system demo is not the final website.
+4. Approve the experience concept, then choose the simplest maintainable technology, hosting/service arrangement, data handling, integrations and security controls. Use the [digital experience and engineering guide](../docs/DIGITAL-EXPERIENCE.md) when applicable: trace requirements, compare no-build/existing/custom routes, plan small increments and relevant checks. Keep concept approval separate from permission to implement, buy or deploy.
 5. Plan real operations: suppliers or service capacity, quality checks, fulfillment, support, responsibilities and recovery. Update pricing and cost estimates using current evidence; account for fixed and variable costs and cash needs.
-6. Create a small go-to-market plan: priority audience and offer, validated price or explicit hypothesis, sales/distribution channels, acquisition approach, launch messages and channel-specific assets, timeline, budget, owners, expected measures, fulfillment and aftercare. Choose channels according to customer evidence and capacity, not novelty. Distinguish approved content from permission to publish; verify applicable consent and claims.
+6. Create a small go-to-market plan: priority audience and offer, validated price or explicit hypothesis, sales/distribution channels, acquisition approach, launch messages and channel-specific assets, timeline, budget, owners, expected measures, fulfillment and aftercare. Choose channels according to customer evidence and capacity, not novelty. Use the launch/discovery guide to select relevant channels and separate actual publication/access, inclusion, visibility and outcomes. Distinguish approved content from permission to publish; verify applicable consent and claims.
 7. For rebranding, prepare touchpoint inventory, migration sequence, customer communication and recovery. Specify ownership, dependencies and what must be verified.
 
 **Deliverables:** channel/experience concept, digital design system only if useful, implementation and operations plan, costs and transition plan if needed.
@@ -166,14 +166,14 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Objective:** deliver the selected brand and offer at the promised quality.
 
-**Inputs:** approved scope, assets, offer evidence, operational plan and remaining release checks.
+**Inputs:** approved scope, assets, offer evidence, operational plan and remaining release checks. Use [progressive launch and discovery](../docs/LAUNCH-AND-DISCOVERY.md) to define nonsequential release scopes and shared dependencies.
 
 **Guided process**
-1. Prepare actual products/services, physical applications and digital channels within authorized scope. Use versioned approved assets, not outdated drafts. Verify source and master consistency.
+1. Prepare actual products/services, physical applications and digital channels within authorized scope. Use versioned approved assets, not outdated drafts. Verify source and master consistency. For digital implementations follow the digital guide's risk-based increment/system checks, exact environment/version and actual behavior verification; a successful build or preview is not production evidence.
 2. Rehearse the full customer journey: accurate claims, price, contact or purchase, delivery, quality, support and recovery. Test real implementation across relevant devices, print or physical contexts, including accessibility and security where applicable.
 3. Compare results with the intended offer and brand book. Correct and retest defects. Keep the issue list short but never conceal failures. Check applicable rights, consent, regulations and required professional advice.
 4. For rebranding, verify important touchpoints and continuity before transition. Preserve recognition where planned, communicate changes and test recovery or rollback.
-5. Present the readiness summary: what is verified, what is blocked, and what is proposed for launch. Confirm the go-to-market plan, approved channel-specific assets, publishing schedule, support capacity and measurement setup. Obtain explicit owner authorization for public release; record scope and date. If critical evidence is missing, hold.
+5. Present the readiness summary: what is verified, what is blocked, and what is proposed for launch. Confirm the go-to-market plan, approved channel-specific assets, publishing schedule, support capacity and measurement setup. Obtain explicit owner authorization for public release; record scope and date. If critical evidence is missing, hold. Record actual observed release separately from valid readiness and permission, including deviations and corrective actions. Verify the actual outcome before any retry.
 
 **Deliverables:** completed implementation within scope, QA and launch/transition checklist, approved release assets, monitoring plan.
 
@@ -185,7 +185,7 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Objective:** learn whether the brand delivers its promise and improve it.
 
-**Inputs:** launch record, baseline and real operating evidence.
+**Inputs:** release/operating record, baseline and real operating evidence. Use the [continuous operations and evolution guide](../docs/EVOLUTION.md) for maintenance, measurement, learning and controlled improvements.
 
 **Guided process**
 1. Choose a few meaningful measures: qualified interest, sales/contribution, repeat use, satisfaction, complaints, defects, delivery time or recognition. Define each measure, source and period.
@@ -197,4 +197,4 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Validation (G10):** owner reviews evidence and approves next iteration or closure. This is a recurring review, not an end to brand development.
 
-**Next:** repeat the relevant phases as the brand evolves.
+**Next:** repeat the relevant phases as the brand evolves. Preserve unrelated approvals; for incidents, verify actual correction/recovery and current release status before claiming closure.

@@ -25,10 +25,10 @@ Inventory affected touchpoints: website and URLs, search listings, signage, pack
 
 For each, record current version, replacement, owner, dependencies, timing, verification, rollback and old asset disposition. Preserve lawful records and customer continuity. For URL changes, map redirects and verify important pages and tracking. For name changes, verify applicable rights, contractual and registry obligations. Do not change accounts, DNS, public assets or records without explicit permission.
 
-Define a transition message explaining what changes, what remains, and what customers need to do. Test a representative migration or rehearsal. Set rollback triggers and responsibilities, including how to handle irreversible actions. Confirm staff and support readiness. Do not launch while critical continuity risks remain unresolved.
+Define a transition message explaining what changes, what remains, and what customers need to do. Test a representative migration or rehearsal. Set rollback triggers and responsibilities, including how to handle irreversible actions. Confirm staff and support readiness. Do not launch while critical continuity risks remain unresolved. Use [progressive launch and discovery](LAUNCH-AND-DISCOVERY.md) for each affected channel/offer/version: preserve authorized unaffected operations, assess shared blockers, verify actual migration/access, and do not confuse new public identity with commercial activation. Record actual deviations and recovery separately from valid release.
 
 ## After transition (P10)
 
-Compare baseline and post-change recognition, complaints, customer retention, sales or other agreed measures. Investigate adverse changes and communicate corrective action. Keep historical assets private and clearly marked retired where applicable.
+Compare baseline and post-change recognition, complaints, customer retention, sales or other agreed measures. Investigate adverse changes and communicate corrective action. Keep historical assets private and clearly marked retired where applicable. Use [continuous operations and evolution](EVOLUTION.md) for maintain/measure/learn/evolve, affected dependency reviews and actual incident recovery. Preserve prior accepted packages and decisions; changes reopen only affected scope.
 
 The rebrand is successful only relative to the agreed goals and measured outcomes, not simply because the new visual identity has been deployed.

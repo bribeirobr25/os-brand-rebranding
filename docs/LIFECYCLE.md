@@ -1,6 +1,6 @@
 # Lifecycle: the step-by-step guide
 
-This page is the authoritative phase and gate reference. A gate is scoped to the offer, asset, version and next activity; refer to the operating model for approval semantics. Complete the gates in the order required by their dependencies, not numerical order alone. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The [delivery contract](DELIVERY.md) defines outputs and package checks; it does not alter these gates. A development package may be delivered for agreed internal or production-preparation scope before commercial release, with external blockers visible. Actual P10 performance results require real operating evidence. The owner chooses the language and format of deliverables. Use the [practical playbook](../playbooks/STEP-BY-STEP.md) for the detailed actions; this page is the short reference.
+This page is the authoritative phase and gate reference. A gate is scoped to the offer, asset, version and next activity; refer to the operating model for approval semantics. Complete the gates in the order required by their dependencies, not numerical order alone. Research, feasibility, concept exploration and testing can overlap; when an assumption changes, revisit the affected work. Use the worksheets and private state to record results. The [knowledge and continuity guide](KNOWLEDGE-AND-CONTINUITY.md) and operating model's quality and change review apply across phases without replacing gate criteria. The [delivery contract](DELIVERY.md) defines outputs and package checks; it does not alter these gates. A development package may be delivered for agreed internal or production-preparation scope before commercial release, with external blockers visible. Actual P10 performance results require real operating evidence. The owner chooses the language and format of deliverables. Use the [practical playbook](../playbooks/STEP-BY-STEP.md) for the detailed actions; this page is the short reference.
 
 ## P01 — Discovery & diagnosis
 Goal: understand the business, its starting point and the real problem.
@@ -75,28 +75,28 @@ Gate G07: evidence supports the specified next investment or readiness claim; re
 ## P08 — Digital, technology & operations
 Goal: establish the means to deliver consistently.
 Actions:
-1. Choose channels based on needs. Where useful, move from early visual concepts through identity validation, reusable design rules and a final experience concept before selecting maintainable technology; include non-digital alternatives.
+1. Choose channels based on needs. Where useful, move from early visual concepts through identity validation, reusable design rules and a final experience concept before committing maintainable technology; bounded early feasibility may inform the concept. Include non-digital and existing-service alternatives. Use [digital experience and engineering](DIGITAL-EXPERIENCE.md) when applicable.
 2. Design operational processes, responsibilities, supply/service capacity, customer support, privacy and data handling.
 3. Evaluate real costs, unit economics and cash requirements; check rights, accessibility, regulatory and contractual obligations.
-4. Plan go-to-market, channel content, customer acquisition, implementation, monitoring and incident response. Rebrand: prepare migration and rollback.
+4. Plan go-to-market, channel content, customer acquisition, implementation, monitoring and incident response. Select relevant discovery channels and evidence using the launch/discovery guide. Rebrand: prepare migration and rollback.
 Output: operational plan, architecture where needed, financial and risk assumptions, readiness checklist.
 Gate G08: operating model is feasible, responsibilities and critical risks addressed, implementation scope approved. No paid actions implied.
 
 ## P09 — Implementation & launch
-Goal: release the approved brand and offer safely.
+Goal: release the approved brand and offer safely. Use [progressive launch and discovery](LAUNCH-AND-DISCOVERY.md) for actual audience/channel/offer scopes, shared blockers and separate factual execution records.
 Actions:
-1. Implement only authorized scope; verify assets, content, integrations and delivery.
+1. Implement only authorized scope; verify assets, content, integrations and delivery. For technology-enabled work distinguish source/build/test evidence from actual deployment, access and operational verification using the digital guide.
 2. Test the end-to-end customer journey, claims, pricing, fulfillment, accessibility, security and support as relevant.
 3. Check all mandatory release blockers: offer readiness, rights, lawful claims, operational readiness, consent, data protection, and rebrand continuity.
-4. Prepare and verify launch communications, channel assets, customer acquisition plan, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action.
+4. Prepare and verify launch communications, channel assets, customer acquisition plan, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action. Verify exact execution and record any observed deviation without treating it as approval or clearing mandatory blockers.
 Output: release checklist, launch or transition plan, approved assets and evidence.
 Gate G09: actual evidence of readiness, no unresolved mandatory blocker, explicit human release decision and approved scope. Document date and version. If not ready, hold.
 
 ## P10 — Measurement & evolution
-Goal: learn from real operations and improve the brand.
+Goal: learn from real operations and improve the brand. Follow [continuous operations and evolution](EVOLUTION.md): maintain, measure, learn and evolve across the applicable business, including existing operations during rebranding.
 Actions:
 1. Compare results with baseline and agreed targets: awareness, qualified interest, conversion, customer satisfaction, retention, profitability or relevant mission outcomes.
-2. Investigate discrepancies, complaints, defects and unmet needs.
+2. Investigate discrepancies, complaints, defects and unmet needs; record incidents, actual effects, owners and authorized corrective actions. Distinguish planned measures from observed results.
 3. Prioritize improvements; form experiments and revisit earlier gates when necessary.
 4. Record lessons, new risks and the next review cadence.
 Output: performance record, improvement backlog, updated state.
