@@ -13,7 +13,7 @@ Extend brand creation and rebranding into implementation, progressive launch, op
 | B2.1 | Compare practical lessons with all ten phases; classify coverage, evidence, integration points, risks and unresolved source gaps. Approve precise implementation boundaries before changes to operating rules. | Completed for scoped design extraction; limitations recorded below |
 | B2.2 | Extend knowledge, quality, authority, evidence, and change controls; define common release vocabulary. Preserve current authority and history; test stale summaries and scoped invalidation. | Implemented; candidate checks passed |
 | B2.3 | Optional specialist roles, delegated authority, bounded assignments, handovers, conflict resolution, review and verified integration. Single-assistant path must work unchanged. | Implemented; candidate checks passed |
-| B2.4 | Requirements-to-implementation route, early feasibility, risk-based architecture, increment/system review, infrastructure, privacy/security, deployment, cost and recovery. No required custom website or stack. | Planned |
+| B2.4 | Requirements-to-implementation route, early feasibility, risk-based architecture, increment/system review, infrastructure, privacy/security, deployment, cost and recovery. No required custom website or stack. | Implemented; candidate checks passed |
 | B2.5 | Scoped release model, separate factual execution from readiness, compliance and authorization; reconcile G09 without weakening mandatory safeguards. Exercise legitimate limited release and unauthorized/blocked observed release. | Planned |
 | B2.6 | Discovery and visibility across applicable channels; maintain/measure/learn/evolve cycle, incidents and corrective actions. Separate access, inclusion, visibility and actual impact. | Planned |
 | B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Planned |
@@ -75,7 +75,7 @@ Early findings: (1) summary and source status can diverge after integration; cur
 | Discovery | Missing detailed execution | B2.6 relevant channels, actual inclusion vs eligibility and performance | No ranking promise or privacy by noindex |
 | Evolution | Partially covered | B2.6 operations and improvement cycle; proposed long-term guidance | No fabricated performance, no scheduled work without capability/authority |
 
-Keep five specialist guides as the initial document boundary. Shared quality belongs in the operating model and delivery contract. The knowledge and collaboration guides are integrated; remaining specialist files follow their increments. Core ten gate criteria are unchanged. Existing product/creative methods and fictional examples do not need wholesale rewriting. B2.1 source-specific mappings are private and deliberately absent from the repository. No independent operational or general cross-industry validation is claimed.
+Keep five specialist guides as the initial document boundary. Shared quality belongs in the operating model and delivery contract. The knowledge, collaboration and digital experience guides are integrated; remaining specialist files follow their increments. Core ten gate criteria are unchanged. Existing product/creative methods and fictional examples do not need wholesale rewriting. B2.1 source-specific mappings are private and deliberately absent from the repository. No independent operational or general cross-industry validation is claimed.
 
 ## Regression and migration
 
@@ -89,4 +89,4 @@ Migration retains approved decisions, source evidence, accepted versions and exi
 
 All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
 
-Next: B2.4 digital experience and engineering. B2.2 and B2.3 are implemented on this draft branch; publication and later cross-module validation remain pending.
+Next: B2.5 progressive launch. B2.2–B2.4 are implemented on this draft branch; publication and later cross-module validation remain pending.

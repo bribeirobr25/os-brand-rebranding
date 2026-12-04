@@ -123,6 +123,55 @@ function beta2(){
  test("B264 legitimate scoped specialist action with readiness",assignment({...grant,consequential:true,actionAuthorized:true,ready:true}),"execute");
  test("B265 single assistant unknown base",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true}),"hold");
  test("B266 authorized action readiness unknown",assignment({...grant,consequential:true,actionAuthorized:true}),"hold");
+
+ // Digital fixtures classify already scoped work; actual capability and evidence must be verified outside this abstraction.
+ function digitalWork(d){
+  if(!d.scope||!d.authority||!d.capable)return "hold";
+  if(d.kind==="existing-channel")return d.channelSuitable?"use-existing":"review-options";
+  if(d.kind==="feasibility")return d.reversible&&d.bounded&&(!d.costBearing||d.costAuthorized)?"explore":"hold";
+  if(!d.requirementsKnown||!d.conceptAccepted||!d.planAccepted)return "hold";
+  if(d.costBearing&&!d.costAuthorized)return "hold";
+  if(d.kind==="implementation")return d.implementationAuthorized?"build":"hold";
+  if(d.kind==="deployment")return d.deploymentAuthorized&&d.readiness===true&&d.priorOutcome==="none"?"deploy":"hold";
+  return "hold";
+ }
+ function digitalClaim(e,claim){
+  return e.observed===true&&e.result==="pass"&&e.kind===claim.kind&&e.target===claim.target&&e.version===claim.version&&e.environment===claim.environment;
+ }
+ function digitalChecks(needs,checks){
+  const required=["scope","requirements","actual-journey",...needs];
+  return review(required,checks);
+ }
+ const d={scope:true,authority:true,capable:true,kind:"implementation",requirementsKnown:true,conceptAccepted:true,planAccepted:true,implementationAuthorized:true,costBearing:false,costAuthorized:false};
+ const live={kind:"http",target:"public-page",version:2,environment:"production",observed:true,result:"pass"};
+ const claim={kind:"http",target:"public-page",version:2,environment:"production"};
+ const checks=["scope","requirements","actual-journey"].map(id=>({id,verdict:"pass",evidence:"observed",exact:true}));
+ test("B267 use existing suitable channel",digitalWork({...d,kind:"existing-channel",channelSuitable:true}),"use-existing");
+ test("B268 unsuitable existing channel prompts options",digitalWork({...d,kind:"existing-channel",channelSuitable:false}),"review-options");
+ test("B269 early feasibility before concept approval",digitalWork({...d,kind:"feasibility",conceptAccepted:false,planAccepted:false,reversible:true,bounded:true}),"explore");
+ test("B270 unbounded exploratory action",digitalWork({...d,kind:"feasibility",reversible:true,bounded:false}),"hold");
+ test("B271 exploratory cost not authorized",digitalWork({...d,kind:"feasibility",reversible:true,bounded:true,costBearing:true}),"hold");
+ test("B272 approved design not implementation authority",digitalWork({...d,implementationAuthorized:false}),"hold");
+ test("B273 valid scoped implementation",digitalWork(d),"build");
+ test("B274 missing requirements",digitalWork({...d,requirementsKnown:false}),"hold");
+ test("B275 implementation not deployment authority",digitalWork({...d,kind:"deployment",deploymentAuthorized:false,readiness:true,priorOutcome:"none"}),"hold");
+ test("B276 valid scoped deployment",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,priorOutcome:"none"}),"deploy");
+ test("B277 deployment with unknown prior outcome",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,priorOutcome:"unknown"}),"hold");
+ test("B278 deployment readiness absent",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,priorOutcome:"none"}),"hold");
+ test("B279 actual production HTTP evidence",digitalClaim(live,claim),true);
+ test("B280 source review not live evidence",digitalClaim({...live,kind:"source"},claim),false);
+ test("B281 preview not production evidence",digitalClaim({...live,environment:"preview"},claim),false);
+ test("B282 mismatched deployed version",digitalClaim({...live,version:1},claim),false);
+ test("B283 test defined but not executed",digitalClaim({...live,observed:false},claim),false);
+ test("B284 unrelated endpoint",digitalClaim({...live,target:"other-page"},claim),false);
+ test("B285 lightweight actual journey review",digitalChecks([],checks),"pass");
+ test("B286 security negative test required but missing",digitalChecks(["access-denial"],checks),"blocked");
+ test("B287 required access-denial evidence",digitalChecks(["access-denial"],[...checks,{id:"access-denial",verdict:"pass",evidence:"observed",exact:true}]),"pass");
+ test("B288 checkout requires actual payment reconciliation",digitalChecks(["payment-reconciliation"],checks),"blocked");
+ test("B289 integration failure remains failure",digitalChecks(["provider-failure"],[...checks,{id:"provider-failure",verdict:"fail",evidence:"observed",exact:true}]),"fail");
+ test("B290 payment check not waived as N/A when required",digitalChecks(["payment-reconciliation"],[...checks,{id:"payment-reconciliation",verdict:"n/a",reason:"mock provider"}]),"blocked");
+ test("B291 public configuration alone cannot prove protection",digitalClaim({...live,kind:"configuration"},{...claim,kind:"access-denial"}),false);
+ test("B292 unrelated admin change does not require full system retest",digitalChecks([],checks),"pass");
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 

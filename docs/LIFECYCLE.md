@@ -75,7 +75,7 @@ Gate G07: evidence supports the specified next investment or readiness claim; re
 ## P08 — Digital, technology & operations
 Goal: establish the means to deliver consistently.
 Actions:
-1. Choose channels based on needs. Where useful, move from early visual concepts through identity validation, reusable design rules and a final experience concept before selecting maintainable technology; include non-digital alternatives.
+1. Choose channels based on needs. Where useful, move from early visual concepts through identity validation, reusable design rules and a final experience concept before committing maintainable technology; bounded early feasibility may inform the concept. Include non-digital and existing-service alternatives. Use [digital experience and engineering](DIGITAL-EXPERIENCE.md) when applicable.
 2. Design operational processes, responsibilities, supply/service capacity, customer support, privacy and data handling.
 3. Evaluate real costs, unit economics and cash requirements; check rights, accessibility, regulatory and contractual obligations.
 4. Plan go-to-market, channel content, customer acquisition, implementation, monitoring and incident response. Rebrand: prepare migration and rollback.
@@ -85,7 +85,7 @@ Gate G08: operating model is feasible, responsibilities and critical risks addre
 ## P09 — Implementation & launch
 Goal: release the approved brand and offer safely.
 Actions:
-1. Implement only authorized scope; verify assets, content, integrations and delivery.
+1. Implement only authorized scope; verify assets, content, integrations and delivery. For technology-enabled work distinguish source/build/test evidence from actual deployment, access and operational verification using the digital guide.
 2. Test the end-to-end customer journey, claims, pricing, fulfillment, accessibility, security and support as relevant.
 3. Check all mandatory release blockers: offer readiness, rights, lawful claims, operational readiness, consent, data protection, and rebrand continuity.
 4. Prepare and verify launch communications, channel assets, customer acquisition plan, monitoring, ownership and recovery procedures. Obtain explicit release authorization before public action.
