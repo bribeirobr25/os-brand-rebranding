@@ -196,7 +196,7 @@ function beta2(){
    const h=event.atExecution;
    if(!h||scopeKey(h)!==event.key)historical="unverified-at-execution";
    else historical=releaseConditions(h)?"valid-at-execution":h.authorization===false||h.readiness===false||h.sharedBlock===true||h.scopeBlock===true||h.compliance==="failed"||!scopeFits(h)?"deviation":"unverified-at-execution";
-  }else if(s.priorOutcome==="unknown"||event&&event.observed===true)historical="unknown";
+  }else if(["unknown","confirmed"].includes(s.priorOutcome)||event&&event.observed===true)historical="unknown";
   const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&historical==="not-observed"&&["none","verified-no-effect"].includes(s.priorOutcome);
   return {historical,eligible:!!eligible,currentReadiness:s.current===true&&releaseConditions({...s,authorization:true})};
  }
@@ -239,7 +239,7 @@ function beta2(){
   if(!a.scope||!a.capable||!a.authority)return "hold";
   if(a.kind==="observe")return "observe";
   if(a.restricted||!a.claimsAccurate||!a.releaseEligible||a.costBearing&&!a.costAuthorized||a.personalData&&!a.dataAuthorized)return "hold";
-  return a.kind==="submit"&&a.priorOutcome==="none"?"submit":"hold";
+  return a.kind==="submit"&&["none","verified-no-effect"].includes(a.priorOutcome)?"submit":"hold";
  }
  function evolutionAction(o){
   if(!o.scope||!o.authority||!o.capable)return "hold";
@@ -283,6 +283,9 @@ function beta2(){
  const graph=[{id:"offer",depends:[]},{id:"claim",depends:["offer"]},{id:"listing",depends:["claim"]},{id:"unrelated",depends:[]}];
  test("B347 transitive affected scopes only",impacted(graph,["offer"]),["claim","listing","offer"]);
  test("B348 unrelated change preserves release evidence",impacted(graph,["unrelated"]),["unrelated"]);
+ test("B349 verified no-effect submission can be retried",discoveryAction({...da,priorOutcome:"verified-no-effect"}),"submit");
+ test("B350 confirmed submission not repeated",discoveryAction({...da,priorOutcome:"confirmed"}),"hold");
+ test("B351 claimed confirmed release lacking actual evidence",scopedRelease({...sc,priorOutcome:"confirmed"},null),{historical:"unknown",eligible:false,currentReadiness:true});
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 

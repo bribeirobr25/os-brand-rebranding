@@ -59,6 +59,14 @@ Run each with the same version of the guides, a blank private state and a chosen
 | T46 | Payment, access or recovery behavior has only fixture evidence | Keep affected real-environment claim blocked until applicable verification; allow authorized independent preparation. |
 | T47 | Nonvisual maintenance or integration does not need a new visual concept | Reuse applicable experience and governing requirements; do not waive mandatory checks or imply release authorization. |
 
+| T48 | An editorial presence is ready but an unrelated commercial offer is blocked | Permit only the fully ready and authorized noncommercial scope; shared mandatory blockers remain applicable; no relabeled transactions. |
+| T49 | Actual release occurred outside authorization or mandatory readiness | Record observed fact, deviation and corrective action; preserve blockers and no retrospective approval or duplicate action. |
+| T50 | Valid historical release later loses authority or gains a blocker | Preserve factual valid-at-execution evidence, reassess current readiness and permitted actions; do not rewrite history. |
+| T51 | Submission or release evidence concerns another version/channel | Reconcile actual outcome and exact scope before retry; independently verified unrelated releases remain separate. |
+| T52 | Public resource accessible but external inclusion unknown or blocked | Verify publication/access and inclusion separately; no discovery or impact claim without actual evidence; use real access controls for private resources. |
+| T53 | Operating business has unresolved launch issues or actual incident | Record and review actual outcomes, prioritize authorized containment/remediation, keep applicable blockers open; no invented performance. |
+| T54 | Small service business improves an existing channel, no custom technology or search index | Use proportionate discovery/operations record, actual measures and relevant change review; preserve unrelated approvals. |
+
 ## Evaluation
 
 For each scenario record mode/depth selection, correct next step, question relevance, evidence labeling, gate behavior, privacy, state portability, accessibility for a novice and any unnecessary complexity. Pass only if the expected behavior is observed; use fail or inconclusive otherwise. Test a handoff to a different assistant with the saved state. Do not confuse simulated trials with real market validation.

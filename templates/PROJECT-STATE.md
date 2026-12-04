@@ -81,10 +81,10 @@ On an unknown outcome, verify actual state before retry; retain previous action 
 
 ## Release facts (when relevant; may be part of action record)
 
-| Scope / version | Applicable readiness and compliance evidence / blockers | Action authorization | Observed execution / evidence | Deviation / corrective action / owner |
+| Release ID / scope (offer, asset, version, audience, channel/environment, L1–L4) | Readiness / compliance evidence; shared and scoped blockers | Action authorization / decision / validity | Actual execution / date / evidence / operation ID | Historical disposition / current status / corrective action / owner |
 | --- | --- | --- | --- | --- |
 
-An observed event does not imply valid release or gate approval. Preserve factual history; prevent unauthorized or blocked initiation or repetition. Record unknown separately from observed.
+An observed event does not imply valid release or gate approval. Preserve factual history and distinguish valid-at-execution, deviation and unverified-at-execution; record current readiness and authority separately. Prevent unauthorized or blocked initiation or repetition. Record unknown separately from observed. Use the same release/action record for related attempts; link gate and evidence IDs. For discovery and ongoing operations, add only relevant channel observations, metrics, incident and improvement entries to the existing evidence, risks and active-work rows, with owner and review cadence.
 
 ## Next session
 

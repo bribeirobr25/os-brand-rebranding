@@ -27,10 +27,10 @@ Hypothesis; risk addressed; prototype scope; method; participants or sample; pre
 Process; responsible role; inputs; dependencies; tools; capacity; costs; net revenue per unit or service; variable costs including applicable fees and fulfillment; contribution per unit; fixed costs; break-even assumption; cash needs; risks; fallback. Use consistent units and periods and validate applicable taxes and assumptions with qualified advice where needed.
 
 ## Release checklist (P09)
-Release scope/version; required gates; offer quality evidence; claims verification; asset rights; legal/compliance review where relevant; privacy and security; accessibility; end-to-end journey; operations/support; migration and rollback; approved communications; owner authorization; monitoring plan. Mark each pass, fail or not applicable with rationale. A mandatory failure blocks release.
+Release ID, actual scope (L1–L4, asset/offer/version, audience, channel/environment, enabled actions and exclusions); required gates and shared/scoped dependencies; offer quality evidence; claims verification; asset rights; applicable compliance evidence; privacy and security; accessibility; end-to-end journey; operations/support; migration and rollback; approved communications; action-specific owner authorization and validity; monitoring plan. Mark checks pass, fail, blocked/unknown or not applicable with rationale. A mandatory failure or missing required evidence blocks release. Record actual execution date/version/evidence and historical disposition separately from current readiness; deviations and recovery with owner. Use [progressive launch and discovery](../docs/LAUNCH-AND-DISCOVERY.md).
 
 ## Performance review (P10)
-Metric; definition; baseline; target; measurement source; review period; actual value; limitations; interpretation; improvement hypothesis; next experiment; owner and review date.
+Metric; definition and denominator; baseline; target; measurement source; review period; actual value; limitations; interpretation; maintenance findings; incident or improvement hypothesis; next experiment; owner and review date. Use [continuous operations and evolution](../docs/EVOLUTION.md). If not operating, prepare a plan rather than actual results.
 
 ## Session handoff
 Objective; work done; evidence; decision proposals; approved decisions; changed artifacts; gate status; risks; next action; updated state. A handoff is not an approval.
@@ -80,3 +80,7 @@ Use these short records only when the corresponding activity is relevant. They e
 **Specialist assignment (optional):** task ID; phase/scope; responsible actor/role; current base and sources; deliverable/criteria; dependency, cost, authority and access limits; actual evidence/reviewer; integration and next action. Use the existing state and [collaboration guide](../docs/AGENT-COLLABORATION.md), not a new task system.
 
 **Digital implementation (if applicable):** requirement ID/source/version, customer or operating task, route and architecture rationale, increment/owner, acceptance criteria, authorized scope/cost, exact artifact/environment, actual review evidence, relevant negative and recovery checks, integration and next action. Use [digital experience and engineering](../docs/DIGITAL-EXPERIENCE.md); a short checklist can cover an existing service.
+
+**Discovery channel (P02/P03/P06/P08–P10):** audience, intent, approved offer/message, channel, baseline, cost/authority, expected measure, observed publication/access/eligibility/inclusion/visibility/impact as relevant, source/date/conditions and limits, next action/owner. A submitted listing is not proof of inclusion; not all physical channels have an index.
+
+**Incident and correction (P10 or when observed):** actual event, affected scope/version, immediate risk, owner, evidence and unknowns, containment options/authority, cause hypothesis, impact and regression plan, actual correction/recovery evidence, disposition and next action. Use existing evidence/risk rows where sufficient.
