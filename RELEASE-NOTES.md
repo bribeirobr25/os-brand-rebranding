@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.10.0-beta — Second Public Beta candidate (unreleased)
+
+Extends the original ten-phase workflow into a living brand and business: knowledge and continuity, proportionate evidence/change review, optional agent collaboration, digital engineering, progressive release, discovery and continuous operations. No mandatory provider, agent team, software platform or new lifecycle gate. The original mandatory gate criteria and MIT license are preserved.
+
+The candidate is not the current public version. See the [development plan](docs/BETA-2-PLAN.md) and [verification record](tests/DESK-REVIEW.md) for actual progress and evidence. Independent AI end-to-end and real-business validation are not established. Existing users can preserve their decisions, state, accepted packages and scope, and follow [version migration](GETTING-STARTED.md#resume-or-change-methodology-version) after explicit selection of the new version. No release authorization or business approval transfers automatically.
+
 ## v0.9.0-beta — Public Beta
 
 Initial public-use version of the Brand & Rebrand AI Operating System, available under the [MIT license](LICENSE).

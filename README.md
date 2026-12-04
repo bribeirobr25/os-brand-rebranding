@@ -1,43 +1,53 @@
 # Brand & Rebrand AI Operating System
 
-An open, human-led methodology for building, transforming and evolving brands with AI assistance.
+Create, transform, launch, operate and continuously improve a brand with AI assistance.
 
-**Version: v0.9.0-beta (Public Beta).** Free and available for practical use under the MIT license. The methodology has undergone documentation review, computational stress testing and regression checks. Independent end-to-end AI trials and real-business validation have not been performed; results depend on the assistant's capabilities, evidence and user decisions. This is a guided methodology, not a hosted app, autonomous agent runtime or commercial success guarantee. See the [release notes](RELEASE-NOTES.md).
-
-**Development branch notice:** this branch contains proposed changes for v0.10.0-beta. Use the published main branch for the current public version; do not treat unfinished Beta 2 guidance as a released methodology.
+**Version: v0.10.0-beta (development candidate; not yet released).** The published main branch remains v0.9.0-beta (Public Beta). This branch is for review of the next beta, not automatic adoption by existing users. The methodology is open source under the MIT license. It is not a hosted app, autonomous agent runtime, legal clearance or commercial success guarantee. Independent end-to-end AI and real-business validation remain unperformed for this candidate. See the [release notes](RELEASE-NOTES.md).
 
 ## Start here
 
-1. Read [Getting started](GETTING-STARTED.md), or give your assistant this repository link and the starter prompt.
-2. Choose creation or rebranding, and select a suitable depth.
-3. Ask the assistant to read [AGENTS.md](AGENTS.md), the [operating model](docs/OPERATING-MODEL.md), [authoritative lifecycle](docs/LIFECYCLE.md), [practical playbook](playbooks/STEP-BY-STEP.md), [delivery contract](docs/DELIVERY.md), relevant [worksheets](templates/WORKSHEETS.md) and, for an existing brand, the [rebranding guide](docs/REBRANDING.md). If link access is unavailable, supply the relevant text.
-4. Copy the [project state template](templates/PROJECT-STATE.md) into a private workspace.
-5. Start with discovery and use the guide to complete one decision at a time.
-6. Review evidence, approve the appropriate gate and save the updated state privately.
+You do not need to be a designer, developer or GitHub user. Use one AI assistant and a private document, or follow the method manually.
 
-No specific AI provider, repository account, paid subscription or software installation is required to follow the method manually. AI services and external activities may have their own costs and privacy policies. Do not upload confidential material to a service without authorization.
+1. Open a capable AI assistant and share the repository URL plus the prompt below. Use the released main branch unless explicitly testing a development version.
+2. Describe your business or provide the confirmed private state of your existing project. The assistant selects the appropriate route, depth and applicable work.
+3. Review the actual outputs and evidence, make meaningful decisions, and preserve the private state for the next session.
 
-## What is inside
+> I would like to use the Brand & Rebrand AI Operating System to create, transform, launch or continue improving my brand. Read the actual repository instructions and relevant guides from one methodology version. Understand my business or current project state, ask relevant questions in my language, and perform authorized work using your available capabilities. Produce actual applicable research, creative assets, documents, implementation or operating deliverables rather than just advice. Keep the process simple, activate specialist guidance only when useful, involve me in meaningful decisions and verify results. Keep my information private; do not spend, publish or take other consequential actions without explicit permission. Save or provide a recoverable private state update. If this is an existing project, resume from its confirmed state instead of starting again.
 
-- [Lifecycle](docs/LIFECYCLE.md): ten phases at a glance.
-- [Practical playbook](playbooks/STEP-BY-STEP.md): detailed guided actions for every phase.
-- [Fictional examples](examples/THREE-ROUTES.md): three different businesses using the same method.
-- [Operating model](docs/OPERATING-MODEL.md): roles, state, evidence, approval and tailoring.
-- [Knowledge and continuity](docs/KNOWLEDGE-AND-CONTINUITY.md): authoritative records, handoffs and verified integration; lightweight for small projects.
-- [Rebranding route](docs/REBRANDING.md): audit, continuity, migration and rollback.
-- [AI instructions](AGENTS.md): portable execution and decision protocol.
-- [Delivery contract](docs/DELIVERY.md): applicable outputs, verification, package assembly and definition of done.
-- [Project state template](templates/PROJECT-STATE.md): copy into private storage.
-- [Working templates](templates/WORKSHEETS.md): adaptable deliverables.
-- [Validation scenarios](tests/SCENARIOS.md): supervised pilot criteria; [desk review and stress-test record](tests/DESK-REVIEW.md). Optional maintainer simulation: `node tests/stress.mjs` (no AI or paid services; not a user prerequisite).
-- [References and roadmap](docs/ROADMAP.md): sources and future improvements.
-- [Release notes](RELEASE-NOTES.md): version, capabilities and validation scope.
-- [Public repository privacy policy](PRIVACY.md): read before contributing.
+If the assistant cannot retrieve the repository, provide the relevant documents or sections privately. See [Getting started](GETTING-STARTED.md) for manual use, resumption and version migration.
 
-The repository uses the existing [MIT license](LICENSE). External references retain their own rights. Do not submit real customer projects, proprietary materials or personal data.
+## What you can develop
 
-## Who is it for?
+Depending on your business, objectives, resources and actual AI capabilities, the methodology helps produce a tailored package of market research, brand strategy, creative direction, identity and Brand Book, product/service specifications, customer experience and creative assets, digital and operational plans, implementation evidence, scoped launch materials, discovery plans and ongoing performance/improvement records. Not every business needs a website, physical product, custom software or every deliverable. A complete development package does not imply commercial readiness or permission to launch.
 
-Entrepreneurs, independent professionals, small businesses, established organizations and teams developing products or services. The system focuses on strategy, offer, identity, customer experience, delivery and learning rather than merely generating a logo.
+Use **Create** for a new independent brand, **Rebrand** to transform an existing brand, and continue the existing route when maintaining or evolving a project. Essential, Professional and Advanced vary the effort and coordination, not applicable safeguards. No specific AI provider, repository account, paid subscription or software installation is mandatory for manual use; external services may have costs and privacy policies.
 
-Contributions should be generic, original, reviewable and supported by evidence. Report confidential security concerns privately through a suitable channel, not in public issues.
+## Core guide
+
+- [AI instructions](AGENTS.md): how an assistant starts, selects work, executes and verifies.
+- [Operating model](docs/OPERATING-MODEL.md): shared authority, tailoring, evidence and module routing.
+- [Lifecycle](docs/LIFECYCLE.md): the authoritative ten phases and gates.
+- [Practical playbook](playbooks/STEP-BY-STEP.md): detailed actions for every phase.
+- [Delivery contract](docs/DELIVERY.md): actual applicable outputs and definition of done.
+- [Rebranding overlay](docs/REBRANDING.md): audit, continuity, migration and rollback.
+- [Private project-state template](templates/PROJECT-STATE.md) and [worksheets](templates/WORKSHEETS.md): use privately, combining records when useful.
+- [Fictional examples](examples/THREE-ROUTES.md): illustrative contrasting businesses.
+
+## Specialist guidance
+
+Read only what is relevant to the active work. Knowledge and quality controls apply at a proportionate level across the lifecycle.
+
+- [Knowledge and continuity](docs/KNOWLEDGE-AND-CONTINUITY.md): authoritative records, evidence and handoffs.
+- [Agent collaboration](docs/AGENT-COLLABORATION.md): optional specialist assignments, review and integration.
+- [Digital experience and engineering](docs/DIGITAL-EXPERIENCE.md): from requirements and feasibility to verified implementation and operations.
+- [Progressive launch and discovery](docs/LAUNCH-AND-DISCOVERY.md): separate release scopes, authority, actual publication, discovery and business impact.
+- [Continuous operations and evolution](docs/EVOLUTION.md): maintain, measure, learn and improve using actual evidence.
+
+## For maintainers and contributors
+
+- [Validation scenarios](tests/SCENARIOS.md) and [verification record](tests/DESK-REVIEW.md). Optional dependency-free computational checks: `node tests/stress.mjs` and `node tests/beta2.mjs`. These test abstract reference models, not live AI behavior.
+- [Roadmap](docs/ROADMAP.md) and [Beta 2 plan](docs/BETA-2-PLAN.md): development status and future priorities.
+- [Release notes](RELEASE-NOTES.md): versions, migration and validation limits.
+- [Privacy](PRIVACY.md): read before contributing. Publish generic original methods and deliberately fictional examples only. Keep completed worksheets, real projects, private links, customer data and credentials in authorized private storage.
+
+The repository uses the existing [MIT license](LICENSE); external references retain their own rights. Report reproducible generic problems or suggestions through the issue tracker, never confidential data. Report sensitive security issues privately.

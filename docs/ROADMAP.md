@@ -18,7 +18,7 @@ No application, mandatory multi-agent setup, paid service or elaborate infrastru
 
 ## Next development cycle
 
-See the [Beta 2 development and integration plan](BETA-2-PLAN.md) for proposed v0.10.0-beta work. The currently published methodology remains v0.9.0-beta until a new release is accepted.
+See the [Beta 2 development and integration plan](BETA-2-PLAN.md). The candidate implements knowledge/evidence governance, optional specialist collaboration, digital experience and engineering, progressive launch, discovery, and operations/evolution; onboarding and migration are reconciled. Integrated validation and maintainer acceptance precede publication. The currently published methodology remains v0.9.0-beta until a new release is accepted.
 
 ## Supplementary public references
 

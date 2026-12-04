@@ -1,6 +1,6 @@
 # Beta 2 development and integration plan
 
-Target: v0.10.0-beta. Status: development plan; the published v0.9.0-beta remains the usable version until a new release is accepted. This plan is for maintainers, not an instruction to restart user projects or apply draft requirements. The existing [lifecycle](LIFECYCLE.md), [operating model](OPERATING-MODEL.md), [delivery contract](DELIVERY.md) and [AI instructions](../AGENTS.md) remain authoritative for current use.
+Target: v0.10.0-beta. Status: development plan; the published v0.9.0-beta remains the usable version until a new release is accepted. This plan is for maintainers, not an instruction to restart user projects or apply draft requirements. For released use, consult the existing lifecycle, operating model, delivery contract and AI instructions on main. The linked [lifecycle](LIFECYCLE.md), [operating model](OPERATING-MODEL.md), [delivery contract](DELIVERY.md) and [AI instructions](../AGENTS.md) on this branch are the candidate guidance for evaluation.
 
 ## Objective and constraints
 
@@ -16,13 +16,13 @@ Extend brand creation and rebranding into implementation, progressive launch, op
 | B2.4 | Requirements-to-implementation route, early feasibility, risk-based architecture, increment/system review, infrastructure, privacy/security, deployment, cost and recovery. No required custom website or stack. | Implemented; candidate checks passed |
 | B2.5 | Scoped release model, separate factual execution from readiness, compliance and authorization; reconcile G09 without weakening mandatory safeguards. Exercise legitimate limited release and unauthorized/blocked observed release. | Implemented; candidate checks passed |
 | B2.6 | Discovery and visibility across applicable channels; maintain/measure/learn/evolve cycle, incidents and corrective actions. Separate access, inclusion, visibility and actual impact. | Implemented; candidate checks passed |
-| B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Planned |
+| B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Implemented; system review pending |
 | B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Planned |
 | B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Planned |
 
-## Proposed module boundaries and wiring
+## Module boundaries and wiring
 
-Five optional reference documents are provisional, not approved requirements until the audit establishes their scope. Knowledge and quality controls may be lightweight inline records; an optional module never waives an applicable mandatory control.
+Five specialist reference documents implement the audited design boundaries on the candidate branch; their applicability is governed by the operating model. Knowledge and quality controls may be lightweight inline records; an optional module never waives an applicable mandatory control.
 
 | Capability / proposed document | Primary activation | Inputs and outputs | Required integration |
 | --- | --- | --- | --- |
@@ -89,4 +89,4 @@ Migration retains approved decisions, source evidence, accepted versions and exi
 
 All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
 
-Next: B2.7 workflow reconciliation and migration. B2.2–B2.6 are implemented in the candidate; publication and later cross-module validation remain pending.
+Next: B2.8 integrated system validation. B2.2–B2.7 are implemented in the candidate; publication remains pending explicit acceptance.
