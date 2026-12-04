@@ -363,10 +363,44 @@ function beta2(){
   return m;
  }
  const copy=x=>JSON.parse(JSON.stringify(x));
+ // Existing normalized gate rows may be historical. A reconciled currentGates projection,
+ // when supplied, represents actual applicable current gate dispositions; legacy fixtures
+ // use their reconciled gate rows. These are model inputs, not new user records.
+ const gateKey=g=>JSON.stringify([g.id,g.scope,g.version??null,g.use??null]);
+ const gateDependency=g=>g.dependencyId??g.scope;
+ const gateIdentityValid=g=>g&&validId(g.id)&&validId(g.scope)&&validId(gateDependency(g))&&(g.version===undefined||validVersion(g.version))&&(g.use===undefined||validId(g.use));
+ function reviewBaseValid(s){
+  const hasReview=s.currentReview!==undefined,hasGates=s.currentGateReview!==undefined;
+  // A genuinely legacy confirmed state has neither projection. Missing one, or losing
+  // both after an earlier migration, is not evidence that reviews were resolved.
+  if(!hasReview&&!hasGates)return s.previousVersion===undefined&&s.previousMethod===undefined;
+  if(!Array.isArray(s.currentReview)||!Array.isArray(s.currentGateReview)||s.currentReview.some(r=>!validId(r)))return false;
+  if(s.currentGateReview.some(g=>!gateIdentityValid(g)||g.requiresReview!==true||!["not started","in progress","review","reopened","blocked"].includes(g.disposition)||!s.currentReview.includes(gateDependency(g))))return false;
+  return new Set(s.currentGateReview.map(gateKey)).size===s.currentGateReview.length;
+ }
+ function reviewContinuity(s,x){
+  const newImpact=impacted(x.dependencies,x.changed);
+  const gates=s.currentGates===undefined?s.gates:s.currentGates;
+  if(!Array.isArray(gates)||gates.some(g=>!gateIdentityValid(g)||!["not started","in progress","review","approved","reopened","blocked"].includes(g.status))||new Set(gates.map(gateKey)).size!==gates.length)return null;
+  const currentReview=[...new Set([...(s.currentReview||[]),...newImpact])].sort();
+  const byGate=new Map((s.currentGateReview||[]).map(g=>[gateKey(g),copy(g)]));
+  for(const g of gates.filter(g=>newImpact.includes(gateDependency(g)))){
+   const {status,...fields}=g;
+   const next={...copy(fields),disposition:status==="approved"?"reopened":status,requiresReview:true};
+   const key=gateKey(g),existing=byGate.get(key);
+   if(existing&&gateDependency(existing)!==gateDependency(g))return null;
+   // Do not infer resolution from migration. A confirmed current blocked disposition
+   // may strengthen the review routing, but never downgrade an unresolved blocker.
+   if(!existing)byGate.set(key,next);
+   else if(existing.disposition!=="blocked"&&next.disposition==="blocked")byGate.set(key,{...existing,...next});
+  }
+  return {currentReview,currentGateReview:[...byGate.values()]};
+ }
  function migration(s,x){
   if(x.authorized!==true||x.confirmedBase!==true||x.conflict!==false||typeof x.target!=="string"||!x.target.trim())return {status:"hold",state:copy(s)};
   // The returned state on hold/reconciliation is only the last confirmed snapshot, never a claim about actual current storage.
   if(["unknown","partial"].includes(x.integration)||x.readback===false&&x.integration!=="manual-confirmed")return {status:"reconcile",state:copy(s)};
+  if(!reviewBaseValid(s)||x.baseVersion!==undefined&&x.baseVersion!==s.stateVersion)return {status:"reconcile",state:copy(s)};
   if(x.target===s.method&&x.repair!==true)return {status:x.checkpointExact===true?"no-op":"reconcile",state:copy(s)};
   if(x.repair===true&&x.repairAuthorized!==true)return {status:"hold",state:copy(s)};
   const updated=copy(s);
@@ -375,9 +409,12 @@ function beta2(){
   updated.method=x.target;
   updated.stateVersion++;
   updated.modules=modulesFor(x);
-  updated.currentReview=impacted(x.dependencies,x.changed);
-  // Preserve historical gate rows, packages, decisions and actual effects; expose affected current review separately.
-  updated.currentGateReview=s.gates.filter(g=>updated.currentReview.includes(g.scope)).map(g=>({id:g.id,scope:g.scope,disposition:g.status==="approved"?"reopened":g.status,requiresReview:true}));
+  const reviews=reviewContinuity(s,x);
+  if(!reviews)return {status:"reconcile",state:copy(s)};
+  // Preserve historical gate rows, packages, decisions and actual effects. Review closure
+  // must already have been established by the ordinary gate process in confirmed state.
+  updated.currentReview=reviews.currentReview;
+  updated.currentGateReview=reviews.currentGateReview;
   if(["prepared","not-written","verified-no-effect"].includes(x.integration))return {status:"pending-integration",state:copy(s),candidate:updated};
   if(!["confirmed","manual-confirmed"].includes(x.integration)||x.checkpointExact!==true)return {status:"reconcile",state:copy(s)};
   return {status:x.repair===true?"repaired":"migrated",state:updated};
@@ -637,6 +674,53 @@ function beta2(){
  test("J223 non-governing approved alternative not counted as requirement",jResolve([jReq,{...jReq,version:3,effective:false}]),"use");
  test("J224 legacy current negative status different revision ambiguous",jResolve([jReq,{...jReq,status:"rejected",version:3}]),"hold");
  test("J225 historical decisions retained even if same version",jResolve([{...jReq,current:false,status:"revoked"},jReq]),"use");
+
+ const jOpen=migration(legacy,{...mx,changed:["identity"]}).state;
+ const jRepair=(s,changed,extra={})=>migration(s,{...mx,target:s.method,repair:true,repairAuthorized:true,changed,...extra});
+ const jBlocked={...jOpen,currentGateReview:[{...jOpen.currentGateReview[0],disposition:"blocked",reason:"mandatory blocker",evidence:"verified finding"}]};
+ const jClosed={...jOpen,currentReview:[],currentGateReview:[]}; // reconciled confirmed closure by the existing gate process
+ const jMulti={...legacy,currentGates:[{id:"G05",scope:"identity",version:2,use:"internal",dependencyId:"identity-2-internal",status:"approved"},{id:"G05",scope:"identity",version:2,use:"public",dependencyId:"identity-2-public",status:"blocked"},{id:"G05",scope:"identity",version:3,use:"internal",dependencyId:"identity-3-internal",status:"approved"}]};
+ const jFirst=migration(jMulti,{...mx,changed:["identity-2-internal"]}).state;
+ const jSecond=jRepair(jFirst,["identity-2-public"]).state;
+ test("J101 no-change repair preserves open review",jRepair(jOpen,[]).state.currentGateReview,jOpen.currentGateReview);
+ test("J102 unrelated repair preserves gate obligation",jRepair(jOpen,["offer"]).state.currentGateReview?.map(g=>g.id).sort(),["G05","G09"]);
+ test("J103 next version retains earlier open gate",migration(jOpen,{...mx,target:"next-beta",changed:["offer"]}).state.currentGateReview?.map(g=>g.id).sort(),["G05","G09"]);
+ test("J104 unresolved non-gate work survives",jRepair({...jOpen,currentReview:["research","identity"]},["offer"]).state.currentReview,["identity","launch","offer","research"]);
+ test("J105 same scope change retains current blocker and evidence",jRepair(jBlocked,["identity"]).state.currentGateReview,jBlocked.currentGateReview);
+ test("J106 unrelated repair retains current blocker and evidence",jRepair(jBlocked,["offer"]).state.currentGateReview?.find(g=>g.id==="G05"),jBlocked.currentGateReview[0]);
+ test("J107 repeated impact has no duplicate gate obligation",jRepair(jOpen,["identity"]).state.currentGateReview,jOpen.currentGateReview);
+ test("J108 confirmed closure not reopened by unrelated work",jRepair(jClosed,["offer"]).state.currentGateReview?.map(g=>g.id),["G09"]);
+ test("J109 new change after confirmed closure reopens affected gate",jRepair(jClosed,["identity"]).state.currentGateReview,jOpen.currentGateReview);
+ test("J110 migration itself cannot clear unresolved obligations",jRepair(jOpen,[],{resolved:["identity"]}).state.currentGateReview,jOpen.currentGateReview);
+ test("J111 pending migration leaves confirmed state intact",jRepair(jOpen,["offer"],{integration:"prepared"}).state,jOpen);
+ test("J112 pending candidate preserves older obligations",jRepair(jOpen,["offer"],{integration:"prepared"}).candidate?.currentGateReview?.map(g=>g.id).sort(),["G05","G09"]);
+ test("J113 uncertain integration retains last confirmed snapshot",jRepair(jOpen,["offer"],{integration:"unknown"}),{status:"reconcile",state:jOpen});
+ test("J114 no-op preserves exact current state",migration(jOpen,{...mx,target:jOpen.method}).state,jOpen);
+ test("J115 legacy absence of routing fields supported",migration(legacy,mx).status,"migrated");
+ const jLost=copy(jOpen);delete jLost.currentGateReview;
+ test("J116 missing prior gate projection requires reconciliation",jRepair(jLost,[]).status,"reconcile");
+ const jLostBoth=copy(jOpen);delete jLostBoth.currentGateReview;delete jLostBoth.currentReview;
+ test("J117 missing both prior projections requires reconciliation",jRepair(jLostBoth,[]).status,"reconcile");
+ test("J118 missing prior projection cannot no-op",migration(jLost,{...mx,target:jLost.method}).status,"reconcile");
+ test("J119 existing historical packages preserved",jRepair(jOpen,["offer"]).state.packages,legacy.packages);
+ test("J120 existing historical gate rows preserved",jRepair(jOpen,["offer"]).state.gates,legacy.gates);
+ test("J121 existing external effects preserved",jRepair(jOpen,["offer"]).state.actions,legacy.actions);
+ test("J122 current effective gate rows distinct from historical",jRepair({...jClosed,currentGates:[{id:"G05",scope:"identity",status:"blocked",reason:"current failure"}]},["identity"]).state.currentGateReview?.[0]?.disposition,"blocked");
+ test("J123 newly affected current blocker reason retained",jRepair({...jClosed,currentGates:[{id:"G05",scope:"identity",status:"blocked",reason:"current failure"}]},["identity"]).state.currentGateReview?.[0]?.reason,"current failure");
+ test("J124 exact version and intended use independent",jSecond.currentGateReview?.map(g=>[g.version,g.use,g.disposition]),[[2,"internal","reopened"],[2,"public","blocked"]]);
+ test("J125 later distinct version does not replace prior reviews",jRepair(jSecond,["identity-3-internal"]).state.currentGateReview?.map(g=>[g.version,g.use]),[[2,"internal"],[2,"public"],[3,"internal"]]);
+ test("J126 same gate different scope independent",jRepair({...jOpen,currentReview:["other"],currentGateReview:[{id:"G05",scope:"other",disposition:"reopened",requiresReview:true}]},["identity"]).state.currentGateReview?.map(g=>g.scope),["other","identity"]);
+ test("J127 previous open scope not repropagated",jRepair({...jOpen,currentReview:["identity"]},[],{dependencies:[{id:"completed-downstream",depends:["identity"]}]}).state.currentReview,["identity"]);
+ test("J128 new material change still propagates transitively",jRepair(jOpen,["offer"]).state.currentReview,["identity","launch","offer"]);
+ test("J129 stale prepared base cannot adopt",jRepair(jOpen,["offer"],{baseVersion:jOpen.stateVersion-1}).status,"reconcile");
+ test("J130 matching confirmed base remains supported",jRepair(jOpen,["offer"],{baseVersion:jOpen.stateVersion}).status,"repaired");
+ test("J131 inconsistent current review projections held",jRepair({...jOpen,currentReview:[]},[]).status,"reconcile");
+ test("J132 duplicate current gate identity not silently overwritten",jRepair({...jOpen,currentGateReview:[...jOpen.currentGateReview,...jOpen.currentGateReview]},[]).status,"reconcile");
+ test("J133 current blocked disposition not downgraded even if historical approved",jRepair(jBlocked,["identity"]).state.currentGateReview?.[0]?.disposition,"blocked");
+ test("J134 exact current blocked finding supersedes weaker review disposition",jRepair({...jOpen,currentGates:[{id:"G05",scope:"identity",status:"blocked",reason:"confirmed current failure"}]},["identity"]).state.currentGateReview?.[0]?.disposition,"blocked");
+ test("J135 retired scope not recreated from historical gates",jRepair({...jClosed,currentGates:[]},["identity"]).state.currentGateReview,[]);
+ test("J136 pending candidate cannot resolve review by owner migration permission alone",jRepair(jOpen,[],{integration:"prepared"}).candidate?.currentGateReview,jOpen.currentGateReview);
+ test("J137 original prior state is not mutated",jOpen.currentGateReview,[{id:"G05",scope:"identity",disposition:"reopened",requiresReview:true}]);
 return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 

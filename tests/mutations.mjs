@@ -343,6 +343,66 @@ const mutations = [
     "Treat proposals as negative authority",
     "[\"revoked\",\"rejected\",\"superseded\"].includes(r.status)",
     "[\"revoked\",\"rejected\",\"superseded\",\"proposed\"].includes(r.status)"
+  ],
+  [
+    "M58",
+    "Overwrite prior gate reviews",
+    "const byGate=new Map((s.currentGateReview||[]).map(g=>[gateKey(g),copy(g)]));",
+    "const byGate=new Map();"
+  ],
+  [
+    "M59",
+    "Drop prior non-gate obligations",
+    "[...(s.currentReview||[]),...newImpact]",
+    "[...newImpact]"
+  ],
+  [
+    "M60",
+    "Downgrade existing current blocker",
+    "else if(existing.disposition!==\"blocked\"&&next.disposition===\"blocked\")",
+    "else "
+  ],
+  [
+    "M61",
+    "Merge distinct versions and intended uses",
+    "[g.id,g.scope,g.version??null,g.use??null]",
+    "[g.id,g.scope]"
+  ],
+  [
+    "M62",
+    "Treat missing prior review projection as resolved",
+    "if(!reviewBaseValid(s)||x.baseVersion!==undefined&&x.baseVersion!==s.stateVersion)",
+    "if(x.baseVersion!==undefined&&x.baseVersion!==s.stateVersion)"
+  ],
+  [
+    "M63",
+    "Repropagate prior unresolved impact on every migration",
+    "const newImpact=impacted(x.dependencies,x.changed);",
+    "const newImpact=impacted(x.dependencies,[...(s.currentReview||[]),...x.changed]);"
+  ],
+  [
+    "M64",
+    "Ignore current gate dispositions and retirement",
+    "const gates=s.currentGates===undefined?s.gates:s.currentGates;",
+    "const gates=s.gates;"
+  ],
+  [
+    "M65",
+    "Ignore stale candidate base",
+    "||x.baseVersion!==undefined&&x.baseVersion!==s.stateVersion",
+    ""
+  ],
+  [
+    "M66",
+    "Recreate all historical reviews including already resolved work",
+    "gates.filter(g=>newImpact.includes(gateDependency(g)))",
+    "gates"
+  ],
+  [
+    "M67",
+    "Fail to preserve legitimate resolved obligations without re-opening",
+    "const currentReview=[...new Set([...(s.currentReview||[]),...newImpact])].sort();",
+    "const currentReview=[...new Set([...(s.currentReview||[]),...newImpact,\"identity\"])].sort();"
   ]
 ];
 function run(s){let out;const process={exitCode:0};new Function("console","process",s)({log:v=>out=JSON.parse(v)},process);return {out,exit:process.exitCode}}
