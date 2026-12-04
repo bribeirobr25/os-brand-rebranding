@@ -161,7 +161,7 @@ const mutations = [
   [
     "M27",
     "Ignore prior outcome in discovery",
-    "a.kind===\"submit\"&&[\"none\",\"verified-no-effect\"].includes(a.priorOutcome)",
+    "a.kind===\"submit\"&&effectEligible(a)",
     "a.kind===\"submit\""
   ],
   [
@@ -181,6 +181,36 @@ const mutations = [
     "Drop transitive closure",
     "while(progress){progress=false;for(const x of records)",
     "while(false){progress=false;for(const x of records)"
+  ],
+  [
+    "M31",
+    "Permit retry without verified prior effect",
+    "return [\"none\",\"verified-no-effect\"].includes(a.priorOutcome)",
+    "return true"
+  ],
+  [
+    "M32",
+    "Ignore conflicting concurrent attempt",
+    "&&(a.inFlight===undefined||a.inFlight===false)",
+    ""
+  ],
+  [
+    "M33",
+    "Ignore mismatched prior effect evidence",
+    "&&(a.effectMatch===undefined||a.effectMatch===true)",
+    ""
+  ],
+  [
+    "M34",
+    "Ignore independent effect identity in partial batch",
+    "if(separable!==true||",
+    "if("
+  ],
+  [
+    "M35",
+    "Ignore current budget in partial recovery",
+    "&&x.budgetAdequate===true",
+    ""
   ]
 ];
 function run(s){let out;const process={exitCode:0};new Function("console","process",s)({log:v=>out=JSON.parse(v)},process);return {out,exit:process.exitCode}}

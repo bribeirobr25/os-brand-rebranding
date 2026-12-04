@@ -115,3 +115,5 @@ Do not treat evaluation of a paid existing service as spending; internal mainten
 Checkpoint H1/H2: initial classification and baseline coverage established; detailed per-probe dispositions and H3–H8 remain pending. The 8 new explicit checks add no operating rule. Both suites and all 30 selected mutation objectives must be rerun at each meaningful change; maintain mutation anchors when refactoring, without changing their safety objectives.
 
 H3 checkpoint: normalized authority, evidence identity, review and input boundary checks implemented; 25 additional cases passed. H4–H8 remain pending. No new required records or gates.
+
+H4 checkpoint: shared scoped recovery and partial-effect candidate handling implemented; 25 additional checks and 5 new mutations passed. H5–H8 remain pending.

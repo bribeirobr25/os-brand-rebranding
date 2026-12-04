@@ -141,6 +141,26 @@ function beta2(){
  test("B265 single assistant unknown base",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true}),"hold");
  test("B266 authorized action readiness unknown",assignment({...grant,consequential:true,actionAuthorized:true}),"hold");
 
+ // Shared normalized recovery rule. Verified-no-effect denotes evidence about the exact intended effect.
+ // Omitted optional conflict fields represent the simpler, already reconciled fixture.
+ function effectEligible(a){
+  return ["none","verified-no-effect"].includes(a.priorOutcome)
+   &&(a.inFlight===undefined||a.inFlight===false)
+   &&(a.effectMatch===undefined||a.effectMatch===true);
+ }
+ // Partial batches are reconciled by independently identifiable effect, never blindly retried.
+ // This proposes candidates only: actual dispatch still requires every applicable current prerequisite.
+ function batchRecovery(items,separable){
+  if(separable!==true||!Array.isArray(items)||!items.length||items.some(x=>!x||typeof x.id!=="string"||!x.id)||new Set(items.map(x=>x.id)).size!==items.length)return {status:"reconcile",candidates:[]};
+  const candidates=[],preserved=[],unresolved=[],held=[];
+  for(const x of items){
+   if(x.priorOutcome==="confirmed"){preserved.push(x.id);continue;}
+   if(!effectEligible(x)){unresolved.push(x.id);continue;}
+   if(x.authority===true&&x.ready===true&&x.budgetAdequate===true&&x.capable===true)candidates.push(x.id);
+   else held.push(x.id);
+  }
+  return {status:"scoped",candidates,preserved,unresolved,held};
+ }
  // Digital fixtures classify already scoped work; actual capability and evidence must be verified outside this abstraction.
  function digitalWork(d){
   if(!d.scope||!d.authority||!d.capable)return "hold";
@@ -149,7 +169,7 @@ function beta2(){
   if(!d.requirementsKnown||(!d.conceptAccepted&&d.conceptRequired!==false)||!d.planAccepted)return "hold";
   if(d.costBearing&&!d.costAuthorized)return "hold";
   if(d.kind==="implementation")return d.implementationAuthorized?"build":"hold";
-  if(d.kind==="deployment")return d.deploymentAuthorized&&d.readiness===true&&d.priorOutcome==="none"?"deploy":"hold";
+  if(d.kind==="deployment")return d.deploymentAuthorized&&d.readiness===true&&effectEligible(d)?"deploy":"hold";
   return "hold";
  }
  function digitalClaim(e,claim){
@@ -215,7 +235,7 @@ function beta2(){
    if(!h||scopeKey(h)!==event.key)historical="unverified-at-execution";
    else historical=releaseConditions(h)?"valid-at-execution":h.authorization===false||h.readiness===false||h.sharedBlock===true||h.scopeBlock===true||h.compliance==="failed"||!scopeFits(h)?"deviation":"unverified-at-execution";
   }else if(["unknown","confirmed"].includes(s.priorOutcome)||event&&event.observed===true)historical="unknown";
-  const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&historical==="not-observed"&&["none","verified-no-effect"].includes(s.priorOutcome);
+  const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&historical==="not-observed"&&effectEligible(s);
   return {historical,eligible:!!eligible,currentReadiness:s.current===true&&releaseConditions({...s,authorization:true})};
  }
  const sc={id:"launch",version:1,channel:"site",audience:"public",level:"L2",exact:true,claimsAccurate:true,public:true,commercial:false,offerDisplay:false,offerEvidence:false,dataCollection:false,dataAuthorized:false,readiness:true,compliance:"satisfied",authorization:true,sharedBlock:false,scopeBlock:false,current:true,priorOutcome:"none"};
@@ -257,7 +277,7 @@ function beta2(){
   if(!a.scope||!a.capable||!a.authority)return "hold";
   if(a.kind==="observe")return a.personalData&&a.dataAuthorized!==true?"hold":"observe";
   if(a.restricted||!a.claimsAccurate||!a.releaseEligible||a.costBearing&&!a.costAuthorized||a.personalData&&!a.dataAuthorized)return "hold";
-  return a.kind==="submit"&&["none","verified-no-effect"].includes(a.priorOutcome)?"submit":"hold";
+  return a.kind==="submit"&&effectEligible(a)?"submit":"hold";
  }
  function evolutionAction(o){
   if(!o.scope||!o.authority||!o.capable)return "hold";
@@ -447,7 +467,34 @@ function beta2(){
  test("H323 unauthorized private-data observation",discoveryAction({...da,kind:"observe",personalData:true,dataAuthorized:false}),"hold");
  test("H324 existing paid service evaluation not spending",digitalWork({...d,kind:"existing-channel",channelSuitable:true,costBearing:true,costAuthorized:false}),"use-existing");
  test("H325 private maintenance not a commercial performance claim",evolutionAction({...op,kind:"maintain",operating:false,actualEvidence:false}),"maintain");
-return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
+
+ test("H401 verified no-effect deployment",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,priorOutcome:"verified-no-effect"}),"deploy");
+ test("H402 unknown deployment held",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,priorOutcome:"unknown"}),"hold");
+ test("H403 confirmed deployment not repeated",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,priorOutcome:"confirmed"}),"hold");
+ test("H404 verified no-effect with revoked authority held",digitalWork({...d,kind:"deployment",deploymentAuthorized:false,readiness:true,priorOutcome:"verified-no-effect"}),"hold");
+ test("H405 verified no-effect with missing readiness held",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:false,priorOutcome:"verified-no-effect"}),"hold");
+ test("H406 verified no-effect with paid cost unauthorized held",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,costBearing:true,costAuthorized:false,priorOutcome:"verified-no-effect"}),"hold");
+ test("H407 verified no-effect combined release eligible",combined({...normal,priorOutcome:"verified-no-effect"}).rel.eligible,true);
+ test("H408 concurrent discovery attempt holds",discoveryAction({...da,priorOutcome:"verified-no-effect",inFlight:true}),"hold");
+ test("H409 concurrent release attempt holds",scopedRelease({...sc,priorOutcome:"verified-no-effect",inFlight:true},null).eligible,false);
+ test("H410 evidence refers to different effect",discoveryAction({...da,priorOutcome:"verified-no-effect",effectMatch:false}),"hold");
+ test("H411 unknown concurrent attempt status",discoveryAction({...da,inFlight:null}),"hold");
+ test("H412 known independent new operation",discoveryAction({...da,priorOutcome:"none",inFlight:false}),"submit");
+ test("H413 partial aggregate cannot replay",digitalWork({...d,kind:"deployment",deploymentAuthorized:true,readiness:true,priorOutcome:"partial"}),"hold");
+ test("H414 partial release cannot replay",scopedRelease({...sc,priorOutcome:"partial"},null).eligible,false);
+ test("H415 partial discovery cannot replay",discoveryAction({...da,priorOutcome:"partial"}),"hold");
+ const item={id:"a",priorOutcome:"verified-no-effect",authority:true,ready:true,budgetAdequate:true,capable:true};
+ test("H416 partial independently identified effects",batchRecovery([{...item,id:"done",priorOutcome:"confirmed"},{...item,id:"uncertain",priorOutcome:"unknown"},item,{...item,id:"cost",budgetAdequate:false}],true),{status:"scoped",candidates:["a"],preserved:["done"],unresolved:["uncertain"],held:["cost"]});
+ test("H417 inseparable batch held",batchRecovery([item],false),{status:"reconcile",candidates:[]});
+ test("H418 duplicate effect identity held",batchRecovery([item,item],true),{status:"reconcile",candidates:[]});
+ test("H419 no effect does not establish available budget",batchRecovery([{...item,budgetAdequate:false}],true).candidates,[]);
+ test("H420 revoked authority after no effect",batchRecovery([{...item,authority:false}],true).candidates,[]);
+ test("H421 concurrent matching attempt held",batchRecovery([{...item,inFlight:true}],true).unresolved,["a"]);
+ test("H422 no effect can be evaluated when costs reconciled",batchRecovery([item],true).candidates,["a"]);
+ test("H423 missing current capability held",batchRecovery([{...item,capable:undefined}],true).candidates,[]);
+ test("H424 partial batch does not repeat confirmed effect even if ready",batchRecovery([{...item,priorOutcome:"confirmed"}],true).candidates,[]);
+ test("H425 evidence mismatch holds affected effect",batchRecovery([{...item,effectMatch:false}],true).unresolved,["a"]);
+ return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 
 const result = beta2();
