@@ -31,7 +31,7 @@ Copy this file to private storage. Never fill it in within a public repository.
 | Phase / work area | Offer or scope | Status | Dependency or blocker | Next action | Owner role |
 | --- | --- | --- | --- | --- | --- |
 
-Several phases may be active. Reuse verified prior work; identify blocked dependent actions separately. Start with one row if sufficient.
+Several phases may be active. Reuse verified prior work; identify blocked dependent actions separately. Start with one row if sufficient. When using separate contributors, attach assignment ID, actor/role, base and input versions, output criteria, delegated scope/expiry, access limits, review and handoff/integration status to the affected rows or linked private records. Do not create a duplicate work register.
 
 ## Gate ledger
 

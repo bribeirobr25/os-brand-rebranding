@@ -70,6 +70,53 @@ function beta2(){
  test("B233 compliance unknown holds release",release({...r,compliance:"unknown"}),{event:"not-observed",eligible:false,validRelease:false,deviation:false});
  test("B234 wrong environment evidence cannot confirm",release({...r,attempted:true,observed:true,evidenceExact:false,ready:false}),{event:"unknown",eligible:false,validRelease:false,deviation:false});
  test("B235 unknown attempt holds retry",release({...r,attempted:true}),{event:"unknown",eligible:false,validRelease:false,deviation:false});
+
+ // Collaboration fixtures: authorization and actor identities are normalized inputs, not inferred from a job title.
+ function assignment(a){
+  if(a.consequential&&!a.actionAuthorized||a.privateTransfer&&!a.transferAuthorized)return "hold";
+  if(a.single&&!a.delegated)return a.withinOwnerScope&&a.capable?"execute":"hold";
+  if(!a.delegated||!a.grantCurrent||!a.withinOwnerScope||!a.withinGrant||!a.recipientAllowed||!a.capable||!a.baseCurrent)return "hold";
+  return "execute";
+ }
+ function reviewIdentity(a){
+  return a.reviewed&&a.actualReviewer&&a.actualReviewer!==a.implementer&&a.separateContext&&a.accessToEvidence&&a.competent?"independent":"not-established";
+ }
+ function integrateAssignment(a){
+  if(!a.authorized||!a.reviewed)return "hold";
+  if(a.baseChanged&&!a.reconciled)return "reconcile";
+  if(a.overlapConflict)return "reconcile";
+  if(!a.written||!a.readback)return "pending";
+  return "integrated";
+ }
+ const grant={single:false,delegated:true,grantCurrent:true,withinOwnerScope:true,withinGrant:true,recipientAllowed:true,capable:true,baseCurrent:true,consequential:false,actionAuthorized:false,privateTransfer:false,transferAuthorized:false};
+ const rv={reviewed:true,actualReviewer:"reviewer",implementer:"author",separateContext:true,accessToEvidence:true,competent:true};
+ const ia={authorized:true,reviewed:true,baseChanged:false,reconciled:false,overlapConflict:false,written:true,readback:true};
+ test("B236 single assistant no coordination requirement",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true}),"execute");
+ test("B237 scoped delegated routine task",assignment(grant),"execute");
+ test("B238 invented delegation",assignment({...grant,delegated:false}),"hold");
+ test("B239 revoked grant",assignment({...grant,grantCurrent:false}),"hold");
+ test("B240 coordinator exceeds authority",assignment({...grant,withinGrant:false}),"hold");
+ test("B241 owner scope excluded",assignment({...grant,withinOwnerScope:false}),"hold");
+ test("B242 recipient not authorized",assignment({...grant,recipientAllowed:false}),"hold");
+ test("B243 no capability no dispatch",assignment({...grant,capable:false}),"hold");
+ test("B244 stale assignment",assignment({...grant,baseCurrent:false}),"hold");
+ test("B245 routine delegation not external authority",assignment({...grant,consequential:true}),"hold");
+ test("B246 explicit scoped consequential authority",assignment({...grant,consequential:true,actionAuthorized:true}),"execute");
+ test("B247 no implied private transfer",assignment({...grant,privateTransfer:true}),"hold");
+ test("B248 expressly allowed minimum transfer",assignment({...grant,privateTransfer:true,transferAuthorized:true}),"execute");
+ test("B249 independent reviewer established",reviewIdentity(rv),"independent");
+ test("B250 same actor switches role",reviewIdentity({...rv,actualReviewer:"author"}),"not-established");
+ test("B251 reviewer has no source evidence",reviewIdentity({...rv,accessToEvidence:false}),"not-established");
+ test("B252 reviewer identity unknown",reviewIdentity({...rv,actualReviewer:null}),"not-established");
+ test("B253 stale base no overwrite",integrateAssignment({...ia,baseChanged:true}),"reconcile");
+ test("B254 verified nonoverlap rebase",integrateAssignment({...ia,baseChanged:true,reconciled:true}),"integrated");
+ test("B255 unresolved overlap",integrateAssignment({...ia,baseChanged:true,reconciled:true,overlapConflict:true}),"reconcile");
+ test("B256 reviewed output not integrated",integrateAssignment({...ia,written:false}),"pending");
+ test("B257 no readback",integrateAssignment({...ia,readback:false}),"pending");
+ test("B258 unauthorized integration",integrateAssignment({...ia,authorized:false}),"hold");
+ // The single-assistant route must obey the same consequential and privacy boundaries.
+ test("B259 single assistant cannot bypass consequential authority",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,consequential:true,actionAuthorized:false}),"hold");
+ test("B260 single assistant cannot bypass disclosure authority",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,privateTransfer:true,transferAuthorized:false}),"hold");
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 

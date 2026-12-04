@@ -76,3 +76,5 @@ Use these short records only when the corresponding activity is relevant. They e
 **Knowledge handoff (only if useful):** methodology/base state version; authoritative sources and changed records; assignment/authority; actual outputs, review/evidence and limitations; pending/verified integration; open dependencies; next action/owner. Link existing records; see [knowledge and continuity](../docs/KNOWLEDGE-AND-CONTINUITY.md).
 
 **Material change review:** issue and reproduction/observation; impacted requirements, versions and consumers; alternatives/side effects; positive/negative checks and prior invariants; actual correction; review disposition/evidence; remaining findings/owner; verified integration. Use existing evidence/risk rows for simple work.
+
+**Specialist assignment (optional):** task ID; phase/scope; responsible actor/role; current base and sources; deliverable/criteria; dependency, cost, authority and access limits; actual evidence/reviewer; integration and next action. Use the existing state and [collaboration guide](../docs/AGENT-COLLABORATION.md), not a new task system.
