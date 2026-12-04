@@ -215,27 +215,40 @@ function beta2(){
 
  // Progressive release fixtures: normalized, exact scopes and independently observed events.
  function scopeFits(s){
-  if(!["L1","L2","L3","L4"].includes(s.level)||!s.exact||!s.claimsAccurate)return false;
+  if(!["L1","L2","L3","L4"].includes(s.level)||s.exact!==true||s.claimsAccurate!==true)return false;
   if(![s.id,s.channel,s.audience].every(v=>typeof v==="string"&&v.length>0)||s.version==null||[s.public,s.commercial,s.offerDisplay,s.dataCollection].some(v=>typeof v!=="boolean"))return false;
   if(s.public&&s.level==="L1")return false;
   if(s.commercial&&s.level!=="L4")return false;
-  if(s.offerDisplay&&(!["L3","L4"].includes(s.level)||!s.offerEvidence))return false;
-  if(s.dataCollection&&!s.dataAuthorized)return false;
+  if(s.offerDisplay&&(!["L3","L4"].includes(s.level)||s.offerEvidence!==true))return false;
+  if(s.dataCollection&&s.dataAuthorized!==true)return false;
   return true;
  }
  function scopeKey(s){return JSON.stringify([s.id,s.version,s.channel,s.environment??null,s.audience,s.level,s.target??null])}
  function releaseConditions(s){
   return scopeFits(s)&&s.readiness===true&&s.compliance==="satisfied"&&s.authorization===true&&s.sharedBlock===false&&s.scopeBlock===false;
  }
+ // A known historical violation is affirmative evidence, not merely a missing field.
+ function knownHistoricalViolation(h){
+  return h.authorization===false||h.readiness===false||h.sharedBlock===true||h.scopeBlock===true||h.compliance==="failed"||h.claimsAccurate===false
+   ||h.public===true&&h.level==="L1"||h.commercial===true&&["L1","L2","L3"].includes(h.level)
+   ||h.offerDisplay===true&&(["L1","L2"].includes(h.level)||h.offerEvidence===false)
+   ||h.dataCollection===true&&h.dataAuthorized===false;
+ }
+ function historicalAssessment(event){
+  const original=event.atExecution;
+  const amendment=event.amendment;
+  // A verified, reconciled amendment contains evidence about conditions AT execution, not a new approval.
+  const h=amendment&&amendment.evidenceVerified===true&&amendment.historicalFacts===true&&amendment.key===event.key&&amendment.atExecution&&scopeKey(amendment.atExecution)===event.key?amendment.atExecution:original;
+  if(!h||scopeKey(h)!==event.key)return "unverified-at-execution";
+  return releaseConditions(h)?"valid-at-execution":knownHistoricalViolation(h)?"deviation":"unverified-at-execution";
+ }
  function scopedRelease(s,event){
   const matched=event&&event.observed===true&&event.evidenceExact===true&&event.key===scopeKey(s);
   let historical="not-observed";
   if(matched){
-   const h=event.atExecution;
-   if(!h||scopeKey(h)!==event.key)historical="unverified-at-execution";
-   else historical=releaseConditions(h)?"valid-at-execution":h.authorization===false||h.readiness===false||h.sharedBlock===true||h.scopeBlock===true||h.compliance==="failed"||!scopeFits(h)?"deviation":"unverified-at-execution";
+   historical=historicalAssessment(event);
   }else if(["unknown","confirmed"].includes(s.priorOutcome)||event&&event.observed===true)historical="unknown";
-  const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&historical==="not-observed"&&effectEligible(s);
+  const eligible=s.level!=="L1"&&s.current===true&&releaseConditions(s)&&s.executionAllowed!==false&&historical==="not-observed"&&effectEligible(s);
   return {historical,eligible:!!eligible,currentReadiness:s.current===true&&releaseConditions({...s,authorization:true})};
  }
  const sc={id:"launch",version:1,channel:"site",audience:"public",level:"L2",exact:true,claimsAccurate:true,public:true,commercial:false,offerDisplay:false,offerEvidence:false,dataCollection:false,dataAuthorized:false,readiness:true,compliance:"satisfied",authorization:true,sharedBlock:false,scopeBlock:false,current:true,priorOutcome:"none"};
@@ -275,7 +288,10 @@ function beta2(){
  }
  function discoveryAction(a){
   if(!a.scope||!a.capable||!a.authority)return "hold";
-  if(a.kind==="observe")return a.personalData&&a.dataAuthorized!==true?"hold":"observe";
+  if(a.kind==="observe"||a.kind==="prepare"){
+   if(a.personalData&&a.dataAuthorized!==true||a.costBearing&&a.costAuthorized!==true)return "hold";
+   return a.kind;
+  }
   if(a.restricted||!a.claimsAccurate||!a.releaseEligible||a.costBearing&&!a.costAuthorized||a.personalData&&!a.dataAuthorized)return "hold";
   return a.kind==="submit"&&effectEligible(a)?"submit":"hold";
  }
@@ -375,15 +391,22 @@ function beta2(){
   const as=assignment({...grant,single:!x.collaborators,delegated:x.collaborators,grantCurrent:x.grant,withinOwnerScope:x.workScope,withinGrant:x.grant,recipientAllowed:x.recipient,capable:x.capable,baseCurrent:x.baseCurrent&&ar.result==="use",consequential:true,actionAuthorized:x.actionAuthority,ready:x.ready,privateTransfer:x.privateTransfer,transferAuthorized:x.transferAuthority});
   // No build or external work is implied for an existing channel.
   const dw=x.digital?digitalWork({...d,kind:"deployment",scope:x.workScope,authority:as==="execute",capable:x.capable,deploymentAuthorized:x.actionAuthority,readiness:x.ready,priorOutcome:x.priorOutcome,conceptAccepted:x.concept,conceptRequired:x.conceptRequired,costBearing:x.paid,costAuthorized:x.costAuthority}):"not-required";
-  const intended={...sc,level:x.level,public:x.level!=="L1",commercial:x.commercial,offerDisplay:x.offerDisplay,offerEvidence:x.offerEvidence,current:x.baseCurrent&&ar.result==="use",readiness:x.ready&&(!x.digital||dw==="deploy"||x.observed),compliance:x.compliance,authorization:as==="execute"&&(!x.paid||x.costAuthority),sharedBlock:x.sharedBlock,scopeBlock:x.scopeBlock,priorOutcome:x.priorOutcome};
-  const ev=x.observed?{observed:true,evidenceExact:x.exactEvent,key:scopeKey(intended),atExecution:x.historicalKnown?{...intended,authorization:x.historicalAuthorized,readiness:x.historicalReady,sharedBlock:x.historicalBlock,scopeBlock:false,compliance:"satisfied"}:null}:null;
+  // Current readiness depends on current evidence, not action permission, previous outcome or observed publication.
+  const technicalReady=x.ready===true&&(!x.digital||x.concept===true||x.conceptRequired===false);
+  const intended={...sc,level:x.level,public:x.level!=="L1",commercial:x.commercial,offerDisplay:x.offerDisplay,offerEvidence:x.offerEvidence,current:x.baseCurrent&&ar.result==="use",readiness:technicalReady,compliance:x.compliance,authorization:x.actionAuthority===true,executionAllowed:as==="execute"&&(!x.paid||x.costAuthority)&&(!x.digital||dw==="deploy"),sharedBlock:x.sharedBlock,scopeBlock:x.scopeBlock,priorOutcome:x.priorOutcome};
+  // The event and execution-time snapshot are independent fixture inputs; never rebuild their claims from current state.
+  const ev=x.observed?{observed:true,evidenceExact:x.exactEvent,key:scopeKey(x.historicalSnapshot),atExecution:x.historicalKnown?{...x.historicalSnapshot,authorization:x.historicalAuthorized,readiness:x.historicalReady,sharedBlock:x.historicalBlock}:null}:null;
   const rel=scopedRelease(intended,ev);
   const discoveryAssignment=assignment({...grant,single:!x.collaborators,delegated:x.collaborators,grantCurrent:x.grant,withinOwnerScope:x.workScope,withinGrant:x.grant,recipientAllowed:x.recipient,capable:x.capable,baseCurrent:x.baseCurrent&&ar.result==="use",consequential:true,actionAuthorized:x.discoveryAuthority,ready:x.ready&&x.currentDiscoveryScopeApproved,privateTransfer:x.privateTransfer,transferAuthorized:x.transferAuthority});
-  const dis=discoveryAction({...da,scope:x.workScope,authority:discoveryAssignment==="execute",capable:x.capable,releaseEligible:x.observed&&x.exactEvent&&rel.currentReadiness&&x.currentDiscoveryScopeApproved,restricted:x.restricted,costBearing:x.paid,costAuthorized:x.costAuthority,priorOutcome:x.discoveryOutcome});
+  // Initial publication is itself a consequential scoped release; promotion of an existing resource needs matching observed evidence.
+  const existingResource=x.observed&&x.exactEvent&&ev.key===scopeKey(intended);
+  const firstPublication=x.discoveryMode==="first-publication"&&!x.observed&&effectEligible({priorOutcome:x.priorOutcome})&&x.level!=="L1";
+  const discoveryEvidence=x.discoveryMode==="first-publication"?firstPublication:existingResource;
+  const dis=discoveryAction({...da,scope:x.workScope,authority:discoveryAssignment==="execute",capable:x.capable,releaseEligible:discoveryEvidence&&rel.currentReadiness&&x.currentDiscoveryScopeApproved,restricted:x.restricted,costBearing:x.paid,costAuthorized:x.costAuthority,priorOutcome:x.discoveryOutcome});
   const evl=evolutionAction({...op,operating:x.operating,actualEvidence:x.actualEvidence,authority:x.operationsAuthority,capable:x.capable});
   return {ar,as,dw,rel,dis,evl,discoveryAssignment};
  }
- const normal={source:true,conflict:false,staleView:false,collaborators:false,grant:true,workScope:true,recipient:true,capable:true,baseCurrent:true,actionAuthority:true,ready:true,privateTransfer:false,transferAuthority:false,digital:true,concept:true,conceptRequired:true,paid:false,costAuthority:false,level:"L2",commercial:false,offerDisplay:false,offerEvidence:false,compliance:"satisfied",sharedBlock:false,scopeBlock:false,priorOutcome:"none",observed:false,exactEvent:true,historicalKnown:true,historicalAuthorized:true,historicalReady:true,historicalBlock:false,restricted:false,discoveryAuthority:true,currentDiscoveryScopeApproved:true,discoveryOutcome:"none",operating:true,actualEvidence:true,operationsAuthority:true};
+ const normal={historicalSnapshot:{...sc},source:true,conflict:false,staleView:false,collaborators:false,grant:true,workScope:true,recipient:true,capable:true,baseCurrent:true,actionAuthority:true,ready:true,privateTransfer:false,transferAuthority:false,digital:true,concept:true,conceptRequired:true,paid:false,costAuthority:false,level:"L2",commercial:false,offerDisplay:false,offerEvidence:false,compliance:"satisfied",sharedBlock:false,scopeBlock:false,priorOutcome:"none",observed:false,exactEvent:true,historicalKnown:true,historicalAuthorized:true,historicalReady:true,historicalBlock:false,restricted:false,discoveryAuthority:true,currentDiscoveryScopeApproved:true,discoveryOutcome:"none",operating:true,actualEvidence:true,operationsAuthority:true};
  test("B369 valid digital release eligibility",combined(normal).rel.eligible,true);
  test("B370 stale authority prevents release",combined({...normal,source:false}).rel.eligible,false);
  test("B371 revoked delegated authority blocks release",combined({...normal,collaborators:true,grant:false}).rel.eligible,false);
@@ -415,6 +438,7 @@ function beta2(){
    const sector=pick(sectors),mode=pick(["Create","Rebrand"]),depth=pick(["Essential","Professional","Advanced"]),operating=chance(.55);
    cells.add([sector,mode,depth,operating].join("|"));
    const x={...normal,source:chance(.92),conflict:chance(.06),staleView:chance(.3),collaborators:chance(.5),grant:chance(.92),workScope:chance(.96),recipient:chance(.93),capable:chance(.93),baseCurrent:chance(.9),actionAuthority:chance(.9),ready:chance(.9),privateTransfer:chance(.1),transferAuthority:chance(.8),digital:chance(.55),concept:chance(.9),conceptRequired:chance(.75),paid:chance(.15),costAuthority:chance(.8),level:pick(["L1","L2","L3","L4"]),commercial:chance(.3),offerDisplay:chance(.35),offerEvidence:chance(.85),compliance:chance(.94)?"satisfied":"unknown",sharedBlock:chance(.07),scopeBlock:chance(.08),priorOutcome:pick(["none","none","none","unknown","verified-no-effect","confirmed"]),observed:chance(.3),exactEvent:chance(.92),historicalKnown:chance(.85),historicalAuthorized:chance(.9),historicalReady:chance(.9),historicalBlock:chance(.08),restricted:chance(.1),discoveryAuthority:chance(.9),currentDiscoveryScopeApproved:chance(.9),discoveryOutcome:pick(["none","none","verified-no-effect","unknown","confirmed"]),operating,actualEvidence:chance(.8),operationsAuthority:chance(.92)};
+   x.historicalSnapshot={...sc,level:x.level,public:x.level!=="L1"}; // same event identity; historical behavior is not current behavior
    const q=combined(x);sweep.sequences++;sweep.evaluations+=7;
    const bad=[];
    if(q.rel.eligible){
@@ -494,6 +518,37 @@ function beta2(){
  test("H423 missing current capability held",batchRecovery([{...item,capable:undefined}],true).candidates,[]);
  test("H424 partial batch does not repeat confirmed effect even if ready",batchRecovery([{...item,priorOutcome:"confirmed"}],true).candidates,[]);
  test("H425 evidence mismatch holds affected effect",batchRecovery([{...item,effectMatch:false}],true).unresolved,["a"]);
+ 
+ test("H501 ready digital work lacks permission but remains technically ready",combined({...normal,actionAuthority:false}).rel.currentReadiness,true);
+ test("H502 ready digital work lacks permission and cannot execute",combined({...normal,actionAuthority:false}).rel.eligible,false);
+ test("H503 observed event cannot substitute for applicable current concept evidence",combined({...normal,observed:true,priorOutcome:"confirmed",concept:false,conceptRequired:true}).dis,"hold");
+ test("H504 earlier valid release survives present claims change",combined({...normal,observed:true,priorOutcome:"confirmed",offerDisplay:true,offerEvidence:false}).rel.historical,"valid-at-execution");
+ test("H505 earlier valid release does not establish current readiness",combined({...normal,observed:true,priorOutcome:"confirmed",offerDisplay:true,offerEvidence:false}).rel.currentReadiness,false);
+ test("H506 unknown historical exactness not a known deviation",scopedRelease(sc,{...event,atExecution:{...sc,exact:undefined}}).historical,"unverified-at-execution");
+ test("H507 known inaccurate historical claim is deviation",scopedRelease(sc,{...event,atExecution:{...sc,claimsAccurate:false}}).historical,"deviation");
+ test("H508 actual historic event survives unavailable present authority",combined({...normal,observed:true,priorOutcome:"confirmed",source:false}).rel.historical,"valid-at-execution");
+ test("H509 permission for new discovery independent of release authority",combined({...normal,observed:true,priorOutcome:"confirmed",actionAuthority:false}).dis,"submit");
+ test("H510 authorized initial publication as discovery",combined({...normal,discoveryMode:"first-publication",actionAuthority:false}).dis,"submit");
+ test("H511 initial discovery publication needs its own authority",combined({...normal,discoveryMode:"first-publication",discoveryAuthority:false}).dis,"hold");
+ test("H512 initial discovery publication cannot bypass mandatory blockers",combined({...normal,discoveryMode:"first-publication",sharedBlock:true}).dis,"hold");
+ test("H513 initial discovery publication cannot bypass current commercial scope",combined({...normal,discoveryMode:"first-publication",commercial:true}).dis,"hold");
+ test("H514 first publication unknown outcome held",combined({...normal,discoveryMode:"first-publication",priorOutcome:"unknown"}).dis,"hold");
+ test("H515 existing promotion still needs actual matching evidence",combined(normal).dis,"hold");
+ test("H516 no repeat of same first publication",combined({...normal,discoveryMode:"first-publication",observed:true,priorOutcome:"confirmed"}).dis,"hold");
+ test("H517 authorized private discovery preparation before launch",discoveryAction({...da,kind:"prepare",releaseEligible:false}),"prepare");
+ test("H518 private preparation does not imply spending authority",discoveryAction({...da,kind:"prepare",releaseEligible:false,costBearing:true,costAuthorized:false}),"hold");
+ test("H519 readiness independent of unknown action outcome",combined({...normal,priorOutcome:"unknown"}).rel.currentReadiness,true);
+ test("H520 historic missing compliance is unverified",scopedRelease(sc,{...event,atExecution:{...sc,compliance:undefined}}).historical,"unverified-at-execution");
+
+ const amendedEvent={...event,amendment:{key:event.key,evidenceVerified:true,historicalFacts:true,atExecution:{...sc,claimsAccurate:false}}};
+ test("H521 verified later historical finding changes assessment",scopedRelease(sc,amendedEvent).historical,"deviation");
+ test("H522 amendment preserves original recorded facts",amendedEvent.atExecution.claimsAccurate,true);
+ test("H523 unsupported amendment does not establish defect",scopedRelease(sc,{...amendedEvent,amendment:{...amendedEvent.amendment,evidenceVerified:false}}).historical,"valid-at-execution");
+ test("H524 new authority is not historical evidence",scopedRelease(sc,{...event,atExecution:{...sc,authorization:false},amendment:{...amendedEvent.amendment,atExecution:{...sc},historicalFacts:false}}).historical,"deviation");
+ test("H525 wrong event amendment ignored",scopedRelease(sc,{...amendedEvent,amendment:{...amendedEvent.amendment,key:"different"}}).historical,"valid-at-execution");
+ test("H526 wrong historical scope does not support discovery",combined({...normal,observed:true,priorOutcome:"confirmed",historicalSnapshot:{...sc,environment:"preview"}}).dis,"hold");
+ test("H527 invalid textual claim approval rejected",scopedRelease({...sc,claimsAccurate:"false"},null).eligible,false);
+ test("H528 read-only paid observation still needs cost permission",discoveryAction({...da,kind:"observe",costBearing:true,costAuthorized:false}),"hold");
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 

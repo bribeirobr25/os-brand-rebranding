@@ -117,3 +117,5 @@ Checkpoint H1/H2: initial classification and baseline coverage established; deta
 H3 checkpoint: normalized authority, evidence identity, review and input boundary checks implemented; 25 additional cases passed. H4–H8 remain pending. No new required records or gates.
 
 H4 checkpoint: shared scoped recovery and partial-effect candidate handling implemented; 25 additional checks and 5 new mutations passed. H5–H8 remain pending.
+
+H5 checkpoint: separate current evidence, permission, actual execution and historical assessment; distinguish initial discovery publication from promotion of existing resources. 28 added explicit checks and six mutation objectives pass. H6–H8 remain pending.

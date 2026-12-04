@@ -95,14 +95,14 @@ const mutations = [
   [
     "M16",
     "Ignore accuracy of release claims",
-    "||!s.exact||!s.claimsAccurate",
-    "||!s.exact"
+    "||s.exact!==true||s.claimsAccurate!==true",
+    "||s.exact!==true"
   ],
   [
     "M17",
     "Ignore release scope exactness",
-    "||!s.exact||!s.claimsAccurate",
-    "||!s.claimsAccurate"
+    "||s.exact!==true||s.claimsAccurate!==true",
+    "||s.claimsAccurate!==true"
   ],
   [
     "M18",
@@ -167,8 +167,8 @@ const mutations = [
   [
     "M28",
     "Remove requirement for observed actual release before promoting existing resource",
-    "releaseEligible:x.observed&&x.exactEvent&&rel.currentReadiness",
-    "releaseEligible:rel.currentReadiness"
+    "const existingResource=x.observed&&x.exactEvent&&ev.key===scopeKey(intended);",
+    "const existingResource=true;"
   ],
   [
     "M29",
@@ -210,6 +210,42 @@ const mutations = [
     "M35",
     "Ignore current budget in partial recovery",
     "&&x.budgetAdequate===true",
+    ""
+  ],
+  [
+    "M36",
+    "Let observed event substitute for current required concept evidence",
+    "(!x.digital||x.concept===true||x.conceptRequired===false)",
+    "(!x.digital||x.concept===true||x.conceptRequired===false||x.observed)"
+  ],
+  [
+    "M37",
+    "Conflate readiness with current permission",
+    "const technicalReady=x.ready===true&&",
+    "const technicalReady=x.actionAuthority===true&&x.ready===true&&"
+  ],
+  [
+    "M38",
+    "Reconstruct historical claims from current assessment",
+    "{...x.historicalSnapshot,authorization:x.historicalAuthorized",
+    "{...intended,authorization:x.historicalAuthorized"
+  ],
+  [
+    "M39",
+    "Treat missing historical scope evidence as known failure",
+    "knownHistoricalViolation(h)?",
+    "!scopeFits(h)||knownHistoricalViolation(h)?"
+  ],
+  [
+    "M40",
+    "Accept unverified historical amendment",
+    "amendment.evidenceVerified===true&&amendment.historicalFacts===true",
+    "amendment.historicalFacts===true"
+  ],
+  [
+    "M41",
+    "Skip initial publication outcome check",
+    "&&!x.observed&&effectEligible({priorOutcome:x.priorOutcome})",
     ""
   ]
 ];
