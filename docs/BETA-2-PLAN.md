@@ -1,0 +1,77 @@
+# Beta 2 development and integration plan
+
+Target: v0.10.0-beta. Status: development plan; the published v0.9.0-beta remains the usable version until a new release is accepted. This plan is for maintainers, not an instruction to restart user projects or apply draft requirements. The existing [lifecycle](LIFECYCLE.md), [operating model](OPERATING-MODEL.md), [delivery contract](DELIVERY.md) and [AI instructions](../AGENTS.md) remain authoritative for current use.
+
+## Objective and constraints
+
+Extend brand creation and rebranding into implementation, progressive launch, operations and ongoing evolution. Retain the ten phases, human authority, scope-specific mandatory safeguards, actual deliverables, one authoritative record per fact/decision, private user-controlled knowledge, and evidence integrity. Preserve Create/Rebrand and Essential/Professional/Advanced. A single assistant and a simple private document remain sufficient when risk permits. No mandatory provider, software, paid service, agent team, storage system or infrastructure. Reuse verified work; do not make new controls retrospective blanket invalidations. Keep source extraction private; publish original generalized methods and fictional examples only. No private source names, identifiers, assets, links, configurations or personal information in public Git objects.
+
+## Increments and acceptance
+
+| Increment | Work and exit evidence | State |
+| --- | --- | --- |
+| B2.1 | Compare practical lessons with all ten phases; classify coverage, evidence, integration points, risks and unresolved source gaps. Approve precise implementation boundaries before changes to operating rules. | In progress; initial review below |
+| B2.2 | Extend knowledge, quality, authority, evidence, and change controls; define common release vocabulary. Preserve current authority and history; test stale summaries and scoped invalidation. | Planned |
+| B2.3 | Optional specialist roles, delegated authority, bounded assignments, handovers, conflict resolution, review and verified integration. Single-assistant path must work unchanged. | Planned |
+| B2.4 | Requirements-to-implementation route, early feasibility, risk-based architecture, increment/system review, infrastructure, privacy/security, deployment, cost and recovery. No required custom website or stack. | Planned |
+| B2.5 | Scoped release model, separate factual execution from readiness, compliance and authorization; reconcile G09 without weakening mandatory safeguards. Exercise legitimate limited release and unauthorized/blocked observed release. | Planned |
+| B2.6 | Discovery and visibility across applicable channels; maintain/measure/learn/evolve cycle, incidents and corrective actions. Separate access, inclusion, visibility and actual impact. | Planned |
+| B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Planned |
+| B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Planned |
+| B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Planned |
+
+## Proposed module boundaries and wiring
+
+Five optional reference documents are provisional, not approved requirements until the audit establishes their scope. Knowledge and quality controls may be lightweight inline records; an optional module never waives an applicable mandatory control.
+
+| Capability / proposed document | Primary activation | Inputs and outputs | Required integration |
+| --- | --- | --- | --- |
+| Knowledge and continuity / KNOWLEDGE-AND-CONTINUITY.md | All projects; richer index if many records or contributors | Authoritative source map, current checkpoint, versioned decisions/evidence, meaningful contribution and handover | Operating model, AI loop, state, worksheets, all gates |
+| Agent collaboration / AGENT-COLLABORATION.md | Multiple contributors or handovers; single assistant otherwise | Scoped assignment, authority, relevant inputs, actual outputs, review and verified integration | AI loop, knowledge, state, delivery, applicable phases |
+| Digital experience / DIGITAL-EXPERIENCE.md | Digital channels or implementation with material complexity | Requirements, feasibility, design, architecture rationale, increment plan, implementation and scoped test evidence, operating/recovery plan | P01/P03/P04/P05/P06/P07/P08/P09/P10, delivery, launch, quality |
+| Progressive launch and discovery / LAUNCH-AND-DISCOVERY.md | Intended or existing public/commercial activity; relevant discovery channels | Release scope/readiness/authority/execution evidence and deviations, discovery plan and observed results | P02/P03/P05/P06/P07/P08/P09/P10, G09, state, delivery, rebrand |
+| Evolution / EVOLUTION.md | Operating business or planning ongoing operation | Maintenance/metrics/learning/improvement, incidents, owner and next action | P10 and affected earlier phases, quality, state, delivery |
+
+For each activated activity define trigger, prerequisite, scope/authority, actual expected deliverable, verification and next eligible action. Core phase criteria remain the authority; specialist guides supplement them. Route tasks back into the existing state and inventory, not duplicate registers. Changes require explicit impact review of all affected instructions, records and tests.
+
+## Shared controls
+
+- Knowledge index locates authority; summaries and snapshots are derived views. Keep current vs historical approval, factual execution, evidence and integration separate. Reconcile stale/conflicting views with verified sources; preserve history and stop affected unsafe work only.
+- Quality review is proportional: individual output, meaningful increment, integrated system, real operating conditions and independent assessment as applicable. Record exact requirement/version, method, result, scope, limitations, owner and disposition. A documented test is not an implemented test; implementation is not observed execution; a pass in one scope does not prove a wider claim. Reuse evidence only when relevant inputs, conditions and scope are unchanged or explicitly reverified.
+- Change protocol: reproduce or establish issue; assess affected requirements, dependencies and consumers; define expected positive and negative outcomes; evaluate alternatives and possible regressions; implement smallest coherent correction; rerun applicable old and new checks; integrate and record evidence. Do not mask failures or claim independent review by changing roles.
+- Release scopes are nonsequential and can coexist by offer/channel/version: L1 internal development, L2 public brand presence, L3 accurate offer presentation, L4 commercial activation. Readiness, compliance evidence, explicit action authorization and observed execution are separate dimensions. A factual release with a blocker must be recorded as an event/deviation, never as valid readiness or retrospective approval. Do not initiate blocked releases. Public access does not imply sale authorization or discovery. Protected resources need actual access controls, not merely exclusion from search.
+- Preserve design-led sequencing while permitting bounded early technical feasibility. Do not commit implementation architecture before sufficient experience/requirements evidence. No mockup-as-product, test-instrument-as-test-result or source-as-deployed-behavior claims.
+- Operating cycle: maintain, measure, learn, evolve. Prelaunch measurement plans are not operating results. Use applicable quality, support, capacity, reliability and economic evidence; route material changes to affected earlier phases.
+
+## B2.1 initial coverage audit
+
+Initial selective read-only review of practical governance, knowledge, creative/offer development, engineering, release and operational records, compared with the current public operating instructions, lifecycle, delivery contract, state and reference model. This is a preliminary extraction; full coverage review and exact boundaries are not yet complete. Source-specific details and source mappings are intentionally excluded from public artifacts. Practical records demonstrate particular actions and limitations, not generalized effectiveness.
+
+| Phase | Existing coverage to retain | Candidate extension / evidence boundary | Risk / test |
+| --- | --- | --- | --- |
+| P01 | Route, scope, constraints, authority, state | Operating maturity, knowledge locations, relevant contributors; indexed knowledge is useful where records grow | Do not force complex setup on a small project |
+| P02 | Research provenance, alternatives, gaps | Freshness and relevance of reused evidence; conflicting source resolution; discovery evidence distinctions | Old evidence cannot imply present readiness |
+| P03 | Positioning, offer hypotheses, economics, test plan | Trace strategy to measurable operating requirements and implementation criteria | Preserve conceptual work before detailed requirements |
+| P04 | Comparable creative directions, pilot, master references | Controlled iterations and handover of exact approved creative inputs | Candidate preference is not production approval |
+| P05 | Rights, hierarchy, master assets, legibility, intended uses | Verify actual source/derived assets in implemented contexts; reuse narrowly scoped evidence | Digital asset check does not prove physical manufacture or legal clearance |
+| P06 | Portfolio, specifications, inventory, qualification, purchase authorization, journey | Trace approved eligibility to actual qualified resources and offer claims; lifecycle quality controls | Historical records and theoretical demand must not become stock or procurement authority |
+| P07 | Prototype, feasibility, quality/safety, actual test evidence | Distinguish planned, implemented and observed instruments; test impact and integration | Preserve independent work and scoped exploration despite failed mandatory release tests |
+| P08 | Design, technology rationale, operations, go-to-market | Early feasibility, requirements traceability, architecture rationale, incremental implementation, data/access/cost/recovery and actual environment checks | Avoid premature architecture or infrastructure; no mandatory stack |
+| P09 | Actual implementation evidence, scoped readiness and authorization | Release scopes; independent factual execution/readiness/compliance/authority; deviations and observed deployment | Preserve G09 safeguards; no false release or hidden actual event |
+| P10 | Measures, ownership, improvement hypotheses | Operational cycles, incidents, discovery eligibility vs observed inclusion and performance | Do not invent long-term outcomes; no mandatory monitoring service |
+
+Early findings: (1) summary and source status can diverge after integration; current authority needs explicit freshness reconciliation; (2) verified implementation and verified deployment differ; (3) limited public presence may coexist with blocked commercial work, but observed execution does not clear a blocker; (4) product qualification and master-asset scope remain distinct from later commercial use; (5) existing framework already covers many earlier phase practices, so avoid duplicate process. Multi-contributor effectiveness, generalized engineering coverage and long-term discovery/operating results are not independently validated. Further source coverage and comparison of creative, product, business and operational workflows remains necessary before closing B2.1.
+
+## Regression and migration
+
+Baseline computational evidence: 67 explicit regression cases, 40 injected faults, 2,400 seeded snapshots / 4,962 resolver evaluations plus 3,000 seeded sequences / 12,000 evaluations. Baseline script rerun successfully at the start of this development effort. These are abstract reference-model results, not AI behavior tests.
+
+Preserve prior test objectives, documenting any semantic change with both old safety intent and new counterexamples. Add tests for stale summary vs canonical record; competing updates; delegated vs invented authority; evidence reuse vs changed inputs; design/source/deployment mismatch; valid noncommercial release and observed invalid release; discovery vs access; genuine recovery vs duplicate operation; unrelated changes and incident recovery; simple no-website/no-agent-team workflow; migration of decisions, accepted packages, and applicable gate status. Exercise cross-module combinations with seeded sampling, mutation and boundary tests. Test proposed changes before public Git writes and repeat readback verification. Independent practical AI trials remain an evidence category, not implied by simulations.
+
+Migration retains approved decisions, source evidence, accepted versions and existing scope; add optional records only when useful. Reconcile new applicable risk or changed requirements with the owner and reopen affected scope only. No automatic replay of phases or external actions. Keep original state accessible; verify migration before treating it as current.
+
+## Publication acceptance
+
+All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
+
+Next: finish B2.1 source coverage and impact matrix; then implement B2.2 foundation first. No operating rule has been changed by this plan.

@@ -16,6 +16,10 @@ v0.9.0-beta (Public Beta) is the initial public-use version. The ten-phase metho
 
 No application, mandatory multi-agent setup, paid service or elaborate infrastructure is required. Add new capabilities only to solve a demonstrated problem.
 
+## Next development cycle
+
+See the [Beta 2 development and integration plan](BETA-2-PLAN.md) for proposed v0.10.0-beta work. The currently published methodology remains v0.9.0-beta until a new release is accepted.
+
 ## Supplementary public references
 
 - [Design Council, Framework for Innovation](https://www.designcouncil.org.uk/resources/framework-for-innovation): iterative discovery and exploration.
