@@ -9,15 +9,22 @@ function beta2(){
   if(!Array.isArray(records)||!scope)return {result:"hold",reason:"unverified"};
   const scoped=records.filter(r=>r&&r.scope===scope&&r.current===true);
   if(scoped.some(r=>r.status==="disputed"||r.conflict===true))return {result:"hold",reason:"conflict"};
-  const relevant=scoped.filter(r=>r.status==="approved");
+  // Only reconciled governing records belong here, not untrusted assertions.
+  // current marks records under current consideration. Verified accessible effective:false
+  // identifies a non-governing alternative; legacy current negative dispositions remain unresolved.
+  const nonGoverning=r=>r.effective===false&&r.verified===true&&r.accessible===true;
+  const relevant=scoped.filter(r=>r.status==="approved"&&!nonGoverning(r));
   // Legacy normalized single-requirement callers keep their original result shape.
   const ids=requiredIds===undefined?[relevant[0]?.requirementId||"single"]:requiredIds;
   if(!Array.isArray(ids)||!ids.length||ids.some(id=>!validId(id))||new Set(ids).size!==ids.length)return {result:"hold",reason:"conflict"};
   const selected=[];
   for(const id of ids){
    const hits=relevant.filter(r=>(r.requirementId||"single")===id);
+   // Reconcile applicable effective negative dispositions before selecting a surviving approval.
+   // A negative record alone is still missing approval (legacy result shape).
+   if(hits.length&&scoped.some(r=>(r.requirementId||"single")===id&&["revoked","rejected","superseded"].includes(r.status)&&!nonGoverning(r)))return {result:"hold",reason:"conflict"};
    if(hits.length!==1)return {result:"hold",reason:hits.length?"conflict":"missing"};
-   const r=hits[0];if(r.accessible!==true||r.verified!==true||!validVersion(r.version))return {result:"hold",reason:"unverified"};
+   const r=hits[0];if(r.accessible!==true||r.verified!==true||!validVersion(r.version)||r.effective!==undefined&&r.effective!==true)return {result:"hold",reason:"unverified"};
    selected.push(r);
   }
   if(!ids.length||selected.length!==relevant.length)return {result:"hold",reason:"conflict"};
@@ -602,6 +609,34 @@ function beta2(){
  test("H714 malformed direct discovery authority",discoveryAction({...da,authority:"false"}),"hold");
  test("H715 malformed observation permission",discoveryAction({...da,kind:"observe",authority:"false"}),"hold");
  test("H716 paid authority absent does not make technical evidence unready",combined({...normal,paid:true,costAuthority:false}).rel.currentReadiness,true);
+
+ const jReq={...a,requirementId:"R"},jOther={...a,requirementId:"S"};
+ const jResolve=(records,ids=["R"])=>resolveAuthority(records,"offer",null,ids).result;
+ test("J201 contradictory effective revocation",jResolve([jReq,{...jReq,status:"revoked"}]),"hold");
+ test("J202 contradictory effective rejection",jResolve([jReq,{...jReq,status:"rejected"}]),"hold");
+ test("J203 contradictory effective supersession",jResolve([jReq,{...jReq,status:"superseded"}]),"hold");
+ test("J204 current negative disposition different version unresolved",jResolve([jReq,{...jReq,version:3,status:"revoked"}]),"hold");
+ test("J205 historical revocation does not block replacement",jResolve([jReq,{...jReq,status:"revoked",current:false}]),"use");
+ test("J206 proposal does not supersede approval",jResolve([jReq,{...jReq,version:3,status:"proposed"}]),"use");
+ test("J207 verified rejected alternative does not govern",jResolve([jReq,{...jReq,version:3,status:"rejected",effective:false}]),"use");
+ test("J208 rejected alternative cannot authorize",jResolve([{...jReq,status:"rejected",effective:false}]),"hold");
+ test("J209 unrelated negative requirement not required",jResolve([jReq,{...jOther,status:"revoked"}]),"use");
+ test("J210 required revoked complementary requirement",jResolve([jReq,{...jOther,status:"revoked"}],["R","S"]),"hold");
+ test("J211 unresolved governing revocation not ignored",jResolve([jReq,{...jReq,status:"revoked",verified:false}]),"hold");
+ test("J212 record order cannot remove conflict",jResolve([{...jReq,status:"revoked"},jReq]),"hold");
+ test("J213 legacy single requirement conflict",resolveAuthority([a,{...a,status:"revoked"}],"offer",null).result,"hold");
+ test("J214 another scope revocation not governing",jResolve([jReq,{...jReq,status:"revoked",scope:"other-offer"}]),"use");
+ test("J215 complementary approved requirements",jResolve([jReq,jOther],["R","S"]),"use");
+ test("J216 completeness even when caller omits applicable approved requirement",jResolve([jReq,jOther]),"hold");
+ test("J217 non-governing approved alternative cannot grant authority",jResolve([{...jReq,effective:false}]),"hold");
+ test("J218 unverified alternative classification cannot dismiss contradiction",jResolve([jReq,{...jReq,status:"revoked",effective:false,verified:false}]),"hold");
+ test("J219 explicit effective replacement after historical supersession",jResolve([jReq,{...jReq,status:"superseded",version:1,current:false}]),"use");
+ test("J220 valid rejection of separate alternative in reverse order",jResolve([{...jReq,status:"rejected",version:3,effective:false},jReq]),"use");
+ test("J221 disputed governing record still blocks",jResolve([jReq,{...jReq,status:"disputed"}]),"hold");
+ test("J222 known substantive conflict remains blocking",jResolve([jReq,{...jOther,conflict:true}],["R","S"]),"hold");
+ test("J223 non-governing approved alternative not counted as requirement",jResolve([jReq,{...jReq,version:3,effective:false}]),"use");
+ test("J224 legacy current negative status different revision ambiguous",jResolve([jReq,{...jReq,status:"rejected",version:3}]),"hold");
+ test("J225 historical decisions retained even if same version",jResolve([{...jReq,current:false,status:"revoked"},jReq]),"use");
 return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 

@@ -5,8 +5,8 @@ const mutations = [
   [
     "M01",
     "Ignore canonical-source accessibility",
-    "if(r.accessible!==true||r.verified!==true||!validVersion(r.version))",
-    "if(r.verified!==true||!validVersion(r.version))"
+    "if(r.accessible!==true||r.verified!==true||!validVersion(r.version)||r.effective!==undefined&&r.effective!==true)",
+    "if(r.verified!==true||!validVersion(r.version)||r.effective!==undefined&&r.effective!==true)"
   ],
   [
     "M02",
@@ -307,6 +307,42 @@ const mutations = [
     "Textual false grants deployment authority",
     "return d.deploymentAuthorized===true&&d.readiness===true",
     "return d.deploymentAuthorized&&d.readiness===true"
+  ],
+  [
+    "M52",
+    "Ignore contradictory effective negative authority",
+    "if(hits.length&&scoped.some(r=>(r.requirementId||\"single\")===id&&[\"revoked\",\"rejected\",\"superseded\"].includes(r.status)&&!nonGoverning(r)))return {result:\"hold\",reason:\"conflict\"};",
+    ""
+  ],
+  [
+    "M53",
+    "Treat verified non-governing alternatives as effective negatives",
+    "&&[\"revoked\",\"rejected\",\"superseded\"].includes(r.status)&&!nonGoverning(r)",
+    "&&[\"revoked\",\"rejected\",\"superseded\"].includes(r.status)"
+  ],
+  [
+    "M54",
+    "Ignore requirement scope of negative decision",
+    "r=>(r.requirementId||\"single\")===id&&[\"revoked\"",
+    "r=>[\"revoked\""
+  ],
+  [
+    "M55",
+    "Unverified non-governing classification clears contradiction",
+    "r.effective===false&&r.verified===true&&r.accessible===true",
+    "r.effective===false"
+  ],
+  [
+    "M56",
+    "Ignore completeness of applicable approved requirements",
+    "if(!ids.length||selected.length!==relevant.length)",
+    "if(!ids.length)"
+  ],
+  [
+    "M57",
+    "Treat proposals as negative authority",
+    "[\"revoked\",\"rejected\",\"superseded\"].includes(r.status)",
+    "[\"revoked\",\"rejected\",\"superseded\",\"proposed\"].includes(r.status)"
   ]
 ];
 function run(s){let out;const process={exitCode:0};new Function("console","process",s)({log:v=>out=JSON.parse(v)},process);return {out,exit:process.exitCode}}
