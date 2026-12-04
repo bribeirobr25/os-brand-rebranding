@@ -153,7 +153,7 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 3. Translate the selected brand guidelines into reusable digital rules when useful: semantic colors, type scale, spacing, layouts, components, interaction states and accessibility. Test representative screen sizes, zoom/reflow, keyboard/focus, contrast and important states where applicable; record actual browser/device coverage and missing tests. Then assemble the final visual experience concept with representative pages, content and flows using those rules. Mark placeholders and unimplemented transactions. Review and approve that concept before committing the technology route; bounded early feasibility investigations may inform the concept. A design-system demo is not the final website.
 4. Approve the experience concept, then choose the simplest maintainable technology, hosting/service arrangement, data handling, integrations and security controls. Use the [digital experience and engineering guide](../docs/DIGITAL-EXPERIENCE.md) when applicable: trace requirements, compare no-build/existing/custom routes, plan small increments and relevant checks. Keep concept approval separate from permission to implement, buy or deploy.
 5. Plan real operations: suppliers or service capacity, quality checks, fulfillment, support, responsibilities and recovery. Update pricing and cost estimates using current evidence; account for fixed and variable costs and cash needs.
-6. Create a small go-to-market plan: priority audience and offer, validated price or explicit hypothesis, sales/distribution channels, acquisition approach, launch messages and channel-specific assets, timeline, budget, owners, expected measures, fulfillment and aftercare. Choose channels according to customer evidence and capacity, not novelty. Distinguish approved content from permission to publish; verify applicable consent and claims.
+6. Create a small go-to-market plan: priority audience and offer, validated price or explicit hypothesis, sales/distribution channels, acquisition approach, launch messages and channel-specific assets, timeline, budget, owners, expected measures, fulfillment and aftercare. Choose channels according to customer evidence and capacity, not novelty. Use the launch/discovery guide to select relevant channels and separate actual publication/access, inclusion, visibility and outcomes. Distinguish approved content from permission to publish; verify applicable consent and claims.
 7. For rebranding, prepare touchpoint inventory, migration sequence, customer communication and recovery. Specify ownership, dependencies and what must be verified.
 
 **Deliverables:** channel/experience concept, digital design system only if useful, implementation and operations plan, costs and transition plan if needed.
@@ -185,7 +185,7 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Objective:** learn whether the brand delivers its promise and improve it.
 
-**Inputs:** launch record, baseline and real operating evidence.
+**Inputs:** release/operating record, baseline and real operating evidence. Use the [continuous operations and evolution guide](../docs/EVOLUTION.md) for maintenance, measurement, learning and controlled improvements.
 
 **Guided process**
 1. Choose a few meaningful measures: qualified interest, sales/contribution, repeat use, satisfaction, complaints, defects, delivery time or recognition. Define each measure, source and period.
@@ -197,4 +197,4 @@ The phases are a map, not a queue. Strategy, offer and creative development info
 
 **Validation (G10):** owner reviews evidence and approves next iteration or closure. This is a recurring review, not an end to brand development.
 
-**Next:** repeat the relevant phases as the brand evolves.
+**Next:** repeat the relevant phases as the brand evolves. Preserve unrelated approvals; for incidents, verify actual correction/recovery and current release status before claiming closure.

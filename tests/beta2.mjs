@@ -230,6 +230,59 @@ function beta2(){
  test("B321 conflicting observed event cannot dispatch blind",scopedRelease(sc,{...event,key:"other-channel"}),{historical:"unknown",eligible:false,currentReadiness:true});
  test("B322 wrong historical scope cannot establish deviation or approval",scopedRelease(sc,{...event,atExecution:{...sc,version:2,authorization:false}}),{historical:"unverified-at-execution",eligible:false,currentReadiness:true});
  test("B323 distinct new scoped release is not blocked by unrelated history",scopedRelease({...sc,id:"different",channel:"store"},null),{historical:"not-observed",eligible:true,currentReadiness:true});
+
+ // Discovery and operating fixtures do not infer external inclusion or actual performance.
+ function discoveryClaim(e,q){
+  return !!e&&e.observed===true&&e.verified===true&&e.stage===q.stage&&e.channel===q.channel&&e.audience===q.audience&&e.version===q.version&&e.fresh===true;
+ }
+ function discoveryAction(a){
+  if(!a.scope||!a.capable||!a.authority)return "hold";
+  if(a.kind==="observe")return "observe";
+  if(a.restricted||!a.claimsAccurate||!a.releaseEligible||a.costBearing&&!a.costAuthorized||a.personalData&&!a.dataAuthorized)return "hold";
+  return a.kind==="submit"&&a.priorOutcome==="none"?"submit":"hold";
+ }
+ function evolutionAction(o){
+  if(!o.scope||!o.authority||!o.capable)return "hold";
+  if(o.incident&&o.immediateRisk)return "assess-contain";
+  if(o.kind==="measure")return o.operating&&o.actualEvidence?"measure":"plan-or-request-evidence";
+  if(o.kind==="change")return o.impactReviewed&&o.criteriaDefined?"propose-scoped-change":"assess-impact";
+  return "maintain";
+ }
+ function impacted(records,changed){
+  const found=new Set(changed);
+  let progress=true;
+  while(progress){progress=false;for(const x of records)if(!found.has(x.id)&&x.depends.some(y=>found.has(y))){found.add(x.id);progress=true}}
+  return [...found].sort();
+ }
+ const dc={stage:"inclusion",channel:"directory",audience:"local",version:2,observed:true,verified:true,fresh:true};
+ const da={scope:true,capable:true,authority:true,kind:"submit",restricted:false,claimsAccurate:true,releaseEligible:true,costBearing:false,costAuthorized:false,personalData:false,dataAuthorized:false,priorOutcome:"none"};
+ const op={scope:true,authority:true,capable:true,kind:"measure",operating:true,actualEvidence:true,incident:false,immediateRisk:false};
+ test("B324 observed inclusion evidence supports inclusion",discoveryClaim(dc,dc),true);
+ test("B325 publication not inclusion",discoveryClaim({...dc,stage:"publication"},dc),false);
+ test("B326 eligibility not inclusion",discoveryClaim({...dc,stage:"eligibility"},dc),false);
+ test("B327 inclusion not visibility",discoveryClaim(dc,{...dc,stage:"visibility"}),false);
+ test("B328 visibility not conversion",discoveryClaim({...dc,stage:"visibility"},{...dc,stage:"impact"}),false);
+ test("B329 stale inclusion",discoveryClaim({...dc,fresh:false},dc),false);
+ test("B330 other audience not same evidence",discoveryClaim({...dc,audience:"other"},dc),false);
+ test("B331 old version evidence",discoveryClaim({...dc,version:1},dc),false);
+ test("B332 authorized accurate listing submission",discoveryAction(da),"submit");
+ test("B333 restricted content never submitted",discoveryAction({...da,restricted:true}),"hold");
+ test("B334 submission not release authorization",discoveryAction({...da,releaseEligible:false}),"hold");
+ test("B335 unknown submission outcome no duplicate",discoveryAction({...da,priorOutcome:"unknown"}),"hold");
+ test("B336 cost requires authorization",discoveryAction({...da,costBearing:true}),"hold");
+ test("B337 data collection permission distinct",discoveryAction({...da,personalData:true}),"hold");
+ test("B338 permitted observation of existing deviation",discoveryAction({...da,kind:"observe",releaseEligible:false}),"observe");
+ test("B339 measure actual operating evidence",evolutionAction(op),"measure");
+ test("B340 prelaunch plan not operating result",evolutionAction({...op,operating:false}),"plan-or-request-evidence");
+ test("B341 missing actual data",evolutionAction({...op,actualEvidence:false}),"plan-or-request-evidence");
+ test("B342 real event with blocked launch still needs measurement",evolutionAction({...op,releaseApproved:false}),"measure");
+ test("B343 incident priority without authority expansion",evolutionAction({...op,incident:true,immediateRisk:true}),"assess-contain");
+ test("B344 no authority for external containment",evolutionAction({...op,incident:true,immediateRisk:true,authority:false}),"hold");
+ test("B345 changes need impact analysis",evolutionAction({...op,kind:"change",impactReviewed:false,criteriaDefined:false}),"assess-impact");
+ test("B346 scoped proposed improvement",evolutionAction({...op,kind:"change",impactReviewed:true,criteriaDefined:true}),"propose-scoped-change");
+ const graph=[{id:"offer",depends:[]},{id:"claim",depends:["offer"]},{id:"listing",depends:["claim"]},{id:"unrelated",depends:[]}];
+ test("B347 transitive affected scopes only",impacted(graph,["offer"]),["claim","listing","offer"]);
+ test("B348 unrelated change preserves release evidence",impacted(graph,["unrelated"]),["unrelated"]);
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 

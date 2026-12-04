@@ -78,7 +78,7 @@ Actions:
 1. Choose channels based on needs. Where useful, move from early visual concepts through identity validation, reusable design rules and a final experience concept before committing maintainable technology; bounded early feasibility may inform the concept. Include non-digital and existing-service alternatives. Use [digital experience and engineering](DIGITAL-EXPERIENCE.md) when applicable.
 2. Design operational processes, responsibilities, supply/service capacity, customer support, privacy and data handling.
 3. Evaluate real costs, unit economics and cash requirements; check rights, accessibility, regulatory and contractual obligations.
-4. Plan go-to-market, channel content, customer acquisition, implementation, monitoring and incident response. Rebrand: prepare migration and rollback.
+4. Plan go-to-market, channel content, customer acquisition, implementation, monitoring and incident response. Select relevant discovery channels and evidence using the launch/discovery guide. Rebrand: prepare migration and rollback.
 Output: operational plan, architecture where needed, financial and risk assumptions, readiness checklist.
 Gate G08: operating model is feasible, responsibilities and critical risks addressed, implementation scope approved. No paid actions implied.
 
@@ -93,10 +93,10 @@ Output: release checklist, launch or transition plan, approved assets and eviden
 Gate G09: actual evidence of readiness, no unresolved mandatory blocker, explicit human release decision and approved scope. Document date and version. If not ready, hold.
 
 ## P10 — Measurement & evolution
-Goal: learn from real operations and improve the brand.
+Goal: learn from real operations and improve the brand. Follow [continuous operations and evolution](EVOLUTION.md): maintain, measure, learn and evolve across the applicable business, including existing operations during rebranding.
 Actions:
 1. Compare results with baseline and agreed targets: awareness, qualified interest, conversion, customer satisfaction, retention, profitability or relevant mission outcomes.
-2. Investigate discrepancies, complaints, defects and unmet needs.
+2. Investigate discrepancies, complaints, defects and unmet needs; record incidents, actual effects, owners and authorized corrective actions. Distinguish planned measures from observed results.
 3. Prioritize improvements; form experiments and revisit earlier gates when necessary.
 4. Record lessons, new risks and the next review cadence.
 Output: performance record, improvement backlog, updated state.
