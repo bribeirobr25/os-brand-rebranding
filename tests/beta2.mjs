@@ -394,7 +394,16 @@ function beta2(){
   }
  }
  sweep.cells=cells.size;
- return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
+ 
+ test("H201 independent context required",reviewIdentity({...rv,separateContext:false}),"not-established");
+ test("H202 reviewer competence required",reviewIdentity({...rv,competent:false}),"not-established");
+ test("H203 paid implementation needs authorization",digitalWork({...d,costBearing:true,costAuthorized:false}),"hold");
+ test("H204 inaccurate release claim holds",scopedRelease({...sc,claimsAccurate:false},null).eligible,false);
+ test("H205 unverified exact scope holds",scopedRelease({...sc,exact:false},null).eligible,false);
+ test("H206 unverified discovery evidence cannot establish inclusion",discoveryClaim({...dc,verified:false},dc),false);
+ test("H207 wrong discovery channel cannot establish inclusion",discoveryClaim({...dc,channel:"other"},dc),false);
+ test("H208 unobserved discovery evidence cannot establish inclusion",discoveryClaim({...dc,observed:false},dc),false);
+return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 
 const result = beta2();

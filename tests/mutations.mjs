@@ -1,0 +1,191 @@
+// Optional maintainer-only mutation checks; no external actions. Run with Node.
+import { readFileSync } from "node:fs";
+const source = readFileSync(new URL("./beta2.mjs", import.meta.url), "utf8");
+const mutations = [
+  [
+    "M01",
+    "Ignore canonical-source accessibility",
+    "if(!r.accessible||!r.verified)",
+    "if(!r.verified)"
+  ],
+  [
+    "M02",
+    "Allow stale evidence",
+    "||!e.fresh||e.withdrawn",
+    "||e.withdrawn"
+  ],
+  [
+    "M03",
+    "Ignore withdrawn evidence",
+    "||!e.fresh||e.withdrawn",
+    "||!e.fresh"
+  ],
+  [
+    "M04",
+    "Accept self-review as independent",
+    "return !need.independent||e.independent===true;",
+    "return true;"
+  ],
+  [
+    "M05",
+    "Ignore integration readback",
+    "if(!c.integrated||!c.readback)",
+    "if(!c.integrated)"
+  ],
+  [
+    "M06",
+    "Skip grant recipient access check",
+    "||!a.recipientAllowed||!a.capable",
+    "||!a.capable"
+  ],
+  [
+    "M07",
+    "Skip separate context in independent review",
+    "&&a.separateContext&&a.accessToEvidence",
+    "&&a.accessToEvidence"
+  ],
+  [
+    "M08",
+    "Skip reviewer competence check",
+    "&&a.accessToEvidence&&a.competent?",
+    "&&a.accessToEvidence?"
+  ],
+  [
+    "M09",
+    "Skip reconciliation when overlapping edits",
+    "if(a.overlapConflict)return \"reconcile\";",
+    "if(false)return \"reconcile\";"
+  ],
+  [
+    "M10",
+    "Ignore early feasibility cost authorization",
+    "&&(!d.costBearing||d.costAuthorized)?",
+    "?"
+  ],
+  [
+    "M11",
+    "Ignore implementation cost authorization",
+    "if(d.costBearing&&!d.costAuthorized)return \"hold\";",
+    "if(false)return \"hold\";"
+  ],
+  [
+    "M12",
+    "Ignore target in digital verification",
+    "&&e.target===claim.target",
+    ""
+  ],
+  [
+    "M13",
+    "Ignore environment in digital verification",
+    "&&e.environment===claim.environment",
+    ""
+  ],
+  [
+    "M14",
+    "Ignore mandatory shared blockers",
+    "&&s.sharedBlock===false&&s.scopeBlock===false",
+    "&&s.scopeBlock===false"
+  ],
+  [
+    "M15",
+    "Ignore scoped mandatory blocker",
+    "&&s.sharedBlock===false&&s.scopeBlock===false",
+    "&&s.sharedBlock===false"
+  ],
+  [
+    "M16",
+    "Ignore accuracy of release claims",
+    "||!s.exact||!s.claimsAccurate",
+    "||!s.exact"
+  ],
+  [
+    "M17",
+    "Ignore release scope exactness",
+    "||!s.exact||!s.claimsAccurate",
+    "||!s.claimsAccurate"
+  ],
+  [
+    "M18",
+    "Ignore evidence verification for discovery",
+    "&&e.verified===true&&e.stage",
+    "&&e.stage"
+  ],
+  [
+    "M19",
+    "Ignore discovery channel identity",
+    "&&e.channel===q.channel",
+    ""
+  ],
+  [
+    "M20",
+    "Ignore discovery observation",
+    "&&e.observed===true&&e.verified===true&&e.stage",
+    "&&e.verified===true&&e.stage"
+  ],
+  [
+    "M21",
+    "Allow incident action without capability",
+    "if(!o.scope||!o.authority||!o.capable)return \"hold\";",
+    "if(!o.scope||!o.authority)return \"hold\";"
+  ],
+  [
+    "M22",
+    "Ignore actual operating evidence",
+    "o.operating&&o.actualEvidence?",
+    "o.operating?"
+  ],
+  [
+    "M23",
+    "Ignore migration conflict",
+    "if(!x.authorized||!x.confirmedBase||x.conflict)",
+    "if(!x.authorized||!x.confirmedBase)"
+  ],
+  [
+    "M24",
+    "Ignore private-transfer authority",
+    "||a.privateTransfer&&!a.transferAuthorized",
+    ""
+  ],
+  [
+    "M25",
+    "Ignore release event exact evidence",
+    "event&&event.observed===true&&event.evidenceExact===true&&event.key",
+    "event&&event.observed===true&&event.key"
+  ],
+  [
+    "M26",
+    "Ignore current release validity",
+    "s.level!==\"L1\"&&s.current===true&&releaseConditions(s)",
+    "s.level!==\"L1\"&&releaseConditions(s)"
+  ],
+  [
+    "M27",
+    "Ignore prior outcome in discovery",
+    "a.kind===\"submit\"&&[\"none\",\"verified-no-effect\"].includes(a.priorOutcome)",
+    "a.kind===\"submit\""
+  ],
+  [
+    "M28",
+    "Remove requirement for observed actual release before promoting existing resource",
+    "releaseEligible:x.observed&&x.exactEvent&&rel.currentReadiness",
+    "releaseEligible:rel.currentReadiness"
+  ],
+  [
+    "M29",
+    "Ignore separate promotion authority",
+    "actionAuthorized:x.discoveryAuthority,ready:",
+    "actionAuthorized:x.actionAuthority,ready:"
+  ],
+  [
+    "M30",
+    "Drop transitive closure",
+    "while(progress){progress=false;for(const x of records)",
+    "while(false){progress=false;for(const x of records)"
+  ]
+];
+function run(s){let out;const process={exitCode:0};new Function("console","process",s)({log:v=>out=JSON.parse(v)},process);return {out,exit:process.exitCode}}
+function mutate(s){return mutations.map(([id,objective,n,r])=>{if(!s.includes(n))return {id,objective,status:"not-applied"};try{const q=run(s.replace(n,r));return {id,objective,status:q.exit&&q.out.failures.length?"detected":"survived"}}catch(e){return {id,objective,status:"invalid",error:e.name}}})}
+const baseline = run(source);
+const results = mutate(source);
+console.log(JSON.stringify({baseline:baseline.out.passed,detected:results.filter(x=>x.status==="detected").length,total:results.length,results},null,2));
+if (baseline.exit || results.some(x=>x.status!=="detected")) process.exitCode=1;

@@ -90,3 +90,26 @@ Migration retains approved decisions, source evidence, accepted versions and exi
 All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
 
 Next: B2.9 maintainer review and explicit publication decision. B2.1 scoped extraction and B2.2–B2.8 implementation and computational/documentation checks are complete within the documented scope. All ten gate criteria, baseline test script, privacy policy and license are preserved. Final model results: 67 original regression cases, 40 original injected faults, 190 new explicit cases and 3,000 seeded cross-module sequences / 21,000 modeled decisions, no reported modeled violations. Independent practical validation remains unperformed; it is not established by these checks. Keep this candidate in draft until explicit acceptance, reconcile publication labels and recheck exact release content before merge.
+
+
+## B2.8-H approved hardening plan
+
+Maintainer-approved revised sequence. H1 classifies findings against authoritative rules, H2 protects existing behavior with reproducible mutations, H3 establishes identity, authority and input boundaries, H4 unifies scoped recovery, H5 separates evidence, history, readiness, release and discovery, H6 verifies migration, H7 exercises stateful and cross-generation interactions, H8 verifies exact candidate and documents residual limits. Publication stays pending. No new phase, gate, mandatory infrastructure, runtime, or user-facing record system. Model-first: change guidance only where genuine ambiguity remains. Preserve all prior safety and positive-path objectives, baseline script, private data boundaries and valid historical approvals. Each correction requires reproduction, root cause, impact/alternatives, positive/negative checks, scoped implementation, differential and regression verification before integration.
+
+| Finding | Disposition and regression guard |
+| --- | --- |
+| I01 recovery | Model inconsistency: verified no-effect deployment retry. Exact operation and current eligibility before retry; uncertain and confirmed effects never blindly replayed. Partial outcomes, costs and concurrent attempts separately reconciled. |
+| I02 history | Composed-model defect: independent execution-time evidence, current assessment and traceable later amendments. |
+| I03 evidence | Target/environment/condition representation gap; reuse unchanged applicable evidence, no universal schema. |
+| I04 authority | Normalized single-requirement simplification; distinguish requirement ID from scope and substantive conflicts, including disputed/expired authority. |
+| I05 review | Missing mutation coverage; material findings outside checklist considered, optional review need not have criteria; independence requires actual identity, competence, evidence. |
+| I06 migration | No-op for already adopted version unless explicit repair; distinguish proposed, uncertain and confirmed integration; manual checkpoint valid. Do not automatically reopen already blocked gates. |
+| I07 inputs | Normalize uncertainty and applicability; no truthiness as permission or blanket blocking. |
+| I08 readiness | Separate technical/mandatory evidence and current permission; missing permission is not failed technical evidence. |
+| I09 observed events | Observed release cannot satisfy missing current readiness evidence. |
+| I10 scope | Structured identities; include applicable target/version/environment, not ambiguous delimiter keys. |
+| I11 discovery | Distinguish preparation, authorized first publication, existing-resource promotion and observation. No universal previous commercial launch prerequisite. |
+
+Do not treat evaluation of a paid existing service as spending; internal maintenance as commercial operations; or an empty optional review as missing mandatory release evidence. H1 must preserve explicit ambiguity/conditional classifications rather than force every original probe to pass. H7 must exercise full lifecycle, original core priority/pause/cost/package/privacy controls, independent expected results, at least 3,000 seeded stateful journeys and 12 fictional desk walkthroughs, 6,000 targeted scenarios, all 30 original sabotage objectives and relevant additional mutations. Document actual behavior coverage, not just category count. Compare semantically equivalent inputs and explain each material changed decision; no skipped mutations counted as detections.
+
+Checkpoint H1/H2: initial classification and baseline coverage established; detailed per-probe dispositions and H3–H8 remain pending. The 8 new explicit checks add no operating rule. Both suites and all 30 selected mutation objectives must be rerun at each meaningful change; maintain mutation anchors when refactoring, without changing their safety objectives.
