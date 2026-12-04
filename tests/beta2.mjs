@@ -129,7 +129,7 @@ function beta2(){
   if(!d.scope||!d.authority||!d.capable)return "hold";
   if(d.kind==="existing-channel")return d.channelSuitable?"use-existing":"review-options";
   if(d.kind==="feasibility")return d.reversible&&d.bounded&&(!d.costBearing||d.costAuthorized)?"explore":"hold";
-  if(!d.requirementsKnown||!d.conceptAccepted||!d.planAccepted)return "hold";
+  if(!d.requirementsKnown||(!d.conceptAccepted&&d.conceptRequired!==false)||!d.planAccepted)return "hold";
   if(d.costBearing&&!d.costAuthorized)return "hold";
   if(d.kind==="implementation")return d.implementationAuthorized?"build":"hold";
   if(d.kind==="deployment")return d.deploymentAuthorized&&d.readiness===true&&d.priorOutcome==="none"?"deploy":"hold";
@@ -172,6 +172,9 @@ function beta2(){
  test("B290 payment check not waived as N/A when required",digitalChecks(["payment-reconciliation"],[...checks,{id:"payment-reconciliation",verdict:"n/a",reason:"mock provider"}]),"blocked");
  test("B291 public configuration alone cannot prove protection",digitalClaim({...live,kind:"configuration"},{...claim,kind:"access-denial"}),false);
  test("B292 unrelated admin change does not require full system retest",digitalChecks([],checks),"pass");
+ test("B293 nonvisual backend work with applicable requirements and plan",digitalWork({...d,conceptAccepted:false,conceptRequired:false}),"build");
+ test("B294 visual concept required but missing",digitalWork({...d,conceptAccepted:false,conceptRequired:true}),"hold");
+ test("B295 missing concept applicability is not permission",digitalWork({...d,conceptAccepted:false}),"hold");
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 

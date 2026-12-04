@@ -65,7 +65,7 @@ Repeat a gate row for separately scoped offers or versions if necessary. Approve
 | ID | Deliverable / intended format | Version | Required / optional / not applicable (reason) | Production (missing / partial / produced; verification) | Review status and permitted use | Actual private location or inline handoff | Evidence / decision | Dependencies (IDs, versions and required review/use status where relevant) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 
-Use a row for each applicable promised output, not merely each file. Several outputs may share one document. Keep missing or partial outputs visible. Do not mark an artifact produced or saved until verified.
+Use a row for each applicable promised output, not merely each file. For technology-enabled work link actual implementation, test, deployment, access and operating evidence separately by target/version/environment; record only the claims supported. Several outputs may share one document. Keep missing or partial outputs visible. Do not mark an artifact produced or saved until verified.
 
 ## Risks and dependencies
 

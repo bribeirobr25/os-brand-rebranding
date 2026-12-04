@@ -6,7 +6,7 @@ Use for digital touchpoints or technology-enabled operations when relevant to th
 
 Start from the customer journey and operating needs, not a software stack. Existing listings, a booking provider, a marketplace or a manually operated channel may be sufficient. Compare no-build, existing-service, configured and custom-development options using actual constraints: user needs, ownership, access, cost, security/privacy, portability, availability, maintainability and operator capability. Verify real third-party terms and account entitlements if they affect the decision. Avoid speculative infrastructure, dependencies and subscriptions.
 
-A small digital presence can use a short requirements/journey checklist and actual review. A complex transactional system may need explicit architecture decisions, integrations, detailed test evidence and operational recovery. Requirements arise from applicable risk and scope, not from depth labels alone.
+A small digital presence can use a short requirements/journey checklist and actual review. For nonvisual maintenance, backend or integration work, reuse the existing applicable experience rules and requirements; document why a new visual concept is unnecessary. Do not waive applicable experience, security or functional checks. A complex transactional system may need explicit architecture decisions, integrations, detailed test evidence and operational recovery. Requirements arise from applicable risk and scope, not from depth labels alone.
 
 ## From intent to operating experience
 

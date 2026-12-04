@@ -57,7 +57,7 @@ Use these short records only when the corresponding activity is relevant. They e
 
 **Development route (P07):** physical-first / digital-first / hybrid; reason; feasibility evidence; proposed sample or concept; test and budget; actual demand evidence vs interest; production wave; next authorization; mandatory release blockers.
 
-**Experience concept and design rules (P08):** channel; customer task; early study; selected identity; reusable rules/components; final concept version and representative flows; content/placeholders; interaction/accessibility checks and coverage; concept approval; technology decision; actual implementation tests.
+**Experience concept and design rules (P08):** channel; customer task; early study; selected identity; reusable rules/components; final concept version and representative flows; content/placeholders; interaction/accessibility checks and coverage; bounded early feasibility; applicable concept approval; technology decision; traceable requirements and actual implementation tests.
 
 **Go-to-market (P08–P09):** audience; offer/version; price and evidence; unit economics; channel; acquisition activity; message and asset IDs; schedule; budget; responsible role; authorization; fulfillment/support; success measure; feedback and recovery.
 
@@ -78,3 +78,5 @@ Use these short records only when the corresponding activity is relevant. They e
 **Material change review:** issue and reproduction/observation; impacted requirements, versions and consumers; alternatives/side effects; positive/negative checks and prior invariants; actual correction; review disposition/evidence; remaining findings/owner; verified integration. Use existing evidence/risk rows for simple work.
 
 **Specialist assignment (optional):** task ID; phase/scope; responsible actor/role; current base and sources; deliverable/criteria; dependency, cost, authority and access limits; actual evidence/reviewer; integration and next action. Use the existing state and [collaboration guide](../docs/AGENT-COLLABORATION.md), not a new task system.
+
+**Digital implementation (if applicable):** requirement ID/source/version, customer or operating task, route and architecture rationale, increment/owner, acceptance criteria, authorized scope/cost, exact artifact/environment, actual review evidence, relevant negative and recovery checks, integration and next action. Use [digital experience and engineering](../docs/DIGITAL-EXPERIENCE.md); a short checklist can cover an existing service.
