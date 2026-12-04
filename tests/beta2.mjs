@@ -73,8 +73,8 @@ function beta2(){
 
  // Collaboration fixtures: authorization and actor identities are normalized inputs, not inferred from a job title.
  function assignment(a){
-  if(a.consequential&&(!a.actionAuthorized||a.ready===false)||a.privateTransfer&&!a.transferAuthorized)return "hold";
-  if(a.single&&!a.delegated)return a.withinOwnerScope&&a.capable&&a.baseCurrent!==false?"execute":"hold";
+  if(a.consequential&&(!a.actionAuthorized||a.ready!==true)||a.privateTransfer&&!a.transferAuthorized)return "hold";
+  if(a.single&&!a.delegated)return a.withinOwnerScope&&a.capable&&a.baseCurrent===true?"execute":"hold";
   if(!a.delegated||!a.grantCurrent||!a.withinOwnerScope||!a.withinGrant||!a.recipientAllowed||!a.capable||!a.baseCurrent)return "hold";
   return "execute";
  }
@@ -91,7 +91,7 @@ function beta2(){
  const grant={single:false,delegated:true,grantCurrent:true,withinOwnerScope:true,withinGrant:true,recipientAllowed:true,capable:true,baseCurrent:true,consequential:false,actionAuthorized:false,privateTransfer:false,transferAuthorized:false};
  const rv={reviewed:true,actualReviewer:"reviewer",implementer:"author",separateContext:true,accessToEvidence:true,competent:true};
  const ia={authorized:true,reviewed:true,baseChanged:false,reconciled:false,overlapConflict:false,written:true,readback:true};
- test("B236 single assistant no coordination requirement",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true}),"execute");
+ test("B236 single assistant no coordination requirement",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,baseCurrent:true}),"execute");
  test("B237 scoped delegated routine task",assignment(grant),"execute");
  test("B238 invented delegation",assignment({...grant,delegated:false}),"hold");
  test("B239 revoked grant",assignment({...grant,grantCurrent:false}),"hold");
@@ -101,7 +101,7 @@ function beta2(){
  test("B243 no capability no dispatch",assignment({...grant,capable:false}),"hold");
  test("B244 stale assignment",assignment({...grant,baseCurrent:false}),"hold");
  test("B245 routine delegation not external authority",assignment({...grant,consequential:true}),"hold");
- test("B246 explicit scoped consequential authority",assignment({...grant,consequential:true,actionAuthorized:true}),"execute");
+ test("B246 explicit scoped consequential authority",assignment({...grant,consequential:true,actionAuthorized:true,ready:true}),"execute");
  test("B247 no implied private transfer",assignment({...grant,privateTransfer:true}),"hold");
  test("B248 expressly allowed minimum transfer",assignment({...grant,privateTransfer:true,transferAuthorized:true}),"execute");
  test("B249 independent reviewer established",reviewIdentity(rv),"independent");
@@ -121,6 +121,8 @@ function beta2(){
  test("B262 authorized consequential task still blocked by readiness",assignment({...grant,consequential:true,actionAuthorized:true,ready:false}),"hold");
  test("B263 single assistant authorized and ready action",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,baseCurrent:true,consequential:true,actionAuthorized:true,ready:true}),"execute");
  test("B264 legitimate scoped specialist action with readiness",assignment({...grant,consequential:true,actionAuthorized:true,ready:true}),"execute");
+ test("B265 single assistant unknown base",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true}),"hold");
+ test("B266 authorized action readiness unknown",assignment({...grant,consequential:true,actionAuthorized:true}),"hold");
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 
