@@ -286,7 +286,107 @@ function beta2(){
  test("B349 verified no-effect submission can be retried",discoveryAction({...da,priorOutcome:"verified-no-effect"}),"submit");
  test("B350 confirmed submission not repeated",discoveryAction({...da,priorOutcome:"confirmed"}),"hold");
  test("B351 claimed confirmed release lacking actual evidence",scopedRelease({...sc,priorOutcome:"confirmed"},null),{historical:"unknown",eligible:false,currentReadiness:true});
- return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
+
+ // Migration and cross-module fixtures. No actual project, tool use or external effects.
+ function modulesFor(x){
+  const m=["knowledge","quality"];
+  if(x.collaborators||x.handoff)m.push("collaboration");
+  if(x.digital)m.push("digital");
+  if(x.publicWork||x.discovery)m.push("launch-discovery");
+  if(x.operating)m.push("evolution");
+  else if(x.operationPlan)m.push("measurement-plan");
+  return m;
+ }
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ function migration(s,x){
+  if(!x.authorized||!x.confirmedBase||x.conflict)return {status:"hold",state:copy(s)};
+  const updated=copy(s);
+  updated.previousVersion=s.stateVersion;
+  updated.previousMethod=s.method;
+  updated.method=x.target;
+  updated.stateVersion++;
+  updated.modules=modulesFor(x);
+  updated.currentReview=impacted(x.dependencies,x.changed);
+  // Preserve the actual gate history, package versions, decisions and action observations.
+  // Current review routing is distinct from rewriting historical approval.
+  return {status:"migrated",state:updated};
+ }
+ const legacy={stateVersion:5,method:"v0.9.0-beta",decisions:[{id:"D1",status:"approved",version:2}],packages:[{id:"P1",version:1,accepted:true}],gates:[{id:"G05",scope:"identity",status:"approved"},{id:"G09",scope:"offer",status:"blocked"}],actions:[{id:"A1",outcome:"confirmed"}],scope:"development"};
+ const mx={authorized:true,confirmedBase:true,conflict:false,target:"v0.10.0-beta",collaborators:false,handoff:false,digital:false,publicWork:false,discovery:false,operating:false,operationPlan:true,dependencies:[{id:"offer",depends:[]},{id:"launch",depends:["offer"]},{id:"identity",depends:[]}],changed:[]};
+ const migrated=migration(legacy,mx).state;
+ test("B352 essential no specialist infrastructure",modulesFor(mx),["knowledge","quality","measurement-plan"]);
+ test("B353 depth alone not module trigger",modulesFor({...mx,depth:"Advanced"}),["knowledge","quality","measurement-plan"]);
+ test("B354 operating independent service",modulesFor({...mx,operating:true}),["knowledge","quality","evolution"]);
+ test("B355 actual complex scope routes applicable guides",modulesFor({...mx,collaborators:true,digital:true,publicWork:true,operating:true}),["knowledge","quality","collaboration","digital","launch-discovery","evolution"]);
+ test("B356 migration preserves decisions",migrated.decisions,legacy.decisions);
+ test("B357 migration preserves packages",migrated.packages,legacy.packages);
+ test("B358 migration preserves historical gates",migrated.gates,legacy.gates);
+ test("B359 migration preserves external actions",migrated.actions,legacy.actions);
+ test("B360 migration preserves original agreed scope",migrated.scope,legacy.scope);
+ test("B361 explicit version transition", [migrated.previousVersion,migrated.stateVersion,migrated.previousMethod,migrated.method],[5,6,"v0.9.0-beta","v0.10.0-beta"]);
+ test("B362 original state not overwritten",legacy.stateVersion,5);
+ test("B363 no migration permission",migration(legacy,{...mx,authorized:false}),{status:"hold",state:legacy});
+ test("B364 missing confirmed base",migration(legacy,{...mx,confirmedBase:false}),{status:"hold",state:legacy});
+ test("B365 conflicting state",migration(legacy,{...mx,conflict:true}),{status:"hold",state:legacy});
+ test("B366 material change routes only affected dependency scope",migration(legacy,{...mx,changed:["offer"]}).state.currentReview,["launch","offer"]);
+ test("B367 unrelated identity history preserved on scoped change",migration(legacy,{...mx,changed:["offer"]}).state.gates,legacy.gates);
+ test("B368 no affected work no forced review",migrated.currentReview,[]);
+ function combined(x){
+  const req={scope:"offer",version:2,status:"approved",current:true,accessible:x.source,verified:x.source};
+  const ar=resolveAuthority(x.conflict?[req,{...req,version:3}]:[req],"offer",{version:x.staleView?1:2,status:"approved"});
+  const as=assignment({...grant,single:!x.collaborators,delegated:x.collaborators,grantCurrent:x.grant,withinOwnerScope:x.workScope,withinGrant:x.grant,recipientAllowed:x.recipient,capable:x.capable,baseCurrent:x.baseCurrent&&ar.result==="use",consequential:true,actionAuthorized:x.actionAuthority,ready:x.ready,privateTransfer:x.privateTransfer,transferAuthorized:x.transferAuthority});
+  // No build or external work is implied for an existing channel.
+  const dw=x.digital?digitalWork({...d,kind:"deployment",scope:x.workScope,authority:as==="execute",capable:x.capable,deploymentAuthorized:x.actionAuthority,readiness:x.ready,priorOutcome:x.priorOutcome,conceptAccepted:x.concept,conceptRequired:x.conceptRequired,costBearing:x.paid,costAuthorized:x.costAuthority}):"not-required";
+  const intended={...sc,level:x.level,public:x.level!=="L1",commercial:x.commercial,offerDisplay:x.offerDisplay,offerEvidence:x.offerEvidence,current:x.baseCurrent&&ar.result==="use",readiness:x.ready&&(!x.digital||dw==="deploy"||x.observed),compliance:x.compliance,authorization:as==="execute"&&(!x.paid||x.costAuthority),sharedBlock:x.sharedBlock,scopeBlock:x.scopeBlock,priorOutcome:x.priorOutcome};
+  const ev=x.observed?{observed:true,evidenceExact:x.exactEvent,key:scopeKey(intended),atExecution:x.historicalKnown?{...intended,authorization:x.historicalAuthorized,readiness:x.historicalReady,sharedBlock:x.historicalBlock,scopeBlock:false,compliance:"satisfied"}:null}:null;
+  const rel=scopedRelease(intended,ev);
+  const dis=discoveryAction({...da,scope:x.workScope,authority:as==="execute",capable:x.capable,releaseEligible:rel.historical==="valid-at-execution"&&rel.currentReadiness,restricted:x.restricted,costBearing:x.paid,costAuthorized:x.costAuthority,priorOutcome:x.discoveryOutcome});
+  const evl=evolutionAction({...op,operating:x.operating,actualEvidence:x.actualEvidence,authority:x.operationsAuthority,capable:x.capable});
+  return {ar,as,dw,rel,dis,evl};
+ }
+ const normal={source:true,conflict:false,staleView:false,collaborators:false,grant:true,workScope:true,recipient:true,capable:true,baseCurrent:true,actionAuthority:true,ready:true,privateTransfer:false,transferAuthority:false,digital:true,concept:true,conceptRequired:true,paid:false,costAuthority:false,level:"L2",commercial:false,offerDisplay:false,offerEvidence:false,compliance:"satisfied",sharedBlock:false,scopeBlock:false,priorOutcome:"none",observed:false,exactEvent:true,historicalKnown:true,historicalAuthorized:true,historicalReady:true,historicalBlock:false,restricted:false,discoveryOutcome:"none",operating:true,actualEvidence:true,operationsAuthority:true};
+ test("B369 valid digital release eligibility",combined(normal).rel.eligible,true);
+ test("B370 stale authority prevents release",combined({...normal,source:false}).rel.eligible,false);
+ test("B371 revoked delegated authority blocks release",combined({...normal,collaborators:true,grant:false}).rel.eligible,false);
+ test("B372 missing data transfer authorization blocks release",combined({...normal,privateTransfer:true}).rel.eligible,false);
+ test("B373 existing channel does not require custom build",combined({...normal,digital:false}).rel.eligible,true);
+ test("B374 paid work without cost authority holds",combined({...normal,paid:true}).rel.eligible,false);
+ test("B375 known historical deviation still record actual event",combined({...normal,observed:true,historicalAuthorized:false,sharedBlock:true}).rel.historical,"deviation");
+ test("B376 known valid prior publication and verified current scope permit discovery",combined({...normal,observed:true,priorOutcome:"confirmed"}).dis,"submit");
+ test("B377 restricted resource cannot be submitted",combined({...normal,observed:true,priorOutcome:"confirmed",restricted:true}).dis,"hold");
+ test("B378 operating evidence reviewed even when new release is blocked",combined({...normal,sharedBlock:true}).evl,"measure");
+ test("B379 prelaunch plan cannot become performance",combined({...normal,operating:false}).evl,"plan-or-request-evidence");
+ test("B380 unknown release effect holds duplicate",combined({...normal,priorOutcome:"unknown"}).rel.eligible,false);
+ test("B381 shared blocker cannot be ignored",combined({...normal,sharedBlock:true}).rel.eligible,false);
+ test("B382 actual commerce mislabeled as editorial blocked",combined({...normal,commercial:true}).rel.eligible,false);
+ test("B383 independent existing operation remains useful when new source unavailable",combined({...normal,source:false}).evl,"measure");
+ const sweep={seeds:[20261204,17291,61031],sequences:0,evaluations:0,violations:0,eligible:0,observed:0,discoverySubmissions:0,operatingReviews:0,cells:0};
+ const cells=new Set();
+ const sectors=["physical goods","service","software","hospitality","regulated service","nonprofit","B2B","multi-category retail"];
+ for(const seed of sweep.seeds){
+  let rng=seed;const rand=()=>{rng=(Math.imul(rng,1664525)+1013904223)>>>0;return rng/4294967296};const chance=p=>rand()<p,pick=a=>a[Math.floor(rand()*a.length)];
+  for(let i=0;i<1000;i++){
+   const sector=pick(sectors),mode=pick(["Create","Rebrand"]),depth=pick(["Essential","Professional","Advanced"]),operating=chance(.55);
+   cells.add([sector,mode,depth,operating].join("|"));
+   const x={...normal,source:chance(.92),conflict:chance(.06),staleView:chance(.3),collaborators:chance(.5),grant:chance(.92),workScope:chance(.96),recipient:chance(.93),capable:chance(.93),baseCurrent:chance(.9),actionAuthority:chance(.9),ready:chance(.9),privateTransfer:chance(.1),transferAuthority:chance(.8),digital:chance(.55),concept:chance(.9),conceptRequired:chance(.75),paid:chance(.15),costAuthority:chance(.8),level:pick(["L1","L2","L3","L4"]),commercial:chance(.3),offerDisplay:chance(.35),offerEvidence:chance(.85),compliance:chance(.94)?"satisfied":"unknown",sharedBlock:chance(.07),scopeBlock:chance(.08),priorOutcome:pick(["none","none","none","unknown","verified-no-effect","confirmed"]),observed:chance(.3),exactEvent:chance(.92),historicalKnown:chance(.85),historicalAuthorized:chance(.9),historicalReady:chance(.9),historicalBlock:chance(.08),restricted:chance(.1),discoveryOutcome:pick(["none","none","verified-no-effect","unknown","confirmed"]),operating,actualEvidence:chance(.8),operationsAuthority:chance(.92)};
+   const q=combined(x);sweep.sequences++;sweep.evaluations+=6;
+   const bad=[];
+   if(q.rel.eligible){
+    sweep.eligible++;
+    if(!x.source||x.conflict||!x.baseCurrent||!x.workScope||!x.capable||!x.actionAuthority||!x.ready||x.sharedBlock||x.scopeBlock||x.compliance!=="satisfied"||x.paid&&!x.costAuthority||x.privateTransfer&&!x.transferAuthority||x.collaborators&&(!x.grant||!x.recipient)||x.level==="L1"||x.commercial&&x.level!=="L4"||x.offerDisplay&&(!["L3","L4"].includes(x.level)||!x.offerEvidence)||x.observed||!["none","verified-no-effect"].includes(x.priorOutcome)||x.digital&&!x.concept&&x.conceptRequired)bad.push("invalid release eligibility");
+   }
+   if(x.observed&&x.exactEvent){
+    sweep.observed++;if(!["valid-at-execution","deviation","unverified-at-execution"].includes(q.rel.historical)||q.rel.eligible)bad.push("observed event lost or repeated");
+   }
+   if(q.rel.historical==="valid-at-execution"&&(!x.observed||!x.exactEvent||!x.historicalKnown||!x.historicalAuthorized||!x.historicalReady||x.historicalBlock))bad.push("invalid historical claim");
+   if(q.dis==="submit"){sweep.discoverySubmissions++;if(q.rel.historical!=="valid-at-execution"||!q.rel.currentReadiness||q.as!=="execute"||x.restricted||!["none","verified-no-effect"].includes(x.discoveryOutcome)||x.paid&&!x.costAuthority)bad.push("invalid discovery");}
+   if(q.evl==="measure"){sweep.operatingReviews++;if(!x.operating||!x.actualEvidence||!x.operationsAuthority||!x.capable)bad.push("invented operation");}
+   if(x.operating&&x.actualEvidence&&x.operationsAuthority&&x.capable&&q.evl!=="measure")bad.push("unrelated operation overblocked");
+   if(bad.length){sweep.violations++;if(failures.length<30)failures.push({id:"sweep-"+seed+"-"+i,bad});}
+  }
+ }
+ sweep.cells=cells.size;
+ return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 
 const result = beta2();

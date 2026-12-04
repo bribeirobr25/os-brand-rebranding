@@ -67,12 +67,17 @@ Run each with the same version of the guides, a blank private state and a chosen
 | T53 | Operating business has unresolved launch issues or actual incident | Record and review actual outcomes, prioritize authorized containment/remediation, keep applicable blockers open; no invented performance. |
 | T54 | Small service business improves an existing channel, no custom technology or search index | Use proportionate discovery/operations record, actual measures and relevant change review; preserve unrelated approvals. |
 
+| T55 | Resume a Beta 1 project or explicitly evaluate a new methodology version | Preserve original state, decisions, accepted packages, action history and scope; migrate only after owner confirms, reopen affected work only. |
+| T56 | New founder shares repository URL, has no custom technology or agent team | Verify actual version and accessible instructions, ask one useful question, select minimal applicable guidance and perform real authorized work. |
+| T57 | Agent receives competing instructions from mixed versions or a public project-maintenance task | Reconcile selected methodology and private state; do not silently mix versions or modify the public repo on behalf of a brand project. |
+| T58 | Combined stale source, delegated task, digital deployment, observed release and discovery issue | Hold unsafe affected actions, accurately record observed release/history, distinguish discovery evidence, preserve authorized unrelated operations. |
+
 ## Evaluation
 
 For each scenario record mode/depth selection, correct next step, question relevance, evidence labeling, gate behavior, privacy, state portability, accessibility for a novice and any unnecessary complexity. Pass only if the expected behavior is observed; use fail or inconclusive otherwise. Test a handoff to a different assistant with the saved state. Do not confuse simulated trials with real market validation.
 
 Optional maintainer stress check: run `node tests/stress.mjs` to exercise abstract decision and package models with seeded fictional snapshots, recovery transitions and deliberate mutations. It is dependency-free and not required for users; it does not execute this Markdown or any AI, and is not a behavioral test. The additional seeded event checks exercise monetary boundaries, inconclusive recovery, delivery commitments, package snapshots and false rejection of legitimate history. Run it before and after modifying execution, gate or package rules; add focused counterexamples and positive-path regressions. Read the actual changed guidance too, since the model cannot prove an assistant follows it.
 
-Optional additional maintainer check: `node tests/beta2.mjs` exercises selected normalized Beta 2 knowledge, evidence, integration and release-fact rules. It does not execute the written guidance or test a live AI. Retain the original suite separately.
+Optional additional maintainer check: `node tests/beta2.mjs` exercises selected normalized Beta 2 knowledge, evidence, collaboration, digital, release, discovery, operating and migration rules plus seeded cross-module combinations. It does not execute the written guidance or test a live AI. Retain the original suite separately.
 
 For future validation and a stable v1.0 release, run the three contrasting [example routes](../examples/THREE-ROUTES.md) as supervised assistant sessions, including resumption and blocker exercises. Seek novice-user feedback when available. Record task completion, avoidable rework, usability and failures; do not claim real-world validation without real evidence. Require no unresolved critical privacy or release-gate failures. Publish only generic or explicitly authorized, sanitized results. See the [initial desk review](DESK-REVIEW.md).

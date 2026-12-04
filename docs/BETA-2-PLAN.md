@@ -16,8 +16,8 @@ Extend brand creation and rebranding into implementation, progressive launch, op
 | B2.4 | Requirements-to-implementation route, early feasibility, risk-based architecture, increment/system review, infrastructure, privacy/security, deployment, cost and recovery. No required custom website or stack. | Implemented; candidate checks passed |
 | B2.5 | Scoped release model, separate factual execution from readiness, compliance and authorization; reconcile G09 without weakening mandatory safeguards. Exercise legitimate limited release and unauthorized/blocked observed release. | Implemented; candidate checks passed |
 | B2.6 | Discovery and visibility across applicable channels; maintain/measure/learn/evolve cycle, incidents and corrective actions. Separate access, inclusion, visibility and actual impact. | Implemented; candidate checks passed |
-| B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Implemented; system review pending |
-| B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Planned |
+| B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Implemented; integrated model checks passed |
+| B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Computational checks passed; final readback/system review pending |
 | B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Planned |
 
 ## Module boundaries and wiring
@@ -89,4 +89,4 @@ Migration retains approved decisions, source evidence, accepted versions and exi
 
 All increments have recorded exit evidence; core lifecycle and mandatory safety/authority/privacy protections preserved; applicable module routing, outputs and state consistent; existing regression objectives pass and new tests cover critical risks; known critical defects resolved; beta migration and simple onboarding checked; public-safe content and commit metadata reviewed; maintainer accepts exact candidate. Disclose independent behavioral and real-business validation limitations. Keep main unchanged until explicit publication approval.
 
-Next: B2.8 integrated system validation. B2.2–B2.7 are implemented in the candidate; publication remains pending explicit acceptance.
+Next: final exact candidate readback, integrated documentation review and B2.9 maintainer acceptance. B2.2–B2.7 are implemented; B2.8 computational checks passed. Independent practical validation remains unperformed, and publication requires explicit acceptance.
