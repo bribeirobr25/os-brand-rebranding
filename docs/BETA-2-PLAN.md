@@ -121,3 +121,5 @@ H4 checkpoint: shared scoped recovery and partial-effect candidate handling impl
 H5 checkpoint: separate current evidence, permission, actual execution and historical assessment; distinguish initial discovery publication from promotion of existing resources. 28 added explicit checks and six mutation objectives pass. H6–H8 remain pending.
 
 H6 checkpoint: no-op, explicit repair, pending/uncertain/partial integration and confirmed manual or technical migration paths implemented in the reference model and clarified in onboarding. 24 new cases and four mutations pass. H7–H8 remain pending.
+
+H7 computational checkpoint: repeated targeted differential sweep and added persistent simulated state journeys using both core and specialist models; all tested assertions pass. Manual desk walkthroughs, per-probe disposition closure and H8 exact candidate verification remain pending.

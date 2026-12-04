@@ -45,7 +45,7 @@ Read only what is relevant to the active work. Knowledge and quality controls ap
 
 ## For maintainers and contributors
 
-- [Validation scenarios](tests/SCENARIOS.md) and [verification record](tests/DESK-REVIEW.md). Optional dependency-free computational checks: `node tests/stress.mjs` and `node tests/beta2.mjs`. These test abstract reference models, not live AI behavior.
+- [Validation scenarios](tests/SCENARIOS.md) and [verification record](tests/DESK-REVIEW.md). Optional dependency-free computational checks: `node tests/stress.mjs` and `node tests/beta2.mjs`. Additional optional maintainer checks: `node tests/mutations.mjs` and `node tests/hardening.mjs` (an optional historical Beta 2 script path enables differential comparison). These test abstract reference models, not live AI behavior.
 - [Roadmap](docs/ROADMAP.md) and [Beta 2 plan](docs/BETA-2-PLAN.md): development status and future priorities.
 - [Release notes](RELEASE-NOTES.md): versions, migration and validation limits.
 - [Privacy](PRIVACY.md): read before contributing. Publish generic original methods and deliberately fictional examples only. Keep completed worksheets, real projects, private links, customer data and credentials in authorized private storage.
