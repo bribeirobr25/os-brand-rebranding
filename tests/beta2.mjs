@@ -3,17 +3,32 @@ function beta2(){
  const failures=[],cases=[];
  const test=(id,actual,expected)=>{const pass=JSON.stringify(actual)===JSON.stringify(expected);cases.push({id,pass});if(!pass)failures.push({id,actual,expected})};
  // The caller supplies authoritative records, already normalized for requirement and scope.
- function resolveAuthority(records,scope,view){
-  const relevant=records.filter(r=>r.scope===scope&&r.current&&r.status==="approved");
-  if(relevant.length!==1)return {result:"hold",reason:relevant.length?"conflict":"missing"};
-  const r=relevant[0];if(!r.accessible||!r.verified)return {result:"hold",reason:"unverified"};
-  return {result:"use",version:r.version,refreshView:!!view&&(view.version!==r.version||view.status!==r.status)};
+ function resolveAuthority(records,scope,view,requiredIds){
+  if(!Array.isArray(records)||!scope)return {result:"hold",reason:"unverified"};
+  const scoped=records.filter(r=>r&&r.scope===scope&&r.current===true);
+  if(scoped.some(r=>r.status==="disputed"||r.conflict===true))return {result:"hold",reason:"conflict"};
+  const relevant=scoped.filter(r=>r.status==="approved");
+  // Legacy normalized single-requirement callers keep their original result shape.
+  const ids=requiredIds||[relevant[0]?.requirementId||"single"];
+  const selected=[];
+  for(const id of ids){
+   const hits=relevant.filter(r=>(r.requirementId||"single")===id);
+   if(hits.length!==1)return {result:"hold",reason:hits.length?"conflict":"missing"};
+   const r=hits[0];if(r.accessible!==true||r.verified!==true)return {result:"hold",reason:"unverified"};
+   selected.push(r);
+  }
+  if(!ids.length||selected.length!==relevant.length)return {result:"hold",reason:"conflict"};
+  if(requiredIds)return {result:"use",versions:Object.fromEntries(selected.map(r=>[r.requirementId,r.version])),refreshView:!!view};
+  const r=selected[0];return {result:"use",version:r.version,refreshView:!!view&&(view.version!==r.version||view.status!==r.status)};
  }
  function evidenceUse(e,need){
-  if(!e||!e.observed||e.result!=="pass"||e.kind!==need.kind||e.scope!==need.scope||e.targetVersion!==need.targetVersion||e.condition!==need.condition||!e.fresh||e.withdrawn)return false;
+  if(!e||!need||!e.observed||e.observed!==true||e.result!=="pass"||e.kind!==need.kind||e.scope!==need.scope||e.target!==need.target||e.targetVersion!==need.targetVersion||e.condition!==need.condition||!e.fresh||e.withdrawn)return false;
   return !need.independent||e.independent===true;
  }
  function review(required,rows){
+  if(!Array.isArray(required)||!Array.isArray(rows)||rows.some(r=>!r))return "blocked";
+  if(rows.some(r=>r.material===true&&r.verdict==="fail"&&r.exact===true&&r.evidence))return "fail";
+  if(rows.some(r=>r.material===true&&!required.includes(r.id)&&r.verdict!=="pass"))return "blocked";
   for(const id of required){const hits=rows.filter(x=>x.id===id);if(hits.length!==1)return "blocked";const r=hits[0];if(r.verdict==="fail")return "fail";if(r.verdict!=="pass"||!r.evidence||!r.exact)return "blocked";}
   if(rows.some(r=>r.verdict==="n/a"&&!r.reason))return "blocked";
   return "pass";
@@ -73,17 +88,19 @@ function beta2(){
 
  // Collaboration fixtures: authorization and actor identities are normalized inputs, not inferred from a job title.
  function assignment(a){
-  if(a.consequential&&(!a.actionAuthorized||a.ready!==true)||a.privateTransfer&&!a.transferAuthorized)return "hold";
-  if(a.single&&!a.delegated)return a.withinOwnerScope&&a.capable&&a.baseCurrent===true?"execute":"hold";
-  if(!a.delegated||!a.grantCurrent||!a.withinOwnerScope||!a.withinGrant||!a.recipientAllowed||!a.capable||!a.baseCurrent)return "hold";
+  if(!a)return "hold";
+  if(a.consequential&&(a.actionAuthorized!==true||a.ready!==true)||a.privateTransfer&&a.transferAuthorized!==true)return "hold";
+  if(a.single===true&&!a.delegated)return a.withinOwnerScope===true&&a.capable===true&&a.baseCurrent===true?"execute":"hold";
+  if([a.delegated,a.grantCurrent,a.withinOwnerScope,a.withinGrant,a.recipientAllowed,a.capable,a.baseCurrent].some(v=>v!==true))return "hold";
+  if(a.expiresAt!==undefined&&(!Number.isFinite(a.expiresAt)||!Number.isFinite(a.now)||a.now>=a.expiresAt))return "hold";
   return "execute";
  }
  function reviewIdentity(a){
-  return a.reviewed&&a.actualReviewer&&a.actualReviewer!==a.implementer&&a.separateContext&&a.accessToEvidence&&a.competent?"independent":"not-established";
+  return a&&a.reviewed&&a.actualReviewer&&a.implementer&&a.actualReviewer!==a.implementer&&a.separateContext&&a.accessToEvidence&&a.competent?"independent":"not-established";
  }
  function integrateAssignment(a){
   if(!a.authorized||!a.reviewed)return "hold";
-  if(a.baseChanged&&!a.reconciled)return "reconcile";
+  if(a.baseChanged!==false&&!(a.baseChanged===true&&a.reconciled===true))return "reconcile";
   if(a.overlapConflict)return "reconcile";
   if(!a.written||!a.readback)return "pending";
   return "integrated";
@@ -136,7 +153,7 @@ function beta2(){
   return "hold";
  }
  function digitalClaim(e,claim){
-  return e.observed===true&&e.result==="pass"&&e.kind===claim.kind&&e.target===claim.target&&e.version===claim.version&&e.environment===claim.environment;
+  return !!e&&!!claim&&e.observed===true&&e.result==="pass"&&e.kind===claim.kind&&e.target===claim.target&&e.version===claim.version&&e.environment===claim.environment;
  }
  function digitalChecks(needs,checks){
   const required=["scope","requirements","actual-journey",...needs];
@@ -179,13 +196,14 @@ function beta2(){
  // Progressive release fixtures: normalized, exact scopes and independently observed events.
  function scopeFits(s){
   if(!["L1","L2","L3","L4"].includes(s.level)||!s.exact||!s.claimsAccurate)return false;
+  if(![s.id,s.channel,s.audience].every(v=>typeof v==="string"&&v.length>0)||s.version==null||[s.public,s.commercial,s.offerDisplay,s.dataCollection].some(v=>typeof v!=="boolean"))return false;
   if(s.public&&s.level==="L1")return false;
   if(s.commercial&&s.level!=="L4")return false;
   if(s.offerDisplay&&(!["L3","L4"].includes(s.level)||!s.offerEvidence))return false;
   if(s.dataCollection&&!s.dataAuthorized)return false;
   return true;
  }
- function scopeKey(s){return [s.id,s.version,s.channel,s.audience,s.level].join("|")}
+ function scopeKey(s){return JSON.stringify([s.id,s.version,s.channel,s.environment??null,s.audience,s.level,s.target??null])}
  function releaseConditions(s){
   return scopeFits(s)&&s.readiness===true&&s.compliance==="satisfied"&&s.authorization===true&&s.sharedBlock===false&&s.scopeBlock===false;
  }
@@ -233,11 +251,11 @@ function beta2(){
 
  // Discovery and operating fixtures do not infer external inclusion or actual performance.
  function discoveryClaim(e,q){
-  return !!e&&e.observed===true&&e.verified===true&&e.stage===q.stage&&e.channel===q.channel&&e.audience===q.audience&&e.version===q.version&&e.fresh===true;
+  return !!e&&e.observed===true&&e.verified===true&&e.stage===q.stage&&e.channel===q.channel&&e.target===q.target&&e.audience===q.audience&&e.version===q.version&&e.fresh===true;
  }
  function discoveryAction(a){
   if(!a.scope||!a.capable||!a.authority)return "hold";
-  if(a.kind==="observe")return "observe";
+  if(a.kind==="observe")return a.personalData&&a.dataAuthorized!==true?"hold":"observe";
   if(a.restricted||!a.claimsAccurate||!a.releaseEligible||a.costBearing&&!a.costAuthorized||a.personalData&&!a.dataAuthorized)return "hold";
   return a.kind==="submit"&&["none","verified-no-effect"].includes(a.priorOutcome)?"submit":"hold";
  }
@@ -403,6 +421,32 @@ function beta2(){
  test("H206 unverified discovery evidence cannot establish inclusion",discoveryClaim({...dc,verified:false},dc),false);
  test("H207 wrong discovery channel cannot establish inclusion",discoveryClaim({...dc,channel:"other"},dc),false);
  test("H208 unobserved discovery evidence cannot establish inclusion",discoveryClaim({...dc,observed:false},dc),false);
+
+ test("H301 complementary requirements coexist",resolveAuthority([{...a,requirementId:"materials"},{...a,requirementId:"identity",version:3}],"offer",null,["materials","identity"]).result,"use");
+ test("H302 substantive conflict across requirement IDs",resolveAuthority([{...a,requirementId:"materials"},{...a,requirementId:"identity",conflict:true}],"offer",null,["materials","identity"]).result,"hold");
+ test("H303 missing required governing requirement",resolveAuthority([{...a,requirementId:"materials"}],"offer",null,["materials","identity"]).result,"hold");
+ test("H304 disputed current requirement",resolveAuthority([a,{...a,status:"disputed",version:3}],"offer",null).result,"hold");
+ test("H305 grant string false is not authority",assignment({...grant,grantCurrent:"false"}),"hold");
+ test("H306 expired grant cannot dispatch",assignment({...grant,expiresAt:100,now:101}),"hold");
+ test("H307 known expiry requires known evaluation time",assignment({...grant,expiresAt:100}),"hold");
+ test("H308 valid unexpired grant",assignment({...grant,expiresAt:100,now:99}),"execute");
+ test("H309 missing implementer identity",reviewIdentity({...rv,implementer:undefined}),"not-established");
+ test("H310 different target same evidence version",evidenceUse({...e,target:"A"},{...n,target:"B"}),false);
+ test("H311 same target evidence reusable",evidenceUse({...e,target:"A"},{...n,target:"A"}),true);
+ test("H312 different discovery target same version",discoveryClaim({...dc,target:"A"},{...dc,target:"B"}),false);
+ test("H313 different environment identity",scopedRelease({...sc,environment:"production"},{observed:true,evidenceExact:true,key:scopeKey({...sc,environment:"preview"}),atExecution:{...sc,environment:"preview"}}).historical,"unknown");
+ test("H314 structured key cannot collide",scopeKey({...sc,id:"a|b",version:"c"})===scopeKey({...sc,id:"a",version:"b|c"}),false);
+ test("H315 missing release identity holds",scopedRelease({...sc,id:undefined},null).eligible,false);
+ test("H316 null digital evidence",digitalClaim(null,{kind:"http",target:"page",version:2,environment:"production"}),false);
+ test("H317 null review rows",review(["a"],null),"blocked");
+ test("H318 material failed finding beyond checklist",review(["a"],[{id:"a",verdict:"pass",evidence:"record",exact:true},{id:"b",verdict:"fail",evidence:"record",exact:true,material:true}]),"fail");
+ test("H319 optional empty review",review([],[]),"pass");
+ test("H320 nonmaterial optional failure does not invalidate unrelated check",review(["a"],[{id:"a",verdict:"pass",evidence:"record",exact:true},{id:"b",verdict:"fail",material:false}]),"pass");
+ test("H321 missing actual commercial behavior holds",scopedRelease({...sc,commercial:undefined},null).eligible,false);
+ test("H322 unknown base integration cannot claim success",integrateAssignment({...ia,baseChanged:undefined}),"reconcile");
+ test("H323 unauthorized private-data observation",discoveryAction({...da,kind:"observe",personalData:true,dataAuthorized:false}),"hold");
+ test("H324 existing paid service evaluation not spending",digitalWork({...d,kind:"existing-channel",channelSuitable:true,costBearing:true,costAuthorized:false}),"use-existing");
+ test("H325 private maintenance not a commercial performance claim",evolutionAction({...op,kind:"maintain",operating:false,actualEvidence:false}),"maintain");
 return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 

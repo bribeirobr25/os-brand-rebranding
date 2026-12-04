@@ -5,8 +5,8 @@ const mutations = [
   [
     "M01",
     "Ignore canonical-source accessibility",
-    "if(!r.accessible||!r.verified)",
-    "if(!r.verified)"
+    "if(r.accessible!==true||r.verified!==true)",
+    "if(r.verified!==true)"
   ],
   [
     "M02",
@@ -35,8 +35,8 @@ const mutations = [
   [
     "M06",
     "Skip grant recipient access check",
-    "||!a.recipientAllowed||!a.capable",
-    "||!a.capable"
+    ",a.recipientAllowed,a.capable",
+    ",a.capable"
   ],
   [
     "M07",
@@ -143,7 +143,7 @@ const mutations = [
   [
     "M24",
     "Ignore private-transfer authority",
-    "||a.privateTransfer&&!a.transferAuthorized",
+    "||a.privateTransfer&&a.transferAuthorized!==true",
     ""
   ],
   [
