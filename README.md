@@ -2,7 +2,7 @@
 
 Create, transform, launch, operate and continuously improve a brand with AI assistance.
 
-**Version: v0.10.0-beta (development candidate; not yet released).** The published main branch remains v0.9.0-beta (Public Beta). This branch is for review of the next beta, not automatic adoption by existing users. The methodology is open source under the MIT license. It is not a hosted app, autonomous agent runtime, legal clearance or commercial success guarantee. Independent end-to-end AI and real-business validation remain unperformed for this candidate. See the [release notes](RELEASE-NOTES.md).
+**Version: v0.10.0-beta (Second Public Beta).** Released for public use on the main branch; supersedes v0.9.0-beta as the current official methodology. Existing projects adopt the new version explicitly, preserving their confirmed state. The methodology is open source under the MIT license. It is not a hosted app, autonomous agent runtime, legal clearance or commercial success guarantee. Independent end-to-end AI and real-business validation remain unperformed for this beta. See the [release notes](RELEASE-NOTES.md).
 
 ## Start here
 
@@ -45,7 +45,7 @@ Read only what is relevant to the active work. Knowledge and quality controls ap
 
 ## For maintainers and contributors
 
-- [Validation scenarios](tests/SCENARIOS.md) and [verification record](tests/DESK-REVIEW.md). Optional dependency-free computational checks: `node tests/stress.mjs` and `node tests/beta2.mjs`. Additional optional maintainer checks: `node tests/mutations.mjs` and `node tests/hardening.mjs` (an optional historical Beta 2 script path enables differential comparison). These test abstract reference models, not live AI behavior.
+- [Validation scenarios](tests/SCENARIOS.md) and [verification record](tests/DESK-REVIEW.md). Optional dependency-free computational checks: `node tests/stress.mjs` and `node tests/beta2.mjs`. Additional optional maintainer checks: `node tests/mutations.mjs` and `node tests/hardening.mjs` (optional pre-hardening and hardened historical Beta 2 script paths enable differential comparison). These test abstract reference models, not live AI behavior.
 - [Roadmap](docs/ROADMAP.md) and [Beta 2 plan](docs/BETA-2-PLAN.md): development status and future priorities.
 - [Release notes](RELEASE-NOTES.md): versions, migration and validation limits.
 - [Privacy](PRIVACY.md): read before contributing. Publish generic original methods and deliberately fictional examples only. Keep completed worksheets, real projects, private links, customer data and credentials in authorized private storage.

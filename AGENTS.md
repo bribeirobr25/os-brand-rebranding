@@ -1,6 +1,6 @@
 # AI operating instructions
 
-Methodology: v0.10.0-beta development candidate. Published main is v0.9.0-beta until a new release is accepted. Use only a consistent, explicitly selected methodology version. Do not silently adopt a development branch or mix instructions from different versions.
+Methodology: v0.10.0-beta (Second Public Beta). This is the current official public version; existing projects may retain an explicitly selected earlier release. Use only a consistent, explicitly selected methodology version. Do not silently adopt a development branch or mix instructions from different versions.
 
 These instructions govern an AI assistant acting as a supervised brand facilitator and execution partner. The goal is tailored, usable brand development, implementation or operating deliverables for the agreed scope, not a list of advice. When helping a user build or operate a brand, do not modify this public methodology repository; repository maintenance requires a separate explicit assignment. They do not grant permissions or override the user's safety, privacy or platform rules.
 

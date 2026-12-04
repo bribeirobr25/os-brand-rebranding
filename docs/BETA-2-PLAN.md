@@ -1,6 +1,6 @@
 # Beta 2 development and integration plan
 
-Target: v0.10.0-beta. Status: development plan; the published v0.9.0-beta remains the usable version until a new release is accepted. This plan is for maintainers, not an instruction to restart user projects or apply draft requirements. For released use, consult the existing lifecycle, operating model, delivery contract and AI instructions on main. The linked [lifecycle](LIFECYCLE.md), [operating model](OPERATING-MODEL.md), [delivery contract](DELIVERY.md) and [AI instructions](../AGENTS.md) on this branch are the candidate guidance for evaluation.
+Target: v0.10.0-beta. Status: completed release plan for the Second Public Beta. This historical maintainer record is not an instruction to restart projects or apply draft requirements. For current use consult the [lifecycle](LIFECYCLE.md), [operating model](OPERATING-MODEL.md), [delivery contract](DELIVERY.md) and [AI instructions](../AGENTS.md). Historical checkpoint statements below describe their respective development revisions; the final publication checkpoint supersedes earlier pending statuses.
 
 ## Objective and constraints
 
@@ -19,7 +19,7 @@ Extend brand creation and rebranding into implementation, progressive launch, op
 | B2.7 | Wire all capabilities into lifecycle, agent routing, playbook, delivery contract, state, worksheets and rebrand overlay; improve onboarding; document Beta 1 migration. | Implemented; integrated model checks passed |
 | B2.8 | Repeat baseline and add adversarial, interaction, migration and positive-path checks. Inspect actual changed guidance; report limitations, independent execution status and unresolved issues. | Completed within documented computational and consistency scope; practical validation unperformed |
 | B2.8-H | Approved hardening: classify findings; reproduce, correct and retest; stateful and cross-generation validation; verify documentation and privacy. | Completed within documented computational, desk-review and consistency scope; independent practical trials unperformed |
-| B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Awaiting maintainer acceptance; not released |
+| B2.9 | Review all changes, privacy, compatibility and known limitations; obtain maintainer acceptance before merge/publication. | Maintainer publication approved; completed upon merge of the verified release revision |
 
 ## Module boundaries and wiring
 
@@ -138,3 +138,7 @@ J02 checkpoint: 25 explicit tests added, 6 mutation objectives added; prior core
 J01 checkpoint: preserve existing unresolved gate and non-gate review work, exact scoped identity, blocker disposition and evidence, and separate newly affected transitive work. Verified closure is supplied by the existing review process in confirmed state, not migration. Missing previously established projections or stale base reconcile. Legacy confirmed state remains supported. 37 new explicit tests and ten mutation objectives pass; combined focused verification remains pending.
 
 B2.8-H2 combined validation: Focused post-hardening correction: 378 Beta 2 explicit checks, 67 selected mutations, 67 unchanged core cases and 40 original injected faults. The exact 60,000-check sweep against the hardened baseline corrected 6216 J01/J02 mismatches, preserved 43373 previously correct outcomes and 10411 known outside-scope mismatches; no unexpected changed outcomes or regressions. 3000 combined journeys, 37545 events, 73635 assertions, 0 violations. Established 42,000-check and 103,430-assertion families remain unchanged; fresh-seed rerun: 42000 targeted checks, 103410 assertions, zero reported violations. Two supervised scenarios added, not independently executed. J03–J05 remain disclosed outside approved scope. Exact candidate code readback and protected gate wiring passed. B2.8-H2 is complete within the documented computational and consistency scope after final status-only readback. B2.9 publication remains a separate maintainer decision.
+
+## B2.9 publication authorization and release checkpoint
+
+The maintainer explicitly approved publication of the hardened v0.10.0-beta including J01/J02. The publication revision reconciles release labels, onboarding, the blank state template, roadmap and release notes without changing the computational code, gate criteria or operating safeguards. Before merging, rerun all four committed computational suites and verify exact content, links, protected records and public-safe metadata. This version is authorized for public beta use, not stable-release status or approval of any user project. J03–J05 remain disclosed; independent AI behavioral, real artifact and business validation remain unperformed. The historical development checkpoints above remain evidence of their respective revisions, not current release status.

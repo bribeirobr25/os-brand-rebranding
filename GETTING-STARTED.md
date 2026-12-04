@@ -1,6 +1,6 @@
 # Getting started
 
-This branch contains the v0.10.0-beta development candidate; the released public version remains v0.9.0-beta on main. Use one methodology version at a time; adopt the candidate only for explicit evaluation. Review important outputs and check the assistant's actual capabilities. The beta is not a guarantee of successful execution or commercial readiness. See [release notes](RELEASE-NOTES.md).
+The current official public methodology is v0.10.0-beta (Second Public Beta). Use one methodology version at a time; existing projects adopt a new version explicitly after reviewing the migration guidance below. Review important outputs and check the assistant's actual capabilities. The beta is not a guarantee of successful execution or commercial readiness. See [release notes](RELEASE-NOTES.md).
 
 You do not need to be a designer or a developer. Begin with a private notebook or document and an AI assistant if available.
 
@@ -47,7 +47,7 @@ For resumption, provide the last confirmed state and only the relevant authorize
 
 > Resume my existing project from its confirmed state. Verify the methodology version and current governing requirements, reconcile any changed decisions or unavailable evidence, and continue the next eligible authorized activity. Preserve accepted deliverables and prior decisions. Do not restart or assume additional permissions.
 
-For migration from v0.9.0-beta to a subsequently accepted v0.10.0-beta, or an explicitly authorized candidate evaluation:
+For migration from v0.9.0-beta to v0.10.0-beta, or an explicitly authorized future candidate evaluation:
 
 1. Keep the original private state and accepted packages intact. Identify their actual versions, governing records, approvals, gate scopes and unresolved items. Do not change their historical labels.
 2. Compare the new guidance with current objectives, actual operating scope and risks. Select applicable new capabilities only. No required new platform, agent team, website or duplicated records.

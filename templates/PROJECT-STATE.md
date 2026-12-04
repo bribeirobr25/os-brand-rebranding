@@ -2,7 +2,7 @@
 
 Copy this file to private storage. Never fill it in within a public repository.
 
-- Methodology version: v0.10.0-beta (development candidate; use released main unless explicitly evaluating this version)
+- Methodology version: v0.10.0-beta (Second Public Beta; confirm the version actually selected for the project)
 - Previous methodology/state version and confirmed migration decision (only if migrating):
 - Applicable specialist guidance and scope (optional, use existing active-work rows if sufficient):
 - Project ID (private):
