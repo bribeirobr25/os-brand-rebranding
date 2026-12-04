@@ -73,8 +73,8 @@ function beta2(){
 
  // Collaboration fixtures: authorization and actor identities are normalized inputs, not inferred from a job title.
  function assignment(a){
-  if(a.consequential&&!a.actionAuthorized||a.privateTransfer&&!a.transferAuthorized)return "hold";
-  if(a.single&&!a.delegated)return a.withinOwnerScope&&a.capable?"execute":"hold";
+  if(a.consequential&&(!a.actionAuthorized||a.ready===false)||a.privateTransfer&&!a.transferAuthorized)return "hold";
+  if(a.single&&!a.delegated)return a.withinOwnerScope&&a.capable&&a.baseCurrent!==false?"execute":"hold";
   if(!a.delegated||!a.grantCurrent||!a.withinOwnerScope||!a.withinGrant||!a.recipientAllowed||!a.capable||!a.baseCurrent)return "hold";
   return "execute";
  }
@@ -117,6 +117,10 @@ function beta2(){
  // The single-assistant route must obey the same consequential and privacy boundaries.
  test("B259 single assistant cannot bypass consequential authority",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,consequential:true,actionAuthorized:false}),"hold");
  test("B260 single assistant cannot bypass disclosure authority",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,privateTransfer:true,transferAuthorized:false}),"hold");
+ test("B261 single assistant stale base",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,baseCurrent:false}),"hold");
+ test("B262 authorized consequential task still blocked by readiness",assignment({...grant,consequential:true,actionAuthorized:true,ready:false}),"hold");
+ test("B263 single assistant authorized and ready action",assignment({single:true,delegated:false,withinOwnerScope:true,capable:true,baseCurrent:true,consequential:true,actionAuthorized:true,ready:true}),"execute");
+ test("B264 legitimate scoped specialist action with readiness",assignment({...grant,consequential:true,actionAuthorized:true,ready:true}),"execute");
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures};
 }
 
