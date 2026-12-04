@@ -137,8 +137,8 @@ const mutations = [
   [
     "M23",
     "Ignore migration conflict",
-    "if(!x.authorized||!x.confirmedBase||x.conflict)",
-    "if(!x.authorized||!x.confirmedBase)"
+    "x.authorized!==true||x.confirmedBase!==true||x.conflict!==false||",
+    "x.authorized!==true||x.confirmedBase!==true||"
   ],
   [
     "M24",
@@ -246,6 +246,30 @@ const mutations = [
     "M41",
     "Skip initial publication outcome check",
     "&&!x.observed&&effectEligible({priorOutcome:x.priorOutcome})",
+    ""
+  ],
+  [
+    "M42",
+    "Repeat already adopted methodology without repair",
+    "if(x.target===s.method&&x.repair!==true)return {status:\"no-op\",state:copy(s)};",
+    ""
+  ],
+  [
+    "M43",
+    "Treat uncertain integration as confirmed",
+    "if([\"unknown\",\"partial\"].includes(x.integration)||x.readback===false)return {status:\"reconcile\",state:copy(s)};",
+    ""
+  ],
+  [
+    "M44",
+    "Accept unverified checkpoint",
+    "||x.checkpointExact!==true)return {status:\"reconcile\",state:copy(s)};",
+    " )return {status:\"reconcile\",state:copy(s)};"
+  ],
+  [
+    "M45",
+    "Repair without explicit authorization",
+    "if(x.repair===true&&x.repairAuthorized!==true)return {status:\"hold\",state:copy(s)};",
     ""
   ]
 ];

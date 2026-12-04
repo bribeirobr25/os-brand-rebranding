@@ -353,7 +353,11 @@ function beta2(){
  }
  const copy=x=>JSON.parse(JSON.stringify(x));
  function migration(s,x){
-  if(!x.authorized||!x.confirmedBase||x.conflict)return {status:"hold",state:copy(s)};
+  if(x.authorized!==true||x.confirmedBase!==true||x.conflict!==false||typeof x.target!=="string"||!x.target.trim())return {status:"hold",state:copy(s)};
+  // The returned state on hold/reconciliation is only the last confirmed snapshot, never a claim about actual current storage.
+  if(["unknown","partial"].includes(x.integration)||x.readback===false)return {status:"reconcile",state:copy(s)};
+  if(x.target===s.method&&x.repair!==true)return {status:"no-op",state:copy(s)};
+  if(x.repair===true&&x.repairAuthorized!==true)return {status:"hold",state:copy(s)};
   const updated=copy(s);
   updated.previousVersion=s.stateVersion;
   updated.previousMethod=s.method;
@@ -361,12 +365,14 @@ function beta2(){
   updated.stateVersion++;
   updated.modules=modulesFor(x);
   updated.currentReview=impacted(x.dependencies,x.changed);
-  // Preserve the actual gate history, package versions, decisions and action observations.
-  // Current review routing is distinct from rewriting historical approval.
-  return {status:"migrated",state:updated};
+  // Preserve historical gate rows, packages, decisions and actual effects; expose affected current review separately.
+  updated.currentGateReview=s.gates.filter(g=>updated.currentReview.includes(g.scope)).map(g=>({id:g.id,scope:g.scope,disposition:g.status==="approved"?"reopened":g.status,requiresReview:true}));
+  if(["prepared","not-written","verified-no-effect"].includes(x.integration))return {status:"pending-integration",state:copy(s),candidate:updated};
+  if(!["confirmed","manual-confirmed"].includes(x.integration)||x.checkpointExact!==true)return {status:"reconcile",state:copy(s)};
+  return {status:x.repair===true?"repaired":"migrated",state:updated};
  }
  const legacy={stateVersion:5,method:"v0.9.0-beta",decisions:[{id:"D1",status:"approved",version:2}],packages:[{id:"P1",version:1,accepted:true}],gates:[{id:"G05",scope:"identity",status:"approved"},{id:"G09",scope:"offer",status:"blocked"}],actions:[{id:"A1",outcome:"confirmed"}],scope:"development"};
- const mx={authorized:true,confirmedBase:true,conflict:false,target:"v0.10.0-beta",collaborators:false,handoff:false,digital:false,publicWork:false,discovery:false,operating:false,operationPlan:true,dependencies:[{id:"offer",depends:[]},{id:"launch",depends:["offer"]},{id:"identity",depends:[]}],changed:[]};
+ const mx={authorized:true,confirmedBase:true,conflict:false,integration:"confirmed",checkpointExact:true,target:"v0.10.0-beta",collaborators:false,handoff:false,digital:false,publicWork:false,discovery:false,operating:false,operationPlan:true,dependencies:[{id:"offer",depends:[]},{id:"launch",depends:["offer"]},{id:"identity",depends:[]}],changed:[]};
  const migrated=migration(legacy,mx).state;
  test("B352 essential no specialist infrastructure",modulesFor(mx),["knowledge","quality","measurement-plan"]);
  test("B353 depth alone not module trigger",modulesFor({...mx,depth:"Advanced"}),["knowledge","quality","measurement-plan"]);
@@ -549,6 +555,32 @@ function beta2(){
  test("H526 wrong historical scope does not support discovery",combined({...normal,observed:true,priorOutcome:"confirmed",historicalSnapshot:{...sc,environment:"preview"}}).dis,"hold");
  test("H527 invalid textual claim approval rejected",scopedRelease({...sc,claimsAccurate:"false"},null).eligible,false);
  test("H528 read-only paid observation still needs cost permission",discoveryAction({...da,kind:"observe",costBearing:true,costAuthorized:false}),"hold");
+ 
+ test("H601 same version is no-op",migration(legacy,{...mx,target:legacy.method}).state.stateVersion,5);
+ test("H602 repeated adoption does not increment state",migration(migrated,mx).state.stateVersion,6);
+ test("H603 migration prepared but not written",migration(legacy,{...mx,integration:"prepared"}).status,"pending-integration");
+ test("H604 prepared migration retains last confirmed version",migration(legacy,{...mx,integration:"prepared"}).state.stateVersion,5);
+ test("H605 unknown write outcome requires reconciliation",migration(legacy,{...mx,integration:"unknown"}).status,"reconcile");
+ test("H606 partial integration requires reconciliation",migration(legacy,{...mx,integration:"partial"}).status,"reconcile");
+ test("H607 missing readback cannot establish checkpoint",migration(legacy,{...mx,readback:false}).status,"reconcile");
+ test("H608 verified manual checkpoint supported",migration(legacy,{...mx,integration:"manual-confirmed",checkpointExact:true}).status,"migrated");
+ test("H609 unknown checkpoint exactness holds adoption",migration(legacy,{...mx,checkpointExact:undefined}).status,"reconcile");
+ test("H610 same version uncertain integration cannot be assumed no-op",migration(migrated,{...mx,integration:"unknown"}).status,"reconcile");
+ test("H611 repair same version requires explicit scope authority",migration(migrated,{...mx,repair:true,repairAuthorized:false}).status,"hold");
+ test("H612 scoped repair permitted",migration(migrated,{...mx,repair:true,repairAuthorized:true}).status,"repaired");
+ test("H613 repair preserves prior confirmed external effects",migration(migrated,{...mx,repair:true,repairAuthorized:true}).state.actions,legacy.actions);
+ test("H614 affected previously blocked gate stays blocked",migration(legacy,{...mx,changed:["offer"]}).state.gates,legacy.gates);
+ test("H615 stale base remains hold",migration(legacy,{...mx,confirmedBase:false}).status,"hold");
+ test("H616 invalid methodology version holds",migration(legacy,{...mx,target:null}).status,"hold");
+ test("H617 unknown migration authorization cannot approve",migration(legacy,{...mx,authorized:"false"}).status,"hold");
+
+ test("H618 confirmed change marks affected current approved gate reopened without rewriting history",migration(legacy,{...mx,changed:["identity"]}).state.currentGateReview,[{id:"G05",scope:"identity",disposition:"reopened",requiresReview:true}]);
+ test("H619 existing blocked current gate remains blocked",migration(legacy,{...mx,changed:["offer"]}).state.currentGateReview,[{id:"G09",scope:"offer",disposition:"blocked",requiresReview:true}]);
+ test("H620 verified no-effect migration can prepare retry but not claim new checkpoint",migration(legacy,{...mx,integration:"verified-no-effect"}).state.stateVersion,5);
+ test("H621 manual confirmation without exact contents not adoption",migration(legacy,{...mx,integration:"manual-confirmed",checkpointExact:false}).status,"reconcile");
+ test("H622 pending contribution retains actual proposed version separately",migration(legacy,{...mx,integration:"prepared"}).candidate.stateVersion,6);
+ test("H623 pending migration preserves previous package snapshot",migration(legacy,{...mx,integration:"prepared"}).state.packages,legacy.packages);
+ test("H624 repair with no authorization cannot replay external action",migration(migrated,{...mx,repair:true,repairAuthorized:false}).state.actions,legacy.actions);
  return {cases:cases.length,passed:cases.filter(x=>x.pass).length,failures,sweep};
 }
 

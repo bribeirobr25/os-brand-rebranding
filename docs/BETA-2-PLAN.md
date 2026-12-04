@@ -119,3 +119,5 @@ H3 checkpoint: normalized authority, evidence identity, review and input boundar
 H4 checkpoint: shared scoped recovery and partial-effect candidate handling implemented; 25 additional checks and 5 new mutations passed. H5–H8 remain pending.
 
 H5 checkpoint: separate current evidence, permission, actual execution and historical assessment; distinguish initial discovery publication from promotion of existing resources. 28 added explicit checks and six mutation objectives pass. H6–H8 remain pending.
+
+H6 checkpoint: no-op, explicit repair, pending/uncertain/partial integration and confirmed manual or technical migration paths implemented in the reference model and clarified in onboarding. 24 new cases and four mutations pass. H7–H8 remain pending.
